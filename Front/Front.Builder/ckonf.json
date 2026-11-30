@@ -8,6 +8,7 @@
       },
       "PartyClient": {
         "App": {
+          "TypeScript": true,
           "NgApp": {
             "RequestPath": "/",
             "DevServerPort": 4200
@@ -18,9 +19,11 @@
           "Types": [
             "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
             "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
+            "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
             "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
             "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
           ],
+          "TypeScript": true,
           "NgApp": {
             "DevServerPort": 4201
           },

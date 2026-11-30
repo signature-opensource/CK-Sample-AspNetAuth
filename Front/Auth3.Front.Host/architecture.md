@@ -25,6 +25,7 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.TransportLayer | Transport |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
+| CK.TypeScript | TypeScript |
 
 ## The party '$Front'
 
@@ -41,16 +42,14 @@ Package: `CK.AppIdentity.PartyClient`
 
 ## The client 'App' of '$Front'
 
-### Client feature `NgApp`
+### Client feature `TypeScript`
 
-Package: `CK.TS.Angular`
+Package: `CK.TypeScript`
 
 Build time:
 
 | Key | Value |
 |---|---|
-| RequestPath | `/` |
-| DevServerPort | `4200` |
 | TargetProjectPath | *(none)* *(default)* |
 | DefaultTypeScriptVersion | *(none)* *(default)* |
 | IntegrationMode | *(none)* *(default)* |
@@ -63,6 +62,19 @@ Build time:
 | TypeFilterName | *(none)* *(default)* |
 | Barrels | *(none)* *(default)* |
 | Types | *(none)* *(default)* |
+| ProjectPath | *(none)* *(default)* |
+| Facts | `{}` *(default)* |
+
+### Client feature `NgApp`
+
+Package: `CK.TS.Angular`
+
+Build time:
+
+| Key | Value |
+|---|---|
+| RequestPath | `/` |
+| DevServerPort | `4200` |
 
 ### Client feature `Hosting`
 
@@ -70,7 +82,30 @@ Package: `CK.TS.AspNet.Clients`
 
 ## The client 'MiniApp' of '$Front'
 
-- Types: `CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet`, `CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App`, `CK.TS.Angular.NgAppClientFeature, CK.TS.Angular`, `CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients`
+- Types: `CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet`, `CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App`, `CK.TypeScript.TypeScriptClientFeature, CK.TypeScript`, `CK.TS.Angular.NgAppClientFeature, CK.TS.Angular`, `CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients`
+
+### Client feature `TypeScript`
+
+Package: `CK.TypeScript`
+
+Build time:
+
+| Key | Value |
+|---|---|
+| TargetProjectPath | *(none)* *(default)* |
+| DefaultTypeScriptVersion | *(none)* *(default)* |
+| IntegrationMode | *(none)* *(default)* |
+| InstallYarn | *(none)* *(default)* |
+| GitIgnoreCKGenFolder | *(none)* *(default)* |
+| AutoInstallJest | *(none)* *(default)* |
+| EnableTSProjectReferences | *(none)* *(default)* |
+| DefaultCulture | *(none)* *(default)* |
+| ActiveCultures | *(none)* *(default)* |
+| TypeFilterName | *(none)* *(default)* |
+| Barrels | *(none)* *(default)* |
+| Types | *(none)* *(default)* |
+| ProjectPath | *(none)* *(default)* |
+| Facts | `{}` *(default)* |
 
 ### Client feature `NgApp`
 
@@ -82,18 +117,6 @@ Build time:
 |---|---|
 | RequestPath | *(none)* *(default)* |
 | DevServerPort | `4201` |
-| TargetProjectPath | *(none)* *(default)* |
-| DefaultTypeScriptVersion | *(none)* *(default)* |
-| IntegrationMode | *(none)* *(default)* |
-| InstallYarn | *(none)* *(default)* |
-| GitIgnoreCKGenFolder | *(none)* *(default)* |
-| AutoInstallJest | *(none)* *(default)* |
-| EnableTSProjectReferences | *(none)* *(default)* |
-| DefaultCulture | *(none)* *(default)* |
-| ActiveCultures | *(none)* *(default)* |
-| TypeFilterName | *(none)* *(default)* |
-| Barrels | *(none)* *(default)* |
-| Types | *(none)* *(default)* |
 
 ### Client feature `Hosting`
 
