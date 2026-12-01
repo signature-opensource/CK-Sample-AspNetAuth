@@ -20,8 +20,26 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.TransportLayer | Transport |
+| CK.Cris.Executor | CrisExecutionHost |
+
+## The singletons
+
+### Singleton `CrisExecutionHost`
+
+Package: `CK.Cris.Executor`, type: `CK.Cris.CrisExecutionHostConfiguration`
+
+The App is a fleet: its Compile values only (the other ones are the ones of each instance).
+
+| Key | Value |
+|---|---|
 
 ## The party '$Worker-1'
 
 - Full name: `Sample/Auth3/$Worker-1/#Dev`
 - Remotes: `$Auth3`
+
+## The other root keys
+
+The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
+
+`CK-Monitoring`, `Logging`

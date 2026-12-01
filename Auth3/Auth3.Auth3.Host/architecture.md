@@ -16,6 +16,7 @@ The types of the packages of the App project (discovered from its folder).
 
 | Package | Configurable types |
 |---|---|
+| Auth3.Auth3.App | Demo |
 | CK.AppIdentity | DevRunningStatus |
 | CK.AppIdentity.AuthCenter.Local | AuthCenter |
 | CK.AppIdentity.AuthCenter.Oidc | Oidc |
@@ -26,8 +27,11 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.TransportLayer | Transport |
+| CK.Cris.Executor | CrisExecutionHost |
+| CK.Globalization.Abstractions | Globalization |
 | CK.Mailer | MailSender |
 | CK.Mailer.MailKit | MailKit |
+| CK.SqlServer.Setup.Model | SqlServer |
 | CK.UserManagement.UserInvitation | UserInvitation |
 | CK.UserProfile.UserPassword.Lost | PasswordLost |
 
@@ -43,6 +47,34 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 | Databases | *(contains secrets)* *(default)* |
 | GlobalResolution | `false` *(default)* |
 | IgnoreMissingDependencyIsError | `false` *(default)* |
+
+## The singletons
+
+### Singleton `CrisExecutionHost`
+
+Package: `CK.Cris.Executor`, type: `CK.Cris.CrisExecutionHostConfiguration`
+
+| Key | Value |
+|---|---|
+| ParallelRunnerCount | `2` |
+
+### Singleton `Demo`
+
+Package: `Auth3.Auth3.App`, type: `CK.Sample.Auth3.DemoConfiguration`
+
+| Key | Value |
+|---|---|
+| AlbertPassword | *(secret)* |
+| OidcScheme | *(none)* *(default)* |
+| OidcSub | *(none)* *(default)* |
+
+### Singleton `Globalization`
+
+Package: `CK.Globalization.Abstractions`, type: `CK.Globalization.GlobalizationConfiguration`
+
+| Key | Value |
+|---|---|
+| ActiveCultures | *(empty)* *(default)* |
 
 ## The party '$Auth3'
 
@@ -60,3 +92,9 @@ Options: `Oidc`, `Passkey`, `Password`, `Weak`, `UserInvitation`, `PasswordLost`
 Package: `CK.Mailer`
 
 Options: `MailKit`
+
+## The other root keys
+
+The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
+
+`Logging`, `CK-Monitoring`

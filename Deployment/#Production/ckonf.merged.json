@@ -48,18 +48,14 @@
   "AppContexts": {
     "Auth3": {
       "RootPath": "Auth3",
-      "RealObjects": {
-        "SqlServer": {
-          "DefaultDatabaseConnectionString": {
-            "$SECRET": "Auth3:Database"
-          }
+      "SqlServer": {
+        "DefaultDatabaseConnectionString": {
+          "$SECRET": "Auth3:Database"
         }
       },
       "App": {
-        "Singletons": {
-          "CrisExecutionHost": {
-            "ParallelRunnerCount": 2
-          }
+        "CrisExecutionHost": {
+          "ParallelRunnerCount": 2
         },
         "Defaults": {
           "Transport": {

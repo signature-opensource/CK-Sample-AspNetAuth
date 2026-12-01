@@ -1,19 +1,15 @@
 // Generated from ../../ckonf.json: do not edit.
 {
-  "RealObjects": {
-    "SqlServer": {
-      "DefaultDatabaseConnectionString": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true",
-      "$LOCK": {
-        "DefaultDatabaseConnectionString": "Compile"
-      }
+  "SqlServer": {
+    "DefaultDatabaseConnectionString": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true",
+    "$LOCK": {
+      "DefaultDatabaseConnectionString": "Compile"
     }
   },
   "App": {
     "FullName": "Sample/Auth3/$Auth3/#Dev",
-    "Singletons": {
-      "CrisExecutionHost": {
-        "ParallelRunnerCount": 2
-      }
+    "CrisExecutionHost": {
+      "ParallelRunnerCount": 2
     },
     "Defaults": {
       "Transport": {
