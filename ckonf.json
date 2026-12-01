@@ -45,7 +45,7 @@
         // What a deployment can't inherit from the development: the demo data, the mail pickup directory and the passkeys'
         // domain.
         "$PER_DEPLOYMENT": [ "Demo", "Local:MailSender", "Local:AuthCenter:Passkey:RpId" ],
-        // The singletons of the App, projected to the root of the host's appsettings.json.
+        // The singletons of the App, at the same path in the host's appsettings.json ("Singletons:CrisExecutionHost").
         // A run property (CK.Cris.DynamicConfiguration): the initial count of the runners of the Cris commands executed
         // in the background; an operator changes it while Auth3 runs (IConfigurePropertyCommand), the change is kept in
         // the store of Auth3 (unless this value changes: the latest decision wins).

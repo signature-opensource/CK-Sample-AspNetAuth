@@ -217,7 +217,7 @@ public class SampleTests
     [Test]
     public async Task the_ParallelRunnerCount_of_Auth3_is_changed_from_the_Admin_and_kept_Async()
     {
-        const string path = "CrisExecutionHost:ParallelRunnerCount";
+        const string path = "Singletons:CrisExecutionHost:ParallelRunnerCount";
         using var browser = new Browser( AdminUrl );
         await browser.SessionAsync( """["CK.IO.Authentication.Basic.IBasicLoginCommand",{"userName":"Albert","password":"pass","rememberMe":false}]""" );
         string auth3Name = _auth3.Services.GetRequiredService<ApplicationIdentityService>().FullName;
