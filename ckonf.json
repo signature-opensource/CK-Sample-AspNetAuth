@@ -59,6 +59,11 @@
         "Local": {
           "AuthCenter": {
             "SessionLifetime": "1.00:00:00",
+            // The options of the AuthCenter are opt-in: the login methods, the lost password flow and the invitations.
+            "Password": true,
+            "Weak": true,
+            "PasswordLost": true,
+            "UserInvitation": true,
             "Oidc": {
               "Schemes": {
                 // The public demo server of Duende IdentityServer, with its public test client (a known, risk-free secret):
