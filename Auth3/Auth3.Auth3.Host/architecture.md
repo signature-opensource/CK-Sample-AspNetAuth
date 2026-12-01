@@ -26,7 +26,6 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.TransportLayer | Transport |
-| CK.Globalization.StObj | Globalization |
 | CK.Mailer | MailSender |
 | CK.Mailer.MailKit | MailKit |
 | CK.SqlServer.Setup.Model | SqlServer |

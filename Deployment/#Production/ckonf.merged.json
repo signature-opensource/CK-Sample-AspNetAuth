@@ -56,8 +56,10 @@
         }
       },
       "App": {
-        "CrisExecutionHost": {
-          "ParallelRunnerCount": 2
+        "Singletons": {
+          "CrisExecutionHost": {
+            "ParallelRunnerCount": 2
+          }
         },
         "Defaults": {
           "Transport": {
