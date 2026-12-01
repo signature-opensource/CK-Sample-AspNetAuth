@@ -53,7 +53,7 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 
 Package: `CK.AppIdentity.AuthCenter.Local`
 
-Options: `Oidc`, `Passkey`
+Options: `Oidc`, `Passkey`, `Password`, `Weak`, `UserInvitation`, `PasswordLost`
 
 ### Feature `MailSender`
 
