@@ -7,7 +7,6 @@ using CK.DB.User.UserOidc;
 using CK.DB.User.UserPassword;
 using CK.SqlServer;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Threading.Tasks;
@@ -15,7 +14,8 @@ using System.Threading.Tasks;
 namespace CK.Sample.Auth3;
 
 /// <summary>
-/// The demo data of the sample, created when missing when the host starts (configuration section "Demo"):
+/// The demo data of the sample, created when missing when the host starts. Its configuration is the
+/// <see cref="DemoConfiguration"/> (the "Demo" configurable singleton of the App):
 /// <list type="bullet">
 ///   <item>the user "Albert" with the password "Demo:AlbertPassword" (Basic login), administrator of the workspace
 ///   "Demo" (the Admin front's user management);</item>
@@ -41,19 +41,18 @@ public sealed class DemoData : IRealObject
     /// </summary>
     public const string WeakActorName = "Operator";
 
-    // Called when the host starts.
-    Task OnHostStartAsync( IActivityMonitor monitor, IServiceProvider services, IConfiguration configuration ) => EnsureAsync( monitor, services, configuration );
+    // Called when the host starts: the "Demo" configurable singleton is a service, received configured.
+    Task OnHostStartAsync( IActivityMonitor monitor, IServiceProvider services, DemoConfiguration demo ) => EnsureAsync( monitor, services, demo );
 
     /// <summary>
     /// Ensures that the demo data exists.
     /// </summary>
     /// <param name="monitor">The monitor to use.</param>
     /// <param name="services">The application services.</param>
-    /// <param name="configuration">The configuration.</param>
+    /// <param name="demo">The configuration of the demo data.</param>
     /// <returns>The awaitable.</returns>
-    public static async Task EnsureAsync( IActivityMonitor monitor, IServiceProvider services, IConfiguration configuration )
+    public static async Task EnsureAsync( IActivityMonitor monitor, IServiceProvider services, DemoConfiguration demo )
     {
-        var demo = configuration.GetSection( "Demo" );
         using var ctx = new SqlStandardCallContext( monitor );
         var users = services.GetRequiredService<UserTable>();
         var userId = await users.FindByNameAsync( ctx, UserName );
@@ -62,7 +61,7 @@ public sealed class DemoData : IRealObject
             userId = await users.CreateUserAsync( ctx, 1, UserName );
             monitor.Info( $"Demo user '{UserName}' created (#{userId})." );
         }
-        var password = demo["AlbertPassword"];
+        var password = demo.AlbertPassword?.Value;
         if( !string.IsNullOrEmpty( password ) )
         {
             await services.GetRequiredService<UserPasswordTable>().CreateOrUpdatePasswordUserAsync( ctx, 1, userId, password );
@@ -82,8 +81,8 @@ public sealed class DemoData : IRealObject
             }
         }
 
-        var scheme = demo["OidcScheme"];
-        var sub = demo["OidcSub"];
+        var scheme = demo.OidcScheme;
+        var sub = demo.OidcSub;
         if( !string.IsNullOrEmpty( scheme ) && !string.IsNullOrEmpty( sub ) )
         {
             var oidc = services.GetRequiredService<UserOidcTable>();

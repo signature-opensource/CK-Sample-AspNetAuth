@@ -60,7 +60,8 @@ party of an invitation, CK.DB.AppIdentity).
 | `Oidc.<Suffix>` | CK.DB.User.UserOidc | `Oidc.Duende` out of the box: "Continue with Duende", then `bob` / `bob` at the Duende demo server (its first login creates the user `Bob-Smith`). Other schemes: see below. An unknown identity creates its user only for a scheme with `AllowAccountCreation` (`SampleAccountCreation`): otherwise, only an identity bound to a user can log in. Critical level only when the provider authenticated the user recently (the `auth_time` of its identity token): a login on an older provider session is Normal. |
 
 The demo data is created at the start of Auth3 when missing (`DemoData`, a real object of `Auth3.Auth3.App`: its
-`OnHostStartAsync`): Albert (with his password), the
+`OnHostStartAsync`; its configuration is `DemoConfiguration`, the "Demo" configurable singleton of the App, a root
+key of the App in the `ckonf.json`): Albert (with his password), the
 weak actor Operator, and the workspace "Demo" that Albert administers (the Admin's user management).
 
 The Critical level lasts 5 minutes after the authentication (`Local:AuthCenter:CriticalLifetime` of Auth3's

@@ -204,7 +204,7 @@ public class SampleTests
     {
         // The central ckonf.json locks it to the Compile level (the "$LOCK" of the "SqlServer" real object): it is not in the
         // host's appsettings.json, it is in the generated code (the running Auth3 uses its database: the other tests).
-        var connectionString = "RealObjects:SqlServer:DefaultDatabaseConnectionString";
+        var connectionString = "SqlServer:DefaultDatabaseConnectionString";
         File.ReadAllText( TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host/appsettings.json" ) ).ShouldNotContain( "DefaultDatabaseConnectionString" );
         // A configured value is ignored (with a warning): the build wins.
         using var host = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
@@ -219,7 +219,7 @@ public class SampleTests
     [Test]
     public async Task the_ParallelRunnerCount_of_Auth3_is_changed_from_the_Admin_and_kept_Async()
     {
-        const string path = "Singletons:CrisExecutionHost:ParallelRunnerCount";
+        const string path = "CrisExecutionHost:ParallelRunnerCount";
         using var browser = new Browser( AdminUrl );
         await browser.SessionAsync( """["CK.IO.Authentication.Basic.IBasicLoginCommand",{"userName":"Albert","password":"pass","rememberMe":false}]""" );
         string auth3Name = _auth3.Services.GetRequiredService<ApplicationIdentityService>().FullName;
