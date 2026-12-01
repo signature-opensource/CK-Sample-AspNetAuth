@@ -202,9 +202,9 @@ public class SampleTests
     [Test]
     public void the_connection_string_of_Auth3_is_burnt_by_the_build()
     {
-        // The central ckonf.json locks it to the Compile level ("$LOCK" of the SqlServer aspect): it is not in the host's
-        // appsettings.json, it is in the generated code (the running Auth3 uses its database: the other tests).
-        var connectionString = "SqlServer:DefaultDatabaseConnectionString";
+        // The central ckonf.json locks it to the Compile level (the "$LOCK" of the "SqlServer" real object): it is not in the
+        // host's appsettings.json, it is in the generated code (the running Auth3 uses its database: the other tests).
+        var connectionString = "RealObjects:SqlServer:DefaultDatabaseConnectionString";
         File.ReadAllText( TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host/appsettings.json" ) ).ShouldNotContain( "DefaultDatabaseConnectionString" );
         // A configured value is ignored (with a warning): the build wins.
         using var host = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
@@ -212,6 +212,8 @@ public class SampleTests
             [connectionString] = "Server=nowhere;Database=Other"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
         host.Services.GetRequiredService<IConfiguration>()[connectionString].ShouldBe( "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true" );
+        // The "SqlServer" real object gets it as a start value, and the default database takes its connection string from it.
+        host.Services.GetRequiredService<SqlDefaultDatabase>().ConnectionString.ShouldBe( "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true" );
     }
 
     [Test]

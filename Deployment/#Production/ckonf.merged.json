@@ -48,7 +48,7 @@
   "AppContexts": {
     "Auth3": {
       "RootPath": "Auth3",
-      "Aspects": {
+      "RealObjects": {
         "SqlServer": {
           "DefaultDatabaseConnectionString": {
             "$SECRET": "Auth3:Database"

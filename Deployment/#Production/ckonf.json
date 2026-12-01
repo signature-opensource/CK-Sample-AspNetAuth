@@ -17,7 +17,7 @@
       // The database of the deployment: a secret (its value is the configuration key "Secrets:Auth3:Database" of the host).
       // The central "$LOCK" is removed: a secret of the Compile level would be burnt in the binary (its build would need
       // the secret), here the host reads it when it starts.
-      "Aspects": { "SqlServer": { "DefaultDatabaseConnectionString": { "$SECRET": "Auth3:Database" }, "$LOCK": null } },
+      "RealObjects": { "SqlServer": { "DefaultDatabaseConnectionString": { "$SECRET": "Auth3:Database" }, "$LOCK": null } },
       "App": {
         "Defaults": { "Transport": { "ListeningAddress": { "tcp": "0.0.0.0:37300" } } },
         "Local": {
