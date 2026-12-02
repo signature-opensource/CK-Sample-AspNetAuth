@@ -1,34 +1,35 @@
 // Generated from ../../ckonf.json: do not edit.
 {
   "App": {
-    "FullName": "Sample/Auth3/$Admin/#Dev",
-    "Local": {
-      "HttpEndpoint": {
-        "Urls": "http://localhost:5302"
+    "AppIdentity": {
+      "FullName": "Sample/Auth3/$Admin/#Dev",
+      "Local": {
+        "HttpEndpoint": {
+          "Urls": "http://localhost:5302"
+        },
+        "PartyClient": {
+          "App": {
+            "TypeScript": true,
+            "NgApp": {
+              "RequestPath": "/",
+              "DevServerPort": 4300
+            },
+            "Hosting": true
+          }
+        }
       },
-      "PartyClient": {
-        "App": {
-          "TypeScript": true,
-          "NgApp": {
-            "RequestPath": "/",
-            "DevServerPort": 4300
-          },
-          "Hosting": true
+      "Remotes": {
+        "Auth3": {
+          "AuthCenterRemote": true,
+          "Address": "tcp:127.0.0.1:37300",
+          "KeyManagement": {
+            "AutoTrustKey": "Once"
+          }
         }
       }
     },
     "AppProject": "../Auth3.Admin.App",
     "HostProject": "../Auth3.Admin.Host",
-    "Parties": [
-      {
-        "PartyName": "$Auth3",
-        "AuthCenterRemote": true,
-        "Address": "tcp:127.0.0.1:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Once"
-        }
-      }
-    ],
     "Logging": {
       "LogLevel": {
         "Default": "Warning"

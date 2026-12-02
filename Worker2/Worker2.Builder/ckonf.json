@@ -1,29 +1,30 @@
 // Generated from ../../ckonf.json: do not edit.
 {
   "App": {
-    "FullName": "Sample/Auth3/$Worker2/#Dev",
-    "Local": {
-      "KeyManagement": {
-        "TrustAnchors": {
-          "Sample/Auth3/$Auth3/#Dev": "#Dev"
+    "AppIdentity": {
+      "FullName": "Sample/Auth3/$Worker2/#Dev",
+      "Local": {
+        "KeyManagement": {
+          "TrustAnchors": {
+            "Sample/Auth3/$Auth3/#Dev": "#Dev"
+          }
+        }
+      },
+      "Tenants": {
+        "{Name}": {
+          "DomainName": "Sample/Auth3/Customers/{Name}",
+          "MaxInstanceCount": 5
+        }
+      },
+      "Remotes": {
+        "Auth3": {
+          "AuthCenterRemote": {
+            "Anchored": true
+          },
+          "Address": "tcp:127.0.0.1:37300"
         }
       }
     },
-    "Parties": [
-      {
-        "DomainName": "Sample/Auth3/Customers/{Name}",
-        "PartyName": "${Name}",
-        "InstanceCount": 0,
-        "MaxInstanceCount": 5
-      },
-      {
-        "PartyName": "$Auth3",
-        "AuthCenterRemote": {
-          "Anchored": true
-        },
-        "Address": "tcp:127.0.0.1:37300"
-      }
-    ],
     "AppProject": "../Auth3.Worker2.App",
     "HostProject": "../Auth3.Worker2.Host",
     "Logging": {

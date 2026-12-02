@@ -57,45 +57,47 @@
         "CrisExecutionHost": {
           "ParallelRunnerCount": 2
         },
-        "Defaults": {
-          "Transport": {
-            "ListeningAddress": {
-              "tcp": "0.0.0.0:37300"
-            }
-          }
-        },
-        "Local": {
-          "AuthCenter": {
-            "SessionLifetime": "1.00:00:00",
-            "Password": true,
-            "Weak": true,
-            "PasswordLost": true,
-            "UserInvitation": true,
-            "Oidc": {
-              "Schemes": {
-                "Duende": {
-                  "Authority": "https://demo.duendesoftware.com",
-                  "ClientId": "interactive.confidential",
-                  "ClientSecret": "secret",
-                  "Scopes": "openid profile email",
-                  "GetClaimsFromUserInfoEndpoint": true,
-                  "AllowAccountCreation": true
-                }
+        "AppIdentity": {
+          "Defaults": {
+            "Transport": {
+              "ListeningAddress": {
+                "tcp": "0.0.0.0:37300"
               }
-            },
-            "Passkey": {
-              "RpName": "CK Sample",
-              "RpId": "sample.example.com"
             }
           },
-          "MailSender": {
-            "MailKit": {
-              "Senders": {
-                "NoReply": {
-                  "SendEmail": true,
-                  "UsePickupDirectory": false,
-                  "Host": "smtp.sample.example.com",
-                  "From": "noreply@sample.example.com"
+          "Local": {
+            "AuthCenter": {
+              "SessionLifetime": "1.00:00:00",
+              "Password": true,
+              "Weak": true,
+              "PasswordLost": true,
+              "UserInvitation": true,
+              "Oidc": {
+                "Schemes": {
+                  "Duende": {
+                    "Authority": "https://demo.duendesoftware.com",
+                    "ClientId": "interactive.confidential",
+                    "ClientSecret": "secret",
+                    "Scopes": "openid profile email",
+                    "GetClaimsFromUserInfoEndpoint": true,
+                    "AllowAccountCreation": true
+                  }
+                }
+              },
+              "Passkey": {
+                "RpName": "CK Sample",
+                "RpId": "sample.example.com"
+              }
+            },
+            "MailSender": {
+              "MailKit": {
+                "Senders": {
+                  "NoReply": {
+                    "SendEmail": true,
+                    "UsePickupDirectory": false,
+                    "Host": "smtp.sample.example.com",
+                    "From": "noreply@sample.example.com"
+                  }
                 }
               }
             }
@@ -106,37 +108,39 @@
     "Front": {
       "RootPath": "Front",
       "App": {
-        "Local": {
-          "PartyClient": {
-            "App": {
-              "TypeScript": true,
-              "NgApp": {
-                "RequestPath": "/",
-                "DevServerPort": 4200
+        "AppIdentity": {
+          "Local": {
+            "PartyClient": {
+              "App": {
+                "TypeScript": true,
+                "NgApp": {
+                  "RequestPath": "/",
+                  "DevServerPort": 4200
+                },
+                "Hosting": true
               },
-              "Hosting": true
+              "MiniApp": {
+                "Types": [
+                  "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
+                  "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
+                  "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
+                  "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
+                  "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
+                ],
+                "TypeScript": true,
+                "NgApp": {
+                  "DevServerPort": 4201
+                },
+                "Hosting": true
+              }
             },
-            "MiniApp": {
-              "Types": [
-                "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
-                "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
-                "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
-                "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
-                "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
-              ],
-              "TypeScript": true,
-              "NgApp": {
-                "DevServerPort": 4201
-              },
-              "Hosting": true
-            }
-          },
-          "HttpEndpoint": {
-            "Urls": "http://*:5300"
-          },
-          "KeyManagement": {
-            "EnlistTicket": {
-              "$SECRET?": "Enlist:Front"
+            "HttpEndpoint": {
+              "Urls": "http://*:5300"
+            },
+            "KeyManagement": {
+              "EnlistTicket": {
+                "$SECRET?": "Enlist:Front"
+              }
             }
           }
         }
@@ -145,23 +149,25 @@
     "Admin": {
       "RootPath": "Admin",
       "App": {
-        "Local": {
-          "PartyClient": {
-            "App": {
-              "TypeScript": true,
-              "NgApp": {
-                "RequestPath": "/",
-                "DevServerPort": 4300
-              },
-              "Hosting": true
-            }
-          },
-          "HttpEndpoint": {
-            "Urls": "http://*:5302"
-          },
-          "KeyManagement": {
-            "EnlistTicket": {
-              "$SECRET?": "Enlist:Admin"
+        "AppIdentity": {
+          "Local": {
+            "PartyClient": {
+              "App": {
+                "TypeScript": true,
+                "NgApp": {
+                  "RequestPath": "/",
+                  "DevServerPort": 4300
+                },
+                "Hosting": true
+              }
+            },
+            "HttpEndpoint": {
+              "Urls": "http://*:5302"
+            },
+            "KeyManagement": {
+              "EnlistTicket": {
+                "$SECRET?": "Enlist:Admin"
+              }
             }
           }
         }
@@ -181,10 +187,12 @@
         },
         "InstanceCount": 3,
         "MaxInstanceCount": 6,
-        "Local": {
-          "KeyManagement": {
-            "EnlistTicket": {
-              "$SECRET?": "Enlist:Worker-{Name}"
+        "AppIdentity": {
+          "Local": {
+            "KeyManagement": {
+              "EnlistTicket": {
+                "$SECRET?": "Enlist:Worker-{Name}"
+              }
             }
           }
         }
@@ -193,18 +201,18 @@
     "Worker2": {
       "RootPath": "Worker2",
       "App": {
-        "Parties": [
-          {
-            "DomainName": "Sample/Auth3/Customers/{Name}",
-            "PartyName": "${Name}",
-            "InstanceCount": 0,
-            "MaxInstanceCount": 5
-          }
-        ],
-        "Local": {
-          "KeyManagement": {
-            "EnlistTicket": {
-              "$SECRET?": "Enlist:Worker2"
+        "AppIdentity": {
+          "Tenants": {
+            "{Name}": {
+              "DomainName": "Sample/Auth3/Customers/{Name}",
+              "MaxInstanceCount": 5
+            }
+          },
+          "Local": {
+            "KeyManagement": {
+              "EnlistTicket": {
+                "$SECRET?": "Enlist:Worker2"
+              }
             }
           }
         }

@@ -1,48 +1,49 @@
 // Generated from ../../ckonf.json: do not edit.
 {
   "App": {
-    "FullName": "Sample/Auth3/$Front/#Dev",
-    "Local": {
-      "HttpEndpoint": {
-        "Urls": "http://localhost:5300"
-      },
-      "PartyClient": {
-        "App": {
-          "TypeScript": true,
-          "NgApp": {
-            "RequestPath": "/",
-            "DevServerPort": 4200
-          },
-          "Hosting": true
+    "AppIdentity": {
+      "FullName": "Sample/Auth3/$Front/#Dev",
+      "Local": {
+        "HttpEndpoint": {
+          "Urls": "http://localhost:5300"
         },
-        "MiniApp": {
-          "Types": [
-            "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
-            "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
-            "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
-            "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
-            "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
-          ],
-          "TypeScript": true,
-          "NgApp": {
-            "DevServerPort": 4201
+        "PartyClient": {
+          "App": {
+            "TypeScript": true,
+            "NgApp": {
+              "RequestPath": "/",
+              "DevServerPort": 4200
+            },
+            "Hosting": true
           },
-          "Hosting": true
+          "MiniApp": {
+            "Types": [
+              "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
+              "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
+              "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
+              "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
+              "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
+            ],
+            "TypeScript": true,
+            "NgApp": {
+              "DevServerPort": 4201
+            },
+            "Hosting": true
+          }
+        }
+      },
+      "Remotes": {
+        "Auth3": {
+          "AuthCenterRemote": true,
+          "Address": "tcp:127.0.0.1:37300",
+          "KeyManagement": {
+            "AutoTrustKey": "Once"
+          }
         }
       }
     },
     "AppProject": "../Auth3.Front.App",
     "HostProject": "../Auth3.Front.Host",
-    "Parties": [
-      {
-        "PartyName": "$Auth3",
-        "AuthCenterRemote": true,
-        "Address": "tcp:127.0.0.1:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Once"
-        }
-      }
-    ],
     "Logging": {
       "LogLevel": {
         "Default": "Warning"

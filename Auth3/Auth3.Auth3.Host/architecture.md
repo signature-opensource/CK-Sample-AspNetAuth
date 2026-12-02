@@ -24,6 +24,7 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.AuthCenter.Password | Password |
 | CK.AppIdentity.AuthCenter.Remote | AuthCenterRemote |
 | CK.AppIdentity.AuthCenter.Weak | Weak |
+| CK.AppIdentity.Configuration | AppIdentity |
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.TransportLayer | Transport |
@@ -50,6 +51,23 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 | IgnoreMissingDependencyIsError | `false` *(default)* |
 
 ## The singletons
+
+### Singleton `AppIdentity`
+
+Package: `CK.AppIdentity.Configuration`, type: `CK.AppIdentity.AppIdentityConfiguration`
+
+| Key | Value |
+|---|---|
+| FullName | `Sample/Auth3/$Auth3/#Dev` |
+| DomainName | *(none)* *(default)* |
+| PartyName | *(none)* *(default)* |
+| EnvironmentName | *(none)* *(default)* |
+| Local | `{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":{"AuthCenter":{"Key":"AuthCenter","Path":"ckonf:App:AppIdentity:Local:AuthCenter","Value":null},"MailSender":{"Key":"MailSender","Path":"ckonf:App:AppIdentity:Local:MailSender","Value":null}}}` |
+| Remotes | `{"Front":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":null,"DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":{"AuthCenterRemote":{"Key":"AuthCenterRemote","Path":"ckonf:App:AppIdentity:Remotes:Front:AuthCenterRemote","Value":"True"},"KeyManagement":{"Key":"KeyManagement","Path":"ckonf:App:AppIdentity:Remotes:Front:KeyManagement","Value":null}}},"Admin":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":null,"DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":{"AuthCenterRemote":{"Key":"AuthCenterRemote","Path":"ckonf:App:AppIdentity:Remotes:Admin:AuthCenterRemote","Value":"True"},"KeyManagement":{"Key":"KeyManagement","Path":"ckonf:App:AppIdentity:Remotes:Admin:KeyManagement","Value":null}}},"Worker-{Name}":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":null,"DefaultAssembly":null,"Assemblies":null,"InstanceCount":2,"Instances":null,"MaxInstanceCount":4,"IsTemplate":true,"Features":{"KeyManagement":{"Key":"KeyManagement","Path":"ckonf:App:AppIdentity:Remotes:Worker-{Name}:KeyManagement","Value":null}}},"Worker2":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":null,"DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":{"KeyManagement":{"Key":"KeyManagement","Path":"ckonf:App:AppIdentity:Remotes:Worker2:KeyManagement","Value":null}}}}` |
+| Tenants | `{}` *(default)* |
+| StoreRootPath | *(none)* *(default)* |
+| TrashBinRetention | `7.00:00:00` *(default)* |
+| StrictConfigurationMode | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 

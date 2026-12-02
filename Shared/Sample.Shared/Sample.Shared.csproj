@@ -6,17 +6,17 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- What the hosts share: a party command handled by every party (IWhoAmIQCommand). -->
-    <PackageReference Include="CK.Cris.Authentication" Version="3.0.0-0.uc.4.ci.247" />
-    <PackageReference Include="CK.AppIdentity.Abstractions" Version="3.0.0-0.uc.4.ci.244" />
+    <PackageReference Include="CK.Cris.Authentication" Version="3.0.0-0.uc.4.ci.249" />
+    <PackageReference Include="CK.AppIdentity.Abstractions" Version="3.0.0-0.uc.4.ci.250" />
     <!-- The application's Poco leaves (IUserProfile, ICombinedWorkspaceUser): Auth3 materializes them, the
          fronts read them. Every party knows the same Poco, with the same properties. -->
-    <PackageReference Include="CK.IO.UserProfile" Version="3.0.0-0.uc.4.ci.253" />
-    <PackageReference Include="CK.IO.UserProfile.Workspace" Version="18.0.0-0.uc.4.ci.136" />
-    <PackageReference Include="CK.IO.User.PreferredCulture" Version="3.0.0-0.uc.4.ci.141" />
-    <PackageReference Include="CK.IO.User.UserPassword.Reset" Version="31.0.0-0.uc.4.ci.147" />
-    <PackageReference Include="CK.IO.User.UserBanned" Version="4.0.0-0.uc.4.ci.134" />
-    <PackageReference Include="CK.IO.UserManagement.UserBanned" Version="3.0.0-0.uc.4.ci.187" />
-    <PackageReference Include="CK.IO.Admin" Version="3.0.0-0.uc.4.ci.187" />
-    <PackageReference Include="CK.IO.UserManagement.UserInvitation" Version="3.0.0-0.uc.4.ci.187" />
+    <PackageReference Include="CK.IO.UserProfile" Version="3.0.0-0.uc.4.ci.255" />
+    <PackageReference Include="CK.IO.UserProfile.Workspace" Version="18.0.0-0.uc.4.ci.138" />
+    <PackageReference Include="CK.IO.User.PreferredCulture" Version="3.0.0-0.uc.4.ci.143" />
+    <PackageReference Include="CK.IO.User.UserPassword.Reset" Version="31.0.0-0.uc.4.ci.148" />
+    <PackageReference Include="CK.IO.User.UserBanned" Version="4.0.0-0.uc.4.ci.135" />
+    <PackageReference Include="CK.IO.UserManagement.UserBanned" Version="3.0.0-0.uc.4.ci.190" />
+    <PackageReference Include="CK.IO.Admin" Version="3.0.0-0.uc.4.ci.190" />
+    <PackageReference Include="CK.IO.UserManagement.UserInvitation" Version="3.0.0-0.uc.4.ci.190" />
   </ItemGroup>
 </Project>

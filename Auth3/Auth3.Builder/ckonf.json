@@ -7,50 +7,78 @@
     }
   },
   "App": {
-    "FullName": "Sample/Auth3/$Auth3/#Dev",
     "CrisExecutionHost": {
       "ParallelRunnerCount": 2
     },
-    "Defaults": {
-      "Transport": {
-        "ListeningAddress": {
-          "tcp": "127.0.0.1:37300"
-        }
-      }
-    },
-    "Local": {
-      "AuthCenter": {
-        "SessionLifetime": "1.00:00:00",
-        "Password": true,
-        "Weak": true,
-        "PasswordLost": true,
-        "UserInvitation": true,
-        "Oidc": {
-          "Schemes": {
-            "Duende": {
-              "Authority": "https://demo.duendesoftware.com",
-              "ClientId": "interactive.confidential",
-              "ClientSecret": "secret",
-              "Scopes": "openid profile email",
-              "GetClaimsFromUserInfoEndpoint": true,
-              "AllowAccountCreation": true
-            }
+    "AppIdentity": {
+      "FullName": "Sample/Auth3/$Auth3/#Dev",
+      "Defaults": {
+        "Transport": {
+          "ListeningAddress": {
+            "tcp": "127.0.0.1:37300"
           }
-        },
-        "Passkey": {
-          "RpId": "localhost",
-          "RpName": "CK Sample"
         }
       },
-      "MailSender": {
-        "MailKit": {
-          "Senders": {
-            "NoReply": {
-              "SendEmail": false,
-              "UsePickupDirectory": true,
-              "PickupDirectory": "Mails",
-              "From": "noreply@sample.local"
+      "Local": {
+        "AuthCenter": {
+          "SessionLifetime": "1.00:00:00",
+          "Password": true,
+          "Weak": true,
+          "PasswordLost": true,
+          "UserInvitation": true,
+          "Oidc": {
+            "Schemes": {
+              "Duende": {
+                "Authority": "https://demo.duendesoftware.com",
+                "ClientId": "interactive.confidential",
+                "ClientSecret": "secret",
+                "Scopes": "openid profile email",
+                "GetClaimsFromUserInfoEndpoint": true,
+                "AllowAccountCreation": true
+              }
             }
+          },
+          "Passkey": {
+            "RpId": "localhost",
+            "RpName": "CK Sample"
+          }
+        },
+        "MailSender": {
+          "MailKit": {
+            "Senders": {
+              "NoReply": {
+                "SendEmail": false,
+                "UsePickupDirectory": true,
+                "PickupDirectory": "Mails",
+                "From": "noreply@sample.local"
+              }
+            }
+          }
+        }
+      },
+      "Remotes": {
+        "Front": {
+          "AuthCenterRemote": true,
+          "KeyManagement": {
+            "AutoTrustKey": "Once"
+          }
+        },
+        "Admin": {
+          "AuthCenterRemote": true,
+          "KeyManagement": {
+            "AutoTrustKey": "Once"
+          }
+        },
+        "Worker-{Name}": {
+          "InstanceCount": 2,
+          "MaxInstanceCount": 4,
+          "KeyManagement": {
+            "AutoTrustKey": "Never"
+          }
+        },
+        "Worker2": {
+          "KeyManagement": {
+            "AutoTrustKey": "Never"
           }
         }
       }
@@ -60,36 +88,6 @@
     },
     "AppProject": "../Auth3.Auth3.App",
     "HostProject": "../Auth3.Auth3.Host",
-    "Parties": [
-      {
-        "PartyName": "$Front",
-        "AuthCenterRemote": true,
-        "KeyManagement": {
-          "AutoTrustKey": "Once"
-        }
-      },
-      {
-        "PartyName": "$Admin",
-        "AuthCenterRemote": true,
-        "KeyManagement": {
-          "AutoTrustKey": "Once"
-        }
-      },
-      {
-        "PartyName": "$Worker-{Name}",
-        "InstanceCount": 2,
-        "MaxInstanceCount": 4,
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      },
-      {
-        "PartyName": "$Worker2",
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    ],
     "Logging": {
       "LogLevel": {
         "Default": "Warning"

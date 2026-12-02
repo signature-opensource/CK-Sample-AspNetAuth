@@ -1,7 +1,6 @@
 // Generated from ../../ckonf.json: do not edit.
 {
   "App": {
-    "FullName": "Sample/Auth3/$Worker-{Name}/#Dev",
     "InstanceCount": 2,
     "MaxInstanceCount": 4,
     "CK-Monitoring": {
@@ -17,15 +16,17 @@
     },
     "AppProject": "../Auth3.Worker.App",
     "HostProject": "../Auth3.Worker.Host",
-    "Parties": [
-      {
-        "PartyName": "$Auth3",
-        "Address": "tcp:127.0.0.1:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Once"
+    "AppIdentity": {
+      "FullName": "Sample/Auth3/$Worker-{Name}/#Dev",
+      "Remotes": {
+        "Auth3": {
+          "Address": "tcp:127.0.0.1:37300",
+          "KeyManagement": {
+            "AutoTrustKey": "Once"
+          }
         }
       }
-    ],
+    },
     "Logging": {
       "LogLevel": {
         "Default": "Warning"
