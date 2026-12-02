@@ -134,8 +134,8 @@ with the code that the waiting party shows (see
   caller as a candidate, an operator approves it on the same page ("A new instance of $Worker-{Name}"). Its approved
   identity is kept by Auth3 (pinned in the store): it is still a remote of Auth3 after a restart. The approval page lists
   the approved instances, "Remove" forgets one (it can be approved again).
-- **Worker2 anchors the AuthCenter.** It designates Auth3 as its AuthCenter (`"Local:AuthCenterRemote:Party"`) and
-  anchors it (`"Local:KeyManagement:TrustAnchors"`: `"#Dev"`, the checkpoint of Auth3's key event log read from its
+- **Worker2 anchors the AuthCenter.** Its link to Auth3 declares the anchored AuthCenter
+  (`"AuthCenterRemote": { "Anchored": true }`) and Worker2 anchors it (`"Local:KeyManagement:TrustAnchors"`: `"#Dev"`, the checkpoint of Auth3's key event log read from its
   running status in `#Dev/Store`): no trust on first use, Auth3 is verified from its anchor.
   Auth3 refuses Worker2 until an operator approves it, like the Worker. The difference is the enlistment URL: the
   AuthCenter states the approval page of the System (CK.AppIdentity.AuthCenter.Enlistment), Worker2 verifies the

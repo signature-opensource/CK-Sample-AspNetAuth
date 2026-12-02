@@ -76,7 +76,6 @@
     "Worker2": {
       "App": {
         "Local": {
-          "AuthCenterRemote": { "Party": "Sample/Auth3/$Auth3/#Production" },
           // The anchor of Auth3 comes with the pre-authorized enlistment ticket of Worker2 (an optional secret, given at
           // its first start only: "Secrets__Enlist__Worker2"): the ticket carries the checkpoint of Auth3, Auth3 trusts
           // the key of Worker2 at once (no approval code). An operator opens it on the approval page ("Expect a party")
@@ -91,7 +90,7 @@
     { "From": "$Front", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
     { "From": "$Admin", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
     { "From": "$Worker-{Name}", "To": "$Auth3", "Link": { "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Worker2", "To": "$Auth3", "Link": { "Address": "tcp:auth3.sample.example.com:37300" } },
+    { "From": "$Worker2", "To": "$Auth3", "Link": { "AuthCenterRemote": { "Anchored": true }, "Address": "tcp:auth3.sample.example.com:37300" } },
     { "From": "$Auth3", "To": "$Front", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Never" } } },
     { "From": "$Auth3", "To": "$Admin", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Never" } } },
     { "From": "$Auth3", "To": "$Worker-{Name}", "Link": { "KeyManagement": { "AutoTrustKey": "Never" } } },

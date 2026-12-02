@@ -182,13 +182,12 @@
     "Worker2": {
       "RootPath": "Worker2",
       "App": {
-        // The full name of the AuthCenter and its anchor are the ones of a deployment.
-        "$PER_DEPLOYMENT": [ "Local:AuthCenterRemote:Party", "Local:KeyManagement:TrustAnchors" ],
+        // The anchor of the AuthCenter is the one of a deployment.
+        "$PER_DEPLOYMENT": [ "Local:KeyManagement:TrustAnchors" ],
         "Local": {
-          // The AuthCenter of the System is Auth3: it is designated by its full name and anchored ("#Dev": its
-          // checkpoint is read from its running status in the dev store). Worker2 verifies what the AuthCenter states, whatever
-          // the path: the approval page of the System (an authenticated enlistment URL).
-          "AuthCenterRemote": { "Party": "Sample/Auth3/$Auth3/#Dev" },
+          // The AuthCenter of the System is Auth3 (its link declares the anchored AuthCenter, below): it is anchored
+          // ("#Dev": its checkpoint is read from its running status in the dev store). Worker2 verifies what the AuthCenter
+          // states, whatever the path: the approval page of the System (an authenticated enlistment URL).
           "KeyManagement": {
             "TrustAnchors": {
               "Sample/Auth3/$Auth3/#Dev": "#Dev"
@@ -221,9 +220,10 @@
     { "From": "$Admin", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } } },
     // Each Worker trusts Auth3, the party it is configured to reach, at its first contact (a trust on first use).
     { "From": "$Worker-{Name}", "To": "$Auth3", "Link": { "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } } },
-    // Unlike the Worker, no "AutoTrustKey": Auth3 is anchored, its key event log is verified from the anchor (never a
-    // trust on first use).
-    { "From": "$Worker2", "To": "$Auth3", "Link": { "Address": "tcp:127.0.0.1:37300" } },
+    // Worker2 uses Auth3 as its anchored AuthCenter: it reads the proofs itself and verifies the statements of Auth3 with
+    // its anchor. Unlike the Worker, no "AutoTrustKey": Auth3 is anchored, its key event log is verified from the anchor
+    // (never a trust on first use).
+    { "From": "$Worker2", "To": "$Auth3", "Link": { "AuthCenterRemote": { "Anchored": true }, "Address": "tcp:127.0.0.1:37300" } },
 
     // The remotes of the AuthCenter: the Front and the Admin (the back-office: the user management, the approval page).
     // Their keys are pinned at their first connection (a demo: production pins them explicitly).
