@@ -12,7 +12,7 @@
     <PackageReference Include="CK.Cris.AspNet.Engine" Version="3.0.0-0.linux" />
     <PackageReference Include="CK.Poco.Exchange.Engine" Version="36.0.0-0.linux" />
     <PackageReference Include="CK.Poco.Exc.Json.Engine" Version="36.0.0-0.linux" />
-    <PackageReference Include="CK.TypeScript.Engine" Version="3.0.0-0.linux" />
+    <PackageReference Include="CK.TypeScript.Engine" Version="3.0.0" />
     <PackageReference Include="CK.TS.Angular.Engine" Version="3.0.1-0.linux" />
     <!-- Declaring dependencies here enables change detection in source projects and automatic code source regeneration into the .Host project. -->
     <ProjectReference Include="..\Admin.App\Admin.App.csproj" />
