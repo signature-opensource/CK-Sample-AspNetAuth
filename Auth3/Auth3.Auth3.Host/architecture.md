@@ -29,6 +29,7 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.TransportLayer | Transport |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.Globalization.Abstractions | Globalization |
+| CK.Mail.SharedLayout | MailBranding |
 | CK.Mailer | MailSender |
 | CK.Mailer.MailKit | MailKit |
 | CK.SqlServer.Setup.Model | SqlServer |

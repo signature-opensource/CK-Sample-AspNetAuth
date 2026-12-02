@@ -3,9 +3,6 @@
   "App": {
     "FullName": "Sample/Auth3/$Worker2/#Dev",
     "Local": {
-      "AuthCenterRemote": {
-        "Party": "Sample/Auth3/$Auth3/#Dev"
-      },
       "KeyManagement": {
         "TrustAnchors": {
           "Sample/Auth3/$Auth3/#Dev": "#Dev"
@@ -21,6 +18,9 @@
       },
       {
         "PartyName": "$Auth3",
+        "AuthCenterRemote": {
+          "Anchored": true
+        },
         "Address": "tcp:127.0.0.1:37300"
       }
     ],

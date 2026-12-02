@@ -202,9 +202,6 @@
           }
         ],
         "Local": {
-          "AuthCenterRemote": {
-            "Party": "Sample/Auth3/$Auth3/#Production"
-          },
           "KeyManagement": {
             "EnlistTicket": {
               "$SECRET?": "Enlist:Worker2"
@@ -251,6 +248,9 @@
       "From": "$Worker2",
       "To": "$Auth3",
       "Link": {
+        "AuthCenterRemote": {
+          "Anchored": true
+        },
         "Address": "tcp:auth3.sample.example.com:37300"
       }
     },

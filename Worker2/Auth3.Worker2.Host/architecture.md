@@ -38,10 +38,6 @@ Package: `CK.Cris.Executor`, type: `CK.Cris.CrisExecutionHostConfiguration`
 - Full name: `Sample/Auth3/$Worker2/#Dev`
 - Remotes: `$Auth3`
 
-### Feature `AuthCenterRemote`
-
-Package: `CK.AppIdentity.AuthCenter.Remote`
-
 ### Feature `KeyManagement`
 
 Package: `CK.AppIdentity.KeyManagement`
