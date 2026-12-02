@@ -1,7 +1,7 @@
 {
   // The central configuration of the solution: its five parties and their links. The ckonf.json of each Builder is
   // generated from its AppContext below when the Builder runs (then the appsettings.json of its host, from its App, without the
-  // compile time keys; the keys of its party go in the "CK-AppIdentity" section): edit this file, not the projections.
+  // compile time keys; its party is its "AppIdentity" section): edit this file, not the projections.
 
   // A development configuration: the full name of each party is "Sample/Auth3/$<Party>/#Dev" (the environment is "#Dev"
   // by default), whatever the run mode of the host. The other deployments are overlays of it, in the Deployment folder
@@ -43,67 +43,69 @@
       "App": {
         // What a deployment can't inherit from the development: the demo data, the mail pickup directory and the passkeys'
         // domain.
-        "$PER_DEPLOYMENT": [ "Demo", "Local:MailSender", "Local:AuthCenter:Passkey:RpId" ],
+        "$PER_DEPLOYMENT": [ "Demo", "AppIdentity:Local:MailSender", "AppIdentity:Local:AuthCenter:Passkey:RpId" ],
         // The configurable singletons of the App are its root keys, by their name, at the same root key in the host's
         // appsettings.json ("CrisExecutionHost": CrisExecutionHostConfiguration, CK.Cris.Executor).
         // A run property (CK.Cris.DynamicConfiguration): the initial count of the runners of the Cris commands executed
         // in the background; an operator changes it while Auth3 runs (IConfigurePropertyCommand), the change is kept in
         // the store of Auth3 (unless this value changes: the latest decision wins).
         "CrisExecutionHost": { "ParallelRunnerCount": 2 },
-        "Defaults": {
-          // The fronts (the remotes without an address) connect here.
-          "Transport": { "ListeningAddress": { "tcp": "127.0.0.1:37300" } }
-        },
-        // This application is the "AuthCenter" (CK.AppIdentity.AuthCenter.Local).
-        "Local": {
-          "AuthCenter": {
-            "SessionLifetime": "1.00:00:00",
-            // The options of the AuthCenter are opt-in: the login methods, the lost password flow and the invitations.
-            "Password": true,
-            "Weak": true,
-            "PasswordLost": true,
-            "UserInvitation": true,
-            "Oidc": {
-              "Schemes": {
-                // The public demo server of Duende IdentityServer, with its public test client (a known, risk-free secret):
-                // log in as bob / bob. Its first login creates the user "Bob-Smith" (SampleAccountCreation, named from the
-                // "name" claim that the demo server returns from its UserInfo endpoint only).
-                "Duende": {
-                  "Authority": "https://demo.duendesoftware.com",
-                  "ClientId": "interactive.confidential",
-                  "ClientSecret": "secret",
-                  "Scopes": "openid profile email",
-                  "GetClaimsFromUserInfoEndpoint": true,
-                  "AllowAccountCreation": true
-                  // The callback is the endpoint of the party through which the user logs in (the Front): derived from the
-                  // public URL that this party announces. Register "http://localhost:5300/.auth/oidc/callback" at the provider.
-                }
-                // Another scheme (a real provider) holds its secret as a handle, { "$SECRET": "Google:ClientSecret" }, whose value
-                // is in "#Dev/Secrets.json" (see the README).
-              }
-            },
-            "Passkey": {
-              // The passkeys are bound to this domain: changing it orphans every registered passkey (a deployment constant).
-              // "localhost" is a secure context for the browsers, so the http front works; any other host needs https.
-              "RpId": "localhost",
-              "RpName": "CK Sample"
-              // The accepted origins are the ones of the parties (their public URL, announced: the Front, the Admin).
-            }
-            // The approval page of the System is the Admin (the "Enlistment" fact of its client application): Auth3 reads it
-            // from the description of the Admin and states its URL to the System. Nothing to configure.
+        "AppIdentity": {
+          "Defaults": {
+            // The fronts (the remotes without an address) connect here.
+            "Transport": { "ListeningAddress": { "tcp": "127.0.0.1:37300" } }
           },
-          // The links of the mails (an invitation, a lost password) open the client application of the party through which
-          // the request was made (its public URL, announced): the Admin, where the registration and the password recovery
-          // pages are.
-          // The mails are written in a pickup directory (a demo: nothing is sent).
-          "MailSender": {
-            "MailKit": {
-              "Senders": {
-                "NoReply": {
-                  "SendEmail": false,
-                  "UsePickupDirectory": true,
-                  "PickupDirectory": "Mails",
-                  "From": "noreply@sample.local"
+          // This application is the "AuthCenter" (CK.AppIdentity.AuthCenter.Local).
+          "Local": {
+            "AuthCenter": {
+              "SessionLifetime": "1.00:00:00",
+              // The options of the AuthCenter are opt-in: the login methods, the lost password flow and the invitations.
+              "Password": true,
+              "Weak": true,
+              "PasswordLost": true,
+              "UserInvitation": true,
+              "Oidc": {
+                "Schemes": {
+                  // The public demo server of Duende IdentityServer, with its public test client (a known, risk-free secret):
+                  // log in as bob / bob. Its first login creates the user "Bob-Smith" (SampleAccountCreation, named from the
+                  // "name" claim that the demo server returns from its UserInfo endpoint only).
+                  "Duende": {
+                    "Authority": "https://demo.duendesoftware.com",
+                    "ClientId": "interactive.confidential",
+                    "ClientSecret": "secret",
+                    "Scopes": "openid profile email",
+                    "GetClaimsFromUserInfoEndpoint": true,
+                    "AllowAccountCreation": true
+                    // The callback is the endpoint of the party through which the user logs in (the Front): derived from the
+                    // public URL that this party announces. Register "http://localhost:5300/.auth/oidc/callback" at the provider.
+                  }
+                  // Another scheme (a real provider) holds its secret as a handle, { "$SECRET": "Google:ClientSecret" }, whose value
+                  // is in "#Dev/Secrets.json" (see the README).
+                }
+              },
+              "Passkey": {
+                // The passkeys are bound to this domain: changing it orphans every registered passkey (a deployment constant).
+                // "localhost" is a secure context for the browsers, so the http front works; any other host needs https.
+                "RpId": "localhost",
+                "RpName": "CK Sample"
+                // The accepted origins are the ones of the parties (their public URL, announced: the Front, the Admin).
+              }
+              // The approval page of the System is the Admin (the "Enlistment" fact of its client application): Auth3 reads it
+              // from the description of the Admin and states its URL to the System. Nothing to configure.
+            },
+            // The links of the mails (an invitation, a lost password) open the client application of the party through which
+            // the request was made (its public URL, announced): the Admin, where the registration and the password recovery
+            // pages are.
+            // The mails are written in a pickup directory (a demo: nothing is sent).
+            "MailSender": {
+              "MailKit": {
+                "Senders": {
+                  "NoReply": {
+                    "SendEmail": false,
+                    "UsePickupDirectory": true,
+                    "PickupDirectory": "Mails",
+                    "From": "noreply@sample.local"
+                  }
                 }
               }
             }
@@ -123,29 +125,31 @@
       // This application is a remote of an AuthCenter (CK.AppIdentity.AuthCenter.Remote), and a web server: its
       // "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
       "App": {
-        "Local": {
-          // The "Main" endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
-          "HttpEndpoint": { "Urls": "http://localhost:5300" },
-          // The two client applications of the Front host: Angular applications ("TypeScript" and "NgApp") served by the host ("Hosting"). Their
-          // name gives their project ("Clients/{Name}"), the TypeFilterName of the types they exchange with this host
-          // ("TypeScript{Name}") and their request path ("/{kebab-name}" unless set); they are served by their dev server on
-          // their DevServerPort in Development, by their built files otherwise.
-          "PartyClient": {
-            // The application (the authentication, the profile, the home page), served at "/".
-            "App": { "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4200 }, "Hosting": true },
-            // A client application without authentication, served at "/mini-app/": it sends the IFrontInfoQCommand. It lists
-            // its types (the types drive): the Cris client package (and what it requires), not the App's pages, authentication
-            // and styles, and its client features (TypeScript, NgApp and Hosting: a key doesn't bring its feature in a restricted set).
-            "MiniApp": {
-              "Types": [
-                "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
-                "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
-                "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
-                "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
-                "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
-              ],
-              "TypeScript": true, "NgApp": { "DevServerPort": 4201 },
-              "Hosting": true
+        "AppIdentity": {
+          "Local": {
+            // The "Main" endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
+            "HttpEndpoint": { "Urls": "http://localhost:5300" },
+            // The two client applications of the Front host: Angular applications ("TypeScript" and "NgApp") served by the host ("Hosting"). Their
+            // name gives their project ("Clients/{Name}"), the TypeFilterName of the types they exchange with this host
+            // ("TypeScript{Name}") and their request path ("/{kebab-name}" unless set); they are served by their dev server on
+            // their DevServerPort in Development, by their built files otherwise.
+            "PartyClient": {
+              // The application (the authentication, the profile, the home page), served at "/".
+              "App": { "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4200 }, "Hosting": true },
+              // A client application without authentication, served at "/mini-app/": it sends the IFrontInfoQCommand. It lists
+              // its types (the types drive): the Cris client package (and what it requires), not the App's pages, authentication
+              // and styles, and its client features (TypeScript, NgApp and Hosting: a key doesn't bring its feature in a restricted set).
+              "MiniApp": {
+                "Types": [
+                  "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
+                  "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
+                  "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
+                  "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
+                  "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
+                ],
+                "TypeScript": true, "NgApp": { "DevServerPort": 4201 },
+                "Hosting": true
+              }
             }
           }
         }
@@ -157,11 +161,13 @@
       // This application is a remote of an AuthCenter (CK.AppIdentity.AuthCenter.Remote), and a web server: its
       // "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
       "App": {
-        "Local": {
-          // Its endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
-          "HttpEndpoint": { "Urls": "http://localhost:5302" },
-          // Its client application (Auth3.Admin.Host/Clients/App), served at "/" (the Front's client applications use 4200 and 4201).
-          "PartyClient": { "App": { "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true } }
+        "AppIdentity": {
+          "Local": {
+            // Its endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
+            "HttpEndpoint": { "Urls": "http://localhost:5302" },
+            // Its client application (Auth3.Admin.Host/Clients/App), served at "/" (the Front's client applications use 4200 and 4201).
+            "PartyClient": { "App": { "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true } }
+          }
         }
       }
     },
@@ -183,25 +189,27 @@
       "RootPath": "Worker2",
       "App": {
         // The anchor of the AuthCenter is the one of a deployment.
-        "$PER_DEPLOYMENT": [ "Local:KeyManagement:TrustAnchors" ],
-        "Local": {
-          // The AuthCenter of the System is Auth3 (its link declares the anchored AuthCenter, below): it is anchored
-          // ("#Dev": its checkpoint is read from its running status in the dev store). Worker2 verifies what the AuthCenter
-          // states, whatever the path: the approval page of the System (an authenticated enlistment URL).
-          "KeyManagement": {
-            "TrustAnchors": {
-              "Sample/Auth3/$Auth3/#Dev": "#Dev"
+        "$PER_DEPLOYMENT": [ "AppIdentity:Local:KeyManagement:TrustAnchors" ],
+        "AppIdentity": {
+          "Local": {
+            // The AuthCenter of the System is Auth3 (its link declares the anchored AuthCenter, below): it is anchored
+            // ("#Dev": its checkpoint is read from its running status in the dev store). Worker2 verifies what the AuthCenter
+            // states, whatever the path: the approval page of the System (an authenticated enlistment URL).
+            "KeyManagement": {
+              "TrustAnchors": {
+                "Sample/Auth3/$Auth3/#Dev": "#Dev"
+              }
             }
+          },
+          // The run-time tenants of Worker2: an Opened tenant template (at most 5 tenants, none configured). A tenant is created
+          // by an operator on the tenants page of the Admin ("Acme" is "Sample/Auth3/Customers/Acme/$Acme"), its index is kept in
+          // its store. The template owns the domain "Sample/Auth3/Customers": no other party is directly under it.
+          // A tenant has no link to Auth3: one peer can't be a remote of two local parties of the same application (a known
+          // limit), and Worker2 itself is the remote of Auth3.
+          "Tenants": {
+            "{Name}": { "DomainName": "Sample/Auth3/Customers/{Name}", "MaxInstanceCount": 5 }
           }
-        },
-        // The run-time tenants of Worker2: an Opened tenant template (at most 5 tenants, none configured). A tenant is created
-        // by an operator on the tenants page of the Admin ("Acme" is "Sample/Auth3/Customers/Acme/$Acme"), its index is kept in
-        // its store. The template owns the domain "Sample/Auth3/Customers": no other party is directly under it.
-        // A tenant has no link to Auth3: one peer can't be a remote of two local parties of the same application (a known
-        // limit), and Worker2 itself is the remote of Auth3.
-        "Parties": [
-          { "DomainName": "Sample/Auth3/Customers/{Name}", "PartyName": "${Name}", "InstanceCount": 0, "MaxInstanceCount": 5 }
-        ]
+        }
       }
     }
   },
@@ -209,8 +217,8 @@
   // The trust on first use of the development is never inherited by a deployment.
   "$PER_DEPLOYMENT": [ "Links:[*]:Link:KeyManagement:AutoTrustKey" ],
 
-  // The links between the parties: a link is the remote entry that "From" has for "To" (in the "Parties" of "From"). Each
-  // side of a connection is a link of its own.
+  // The links between the parties: a link is the remote entry that "From" has for "To" (in the "AppIdentity:Remotes" of "From",
+  // keyed by the name of "To"). Each side of a connection is a link of its own.
   "Links": [
     // The Front and the Admin are the remotes of their AuthCenter (the remote that declares "AuthCenterRemote", as their
     // "Local" doesn't declare "AuthCenter"): the session operations (and the administration commands of the Admin) are

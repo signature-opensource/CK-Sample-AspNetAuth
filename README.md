@@ -40,7 +40,7 @@ conventional name of the default party of a domain. It is also the AuthCenter of
 The Front and the Admin are named after what they are.
 
 The AuthCenter is an asymmetric feature: each host references its side (CK.AppIdentity.AuthCenter.Local or .Remote),
-and its "CK-AppIdentity" configuration gives the role of its party: `"AuthCenter"` in the `Local` section of the party
+and its "AppIdentity" configuration gives the role of its party: `"AuthCenter"` in the `Local` section of the party
 that is the AuthCenter, `"AuthCenterRemote"` on a remote. Auth3 declares `"AuthCenter"` in its `Local` section (it is
 the AuthCenter, its settings are `Local:AuthCenter`) and `"AuthCenterRemote"` on the `$Front` and `$Admin` parties (they
 use it); the Front and the Admin don't declare `"AuthCenter"` in their `Local` section and declare `"AuthCenterRemote"` on the
@@ -65,7 +65,7 @@ key of the App in the `ckonf.json`): Albert (with his password), the
 weak actor Operator, and the workspace "Demo" that Albert administers (the Admin's user management).
 
 The Critical level lasts 5 minutes after the authentication (`Local:AuthCenter:CriticalLifetime` of Auth3's
-"CK-AppIdentity" configuration, or per scheme with `Local:AuthCenter:CriticalLifetimes:<scheme>`; `00:00:00` for a scheme that must never elevate). When it ends, the passkey
+"AppIdentity" configuration, or per scheme with `Local:AuthCenter:CriticalLifetimes:<scheme>`; `00:00:00` for a scheme that must never elevate). When it ends, the passkey
 registration button of the profile (and every section of the "Sign-in methods" tab) offers to log in again: the login
 page (`/auth?critical`), in a popup (the profile stays on its tab), proposes only the schemes of the user that can elevate
 it, and a remote provider must authenticate the user again (`prompt=login`).
@@ -294,7 +294,8 @@ client secret (it redeems the code); the Front forwards the start of the login a
 
 The demo runs without a proxy: the browser talks to the Front and the Admin directly. In a deployment, a reverse proxy
 usually terminates TLS in front of them: the browser is on `https://front.example.com`, the party receives `http`
-requests from the proxy. Two keys of the party's configuration handle it, for example in the `"Front"` AppContext of the `ckonf.json` of the solution:
+requests from the proxy. Two keys of the party's configuration handle it, for example in the `"AppIdentity"` section of the App of the `"Front"`
+AppContext of the `ckonf.json` of the solution:
 
 ```jsonc
 "Local": {

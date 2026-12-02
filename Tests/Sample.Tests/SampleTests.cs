@@ -62,23 +62,23 @@ public class SampleTests
         // manual runs of the sample ("#Dev/Store"): setting the DefaultStoreRootPath disables the dev store.
         var store = TestHelper.TestProjectFolder.AppendPart( "TestStore" );
         if( Directory.Exists( store ) ) Directory.Delete( store, recursive: true );
-        ApplicationIdentityServiceConfiguration.DefaultStoreRootPath = store;
+        AppIdentityConfiguration.DefaultStoreRootPath = store;
         _idp = new FakeIdentityProvider();
         _auth3 = BuildAuth3();
         await _auth3.StartAsync();
         _front = CKomposableAppHost.Build( [], (monitor, b, map) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
             // The web application of the "Main" endpoint of the front's party ("HttpEndpoint" feature).
-            ["CK-AppIdentity:Local:HttpEndpoint:Urls"] = FrontUrl,
-            ["CK-AppIdentity:Parties:0:Address"] = Auth3Address,
+            ["AppIdentity:Local:HttpEndpoint:Urls"] = FrontUrl,
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address,
             // The UI smoke test runs on the built client applications (never their dev server).
             ["Clients:UseDist"] = "true"
         } ), TestHelper.SolutionFolder.Combine( "Front/Auth3.Front.Host" ), Assembly.Load( "Auth3.Front.Host" ) );
         await _front.StartAsync();
         _admin = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Local:HttpEndpoint:Urls"] = AdminUrl,
-            ["CK-AppIdentity:Parties:0:Address"] = Auth3Address,
+            ["AppIdentity:Local:HttpEndpoint:Urls"] = AdminUrl,
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address,
             ["Clients:UseDist"] = "true"
         } ), TestHelper.SolutionFolder.Combine( "Admin/Auth3.Admin.Host" ), Assembly.Load( "Auth3.Admin.Host" ) );
         await _admin.StartAsync();
@@ -100,19 +100,19 @@ public class SampleTests
     {
         return CKomposableAppHost.Build( [], (monitor, b, map) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Defaults:Transport:ListeningAddress:tcp"] = Auth3Address["tcp:".Length..],
-            ["CK-AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:Authority"] = _idp.BaseUrl,
-            ["CK-AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:ClientId"] = FakeIdentityProvider.ClientId,
-            ["CK-AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:ClientSecret"] = FakeIdentityProvider.ClientSecret,
+            ["AppIdentity:Defaults:Transport:ListeningAddress:tcp"] = Auth3Address["tcp:".Length..],
+            ["AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:Authority"] = _idp.BaseUrl,
+            ["AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:ClientId"] = FakeIdentityProvider.ClientId,
+            ["AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:ClientSecret"] = FakeIdentityProvider.ClientSecret,
             // An unknown identity of the "Test" scheme creates its user (SampleAccountCreation).
-            ["CK-AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:AllowAccountCreation"] = "true",
+            ["AppIdentity:Local:AuthCenter:Oidc:Schemes:Test:AllowAccountCreation"] = "true",
             // Albert is bound to the "albert-sub" identity of the "Test" scheme.
             ["Demo:OidcScheme"] = "Test",
             ["Demo:OidcSub"] = "albert-sub",
             // The passkey origins and the OIDC callbacks are the ones of the Front and the Admin: the public URL they announce
             // (the one of their endpoint). The RP ID "localhost" is the configured one.
             // A short Critical level for the Basic logins: the UI smoke test sees its end (--critical-wait).
-            ["CK-AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15"
+            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
     }
 
@@ -667,7 +667,7 @@ public class SampleTests
         // The Worker is a fleet of two: this is its second instance ("$Worker-2").
         using var worker = CKomposableAppHost.Build( ["--Instance=2"], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Parties:0:Address"] = Auth3Address
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address
         } ), TestHelper.SolutionFolder.Combine( "Worker/Auth3.Worker.Host" ), Assembly.Load( "Auth3.Worker.Host" ) );
         await worker.StartAsync();
         try
@@ -737,7 +737,7 @@ public class SampleTests
         // The Worker fleet is Opened ("MaxInstanceCount": 4): "$Worker-3" is not configured, Auth3 accepts it as a candidate.
         using var worker = CKomposableAppHost.Build( ["--Instance=3"], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Parties:0:Address"] = Auth3Address
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address
         } ), TestHelper.SolutionFolder.Combine( "Worker/Auth3.Worker.Host" ), Assembly.Load( "Auth3.Worker.Host" ) );
         await worker.StartAsync();
         try
@@ -750,7 +750,7 @@ public class SampleTests
             issue.ShouldNotBeNull( "The candidate learns its enlistment URL and its approval code." );
             var auth3 = _auth3.Services.GetRequiredService<ApplicationIdentityService>();
             var candidate = auth3.Remotes.Single( r => r.FullName.Path == worker3 );
-            candidate.Configuration.IsDynamicInstance.ShouldBeTrue();
+            candidate.IsDynamicInstance.ShouldBeTrue();
             string auth3Name = auth3.FullName;
 
             using var browser = new Browser( AdminUrl );
@@ -844,8 +844,8 @@ public class SampleTests
         // { "$SECRET?": "Enlist:Worker-{Name}" }), given by the operator at its first start.
         using var worker = CKomposableAppHost.Build( ["--Instance=4"], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Parties:0:Address"] = Auth3Address,
-            ["CK-AppIdentity:Local:KeyManagement:EnlistTicket:$SECRET?"] = "Enlist:Worker-{Name}",
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address,
+            ["AppIdentity:Local:KeyManagement:EnlistTicket:$SECRET?"] = "Enlist:Worker-{Name}",
             ["Secrets:Enlist:Worker-4"] = ticket
         } ), TestHelper.SolutionFolder.Combine( "Worker/Auth3.Worker.Host" ), Assembly.Load( "Auth3.Worker.Host" ) );
         await worker.StartAsync();
@@ -916,13 +916,13 @@ public class SampleTests
     }
 
     // Worker2 anchors Auth3 (its AuthCenter): "#Dev" in its appsettings.json, its checkpoint here (the dev store is disabled by
-    // the tests). Its "Parties" are its tenant template (0) and its link to Auth3 (1): the links are appended by the projection.
+    // the tests). Its link to Auth3 is its remote "Auth3" (projected from the central "Links").
     IHost BuildWorker2( ApplicationIdentityService auth3 )
     {
         return CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            ["CK-AppIdentity:Parties:1:Address"] = Auth3Address,
-            [$"CK-AppIdentity:Local:KeyManagement:TrustAnchors:{auth3.FullName}"] = auth3.GetRequiredFeature<ILocalKeys>().Checkpoint.ToString()
+            ["AppIdentity:Remotes:Auth3:Address"] = Auth3Address,
+            [$"AppIdentity:Local:KeyManagement:TrustAnchors:{auth3.FullName}"] = auth3.GetRequiredFeature<ILocalKeys>().Checkpoint.ToString()
         } ), TestHelper.SolutionFolder.Combine( "Worker2/Auth3.Worker2.Host" ), Assembly.Load( "Auth3.Worker2.Host" ) );
     }
 
@@ -963,7 +963,7 @@ public class SampleTests
             var template = worker2Party.TenantTemplates.ShouldHaveSingleItem();
             template.DomainPrefix.ShouldBe( "Sample/Auth3/Customers" );
             // A previous run may have left Acme: the test starts without it.
-            if( worker2Party.TenantDomains.Any( t => t.Configuration.Instance?.Name == "Acme" ) || worker2Party.UnloadedTenants.Any( u => u.Name == "Acme" ) )
+            if( worker2Party.TenantDomains.Any( t => t.Instance?.Name == "Acme" ) || worker2Party.UnloadedTenants.Any( u => u.Name == "Acme" ) )
             {
                 (await worker2Party.RemoveTenantInstanceAsync( TestHelper.Monitor, template.GetFullName( "Acme" ) )).ShouldBeTrue();
             }
@@ -981,7 +981,7 @@ public class SampleTests
             var acmeName = created.GetString()!;
             acmeName.ShouldBe( "Sample/Auth3/Customers/Acme/$Acme/#Dev" );
             var acme = worker2Party.TenantDomains.Single( t => t.FullName == acmeName );
-            acme.Configuration.Instance!.Index.ShouldBe( 1 );
+            acme.Instance!.Index.ShouldBe( 1 );
             var key = acme.GetRequiredFeature<ILocalKeys>().CurrentIdentity.PublicKeyRawData.ToArray();
             var local = acme.LocalFileStore.FolderPath;
 
@@ -996,7 +996,7 @@ public class SampleTests
             // Moved, then removed from the Admin.
             var moved = Value( await browser.SendAsync( "/.cris", $$"""["CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand",{"actorId":{{browser.ActorId}},"targetPartyFullName":"{{JsonEncodedText.Encode( worker2Name )}}","tenantFullName":"{{JsonEncodedText.Encode( acmeName )}}","index":3}]""" ) );
             moved.ValueKind.ShouldBe( JsonValueKind.True, moved.ToString() );
-            worker2Party.TenantDomains.Single( t => t.FullName == acmeName ).Configuration.Instance!.Index.ShouldBe( 3 );
+            worker2Party.TenantDomains.Single( t => t.FullName == acmeName ).Instance!.Index.ShouldBe( 3 );
             var removed = Value( await browser.SendAsync( "/.cris", $$"""["CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand",{"actorId":{{browser.ActorId}},"targetPartyFullName":"{{JsonEncodedText.Encode( worker2Name )}}","tenantFullName":"{{JsonEncodedText.Encode( acmeName )}}"}]""" ) );
             removed.ValueKind.ShouldBe( JsonValueKind.True, removed.ToString() );
             worker2Party.TenantDomains.ShouldNotContain( t => t.FullName == acmeName );

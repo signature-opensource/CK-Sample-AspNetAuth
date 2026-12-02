@@ -19,20 +19,22 @@
       // the secret), here the host reads it when it starts.
       "SqlServer": { "DefaultDatabaseConnectionString": { "$SECRET": "Auth3:Database" }, "$LOCK": null },
       "App": {
-        "Defaults": { "Transport": { "ListeningAddress": { "tcp": "0.0.0.0:37300" } } },
-        "Local": {
-          "AuthCenter": {
-            "Passkey": { "RpId": "sample.example.com" }
-          },
-          "MailSender": {
-            "MailKit": {
-              "Senders": {
-                "NoReply": {
-                  "SendEmail": true,
-                  "UsePickupDirectory": false,
-                  "PickupDirectory": null,
-                  "Host": "smtp.sample.example.com",
-                  "From": "noreply@sample.example.com"
+        "AppIdentity": {
+          "Defaults": { "Transport": { "ListeningAddress": { "tcp": "0.0.0.0:37300" } } },
+          "Local": {
+            "AuthCenter": {
+              "Passkey": { "RpId": "sample.example.com" }
+            },
+            "MailSender": {
+              "MailKit": {
+                "Senders": {
+                  "NoReply": {
+                    "SendEmail": true,
+                    "UsePickupDirectory": false,
+                    "PickupDirectory": null,
+                    "Host": "smtp.sample.example.com",
+                    "From": "noreply@sample.example.com"
+                  }
                 }
               }
             }
@@ -49,17 +51,21 @@
     // others are opened on the approval page ("Expect a party") or with ckey.
     "Front": {
       "App": {
-        "Local": {
-          "HttpEndpoint": { "Urls": "http://*:5300" },
-          "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Front" } }
+        "AppIdentity": {
+          "Local": {
+            "HttpEndpoint": { "Urls": "http://*:5300" },
+            "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Front" } }
+          }
         }
       }
     },
     "Admin": {
       "App": {
-        "Local": {
-          "HttpEndpoint": { "Urls": "http://*:5302" },
-          "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Admin" } }
+        "AppIdentity": {
+          "Local": {
+            "HttpEndpoint": { "Urls": "http://*:5302" },
+            "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Admin" } }
+          }
         }
       }
     },
@@ -70,17 +76,21 @@
       "App": {
         "InstanceCount": 3,
         "MaxInstanceCount": 6,
-        "Local": { "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Worker-{Name}" } } }
+        "AppIdentity": {
+          "Local": { "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Worker-{Name}" } } }
+        }
       }
     },
     "Worker2": {
       "App": {
-        "Local": {
-          // The anchor of Auth3 comes with the pre-authorized enlistment ticket of Worker2 (an optional secret, given at
-          // its first start only: "Secrets__Enlist__Worker2"): the ticket carries the checkpoint of Auth3, Auth3 trusts
-          // the key of Worker2 at once (no approval code). An operator opens it on the approval page ("Expect a party")
-          // or with "ckey ticket open Sample/Auth3/$Worker2/#Production" on Auth3.
-          "KeyManagement": { "TrustAnchors": null, "EnlistTicket": { "$SECRET?": "Enlist:Worker2" } }
+        "AppIdentity": {
+          "Local": {
+            // The anchor of Auth3 comes with the pre-authorized enlistment ticket of Worker2 (an optional secret, given at
+            // its first start only: "Secrets__Enlist__Worker2"): the ticket carries the checkpoint of Auth3, Auth3 trusts
+            // the key of Worker2 at once (no approval code). An operator opens it on the approval page ("Expect a party")
+            // or with "ckey ticket open Sample/Auth3/$Worker2/#Production" on Auth3.
+            "KeyManagement": { "TrustAnchors": null, "EnlistTicket": { "$SECRET?": "Enlist:Worker2" } }
+          }
         }
       }
     }
