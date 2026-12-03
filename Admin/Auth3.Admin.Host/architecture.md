@@ -41,8 +41,8 @@ Package: `CK.AppIdentity.Configuration`, type: `CK.AppIdentity.AppIdentityConfig
 | DomainName | *(none)* *(default)* |
 | PartyName | *(none)* *(default)* |
 | EnvironmentName | *(none)* *(default)* |
-| Local | `{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":["HttpEndpoint","PartyClient"]}` |
-| Remotes | `{"Auth3":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":"tcp:127.0.0.1:37300","DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":["AuthCenterRemote","KeyManagement"]}}` |
+| Local | `{"PublicUrl":null,"Features":["HttpEndpoint","PartyClient"]}` |
+| Remotes | `{"Auth3":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":"tcp:127.0.0.1:37300","InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":["AuthCenterRemote","KeyManagement"]}}` |
 | Tenants | `{}` *(default)* |
 | StoreRootPath | *(none)* *(default)* |
 | TrashBinRetention | `7.00:00:00` *(default)* |
