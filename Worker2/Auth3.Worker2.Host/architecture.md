@@ -36,9 +36,9 @@ Package: `CK.AppIdentity.Configuration`, type: `CK.AppIdentity.AppIdentityConfig
 | DomainName | *(none)* *(default)* |
 | PartyName | *(none)* *(default)* |
 | EnvironmentName | *(none)* *(default)* |
-| Local | `{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":{"KeyManagement":{"Key":"KeyManagement","Path":"ckonf:App:AppIdentity:Local:KeyManagement","Value":null}}}` |
-| Remotes | `{"Auth3":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":"tcp:127.0.0.1:37300","DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":{"AuthCenterRemote":{"Key":"AuthCenterRemote","Path":"ckonf:App:AppIdentity:Remotes:Auth3:AuthCenterRemote","Value":null}}}}` |
-| Tenants | `{"{Name}":{"FullName":null,"DomainName":"Sample/Auth3/Customers/{Name}","EnvironmentName":null,"Local":{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":{}},"Remotes":{},"InstanceCount":null,"Instances":null,"MaxInstanceCount":5,"IsTemplate":true}}` |
+| Local | `{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":["KeyManagement"]}` |
+| Remotes | `{"Auth3":{"FullName":null,"DomainName":null,"PartyName":null,"EnvironmentName":null,"Address":"tcp:127.0.0.1:37300","DefaultAssembly":null,"Assemblies":null,"InstanceCount":null,"Instances":null,"MaxInstanceCount":null,"IsTemplate":false,"Features":["AuthCenterRemote"]}}` |
+| Tenants | `{"{Name}":{"FullName":null,"DomainName":"Sample/Auth3/Customers/{Name}","EnvironmentName":null,"Local":{"PublicUrl":null,"DefaultAssembly":null,"Assemblies":null,"Features":[]},"Remotes":{},"InstanceCount":null,"Instances":null,"MaxInstanceCount":5,"IsTemplate":true}}` |
 | StoreRootPath | *(none)* *(default)* |
 | TrashBinRetention | `7.00:00:00` *(default)* |
 | StrictConfigurationMode | *(none)* *(default)* |
