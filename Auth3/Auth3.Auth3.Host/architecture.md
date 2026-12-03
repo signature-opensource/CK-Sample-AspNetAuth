@@ -23,7 +23,6 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.AuthCenter.Oidc | Oidc |
 | CK.AppIdentity.AuthCenter.Passkey | Passkey |
 | CK.AppIdentity.AuthCenter.Password | Password |
-| CK.AppIdentity.AuthCenter.Remote | AuthCenterRemote |
 | CK.AppIdentity.AuthCenter.Weak | Weak |
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
