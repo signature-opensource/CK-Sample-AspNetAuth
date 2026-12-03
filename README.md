@@ -193,7 +193,7 @@ Requires SQL Server (Auth3's database is `CKSampleAuth3` on `.`), Node and Yarn.
 
 Build the solution once (`dotnet build`): the builders generate the code of the hosts, the Angular code (and install
 the packages of the Angular applications) and the database. The build of the hosts also fills the `#Dev` folder (see
-[CK.AppIdentity.Hosting](https://github.com/signature-opensource/CK-AppIdentity/tree/stable/CK.AppIdentity.Hosting#the-dev-folder-of-a-development-solution)):
+[CK.AppIdentity](https://github.com/signature-opensource/CK-AppIdentity/tree/stable/CK.AppIdentity#the-dev-folder-of-a-development-solution)):
 their manifests (`#Dev/Parties`) and the launcher **`#Dev/Start.ps1`**. It runs the demo in Development:
 - it builds the hosts;
 - it starts Auth3, the Front, the Admin, the Worker and Worker2, each in its own window, with `DOTNET_ENVIRONMENT=Development`;

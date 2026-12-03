@@ -9,7 +9,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- The Remote side of the AuthCenter feature: this back-office is the second remote of Auth3. -->
     <PackageReference Include="CK.AppIdentity.AuthCenter.Remote" Version="4.0.0-0.uc.4.ci.140" />
-    <PackageReference Include="CK.AppIdentity.Hosting" Version="3.0.0-0.uc.4.ci.255" />
+    <PackageReference Include="CK.AppIdentity" Version="3.0.0-0.uc.4.ci.255" />
     <PackageReference Include="CK.AspNet" Version="25.0.0-0.uc.4.ci.131" />
     <!-- The "HttpEndpoint" feature: the web server of this party (Local:HttpEndpoint). -->
     <PackageReference Include="CK.AppIdentity.HttpEndpoint" Version="25.0.0-0.uc.4.ci.131" />

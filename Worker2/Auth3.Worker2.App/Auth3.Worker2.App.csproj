@@ -8,7 +8,7 @@
   <ItemGroup>
     <!-- A party of the System, with the Cris channels to its remotes (the IWhoAmIQCommand of Sample.Shared): no database,
          no web server. -->
-    <PackageReference Include="CK.AppIdentity.Hosting" Version="3.0.0-0.uc.4.ci.255" />
+    <PackageReference Include="CK.AppIdentity" Version="3.0.0-0.uc.4.ci.255" />
     <PackageReference Include="CK.AppIdentity.Cris.Authentication" Version="4.0.0-0.uc.4.ci.140" />
     <!-- The AuthCenter (Auth3) is designated by its full name and anchored ("Local:AuthCenterParty" and
          "Local:TrustAnchors"): what it states is verified here with its anchor. -->
