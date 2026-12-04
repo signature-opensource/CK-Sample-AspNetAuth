@@ -96,6 +96,10 @@ public class SampleTests
         fronts.Select( r => r.Description.GetClientApplicationUrl() ).ShouldBe( [FrontUrl, AdminUrl], ignoreOrder: true );
     }
 
+    // A test host runs in the Production environment: the development defaults of the handles ("$DEV_DEFAULT") are not
+    // used, the host is given its secrets (the one of the Duende demo server is public).
+    const string DuendeClientSecret = "Secrets:Duende:ClientSecret";
+
     IHost BuildAuth3()
     {
         return CKomposableAppHost.Build( [], (monitor, b, map) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
@@ -112,7 +116,8 @@ public class SampleTests
             // The passkey origins and the OIDC callbacks are the ones of the Front and the Admin: the public URL they announce
             // (the one of their endpoint). The RP ID "localhost" is the configured one.
             // A short Critical level for the Basic logins: the UI smoke test sees its end (--critical-wait).
-            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15"
+            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15",
+            [DuendeClientSecret] = "secret"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
     }
 
@@ -209,7 +214,8 @@ public class SampleTests
         // A configured value is ignored (with a warning): the build wins.
         using var host = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            [connectionString] = "Server=nowhere;Database=Other"
+            [connectionString] = "Server=nowhere;Database=Other",
+            [DuendeClientSecret] = "secret"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
         host.Services.GetRequiredService<IConfiguration>()[connectionString].ShouldBe( "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true" );
         // The "SqlServer" real object gets it as a start value, and the default database takes its connection string from it.
