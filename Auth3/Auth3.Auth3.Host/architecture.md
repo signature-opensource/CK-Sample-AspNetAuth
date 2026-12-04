@@ -10,7 +10,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 ## The type set
 
-The types of the Model packages that the App project references (the playground).
+The types of the Model packages that the App project references (its heads and what they bring).
 
 ## The configurable types by package
 

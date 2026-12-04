@@ -50,7 +50,6 @@
       "RootPath": "Auth3",
       "SqlServer": {
         "DefaultDatabaseConnectionString": {
-          "$DEV_DEFAULT": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true",
           "$SECRET": "Auth3:Database"
         }
       },
@@ -79,8 +78,7 @@
                     "Authority": "https://demo.duendesoftware.com",
                     "ClientId": "interactive.confidential",
                     "ClientSecret": {
-                      "$SECRET": "Duende:ClientSecret",
-                      "$DEV_DEFAULT": "secret"
+                      "$SECRET": "Duende:ClientSecret"
                     },
                     "Scopes": "openid profile email",
                     "GetClaimsFromUserInfoEndpoint": true,
