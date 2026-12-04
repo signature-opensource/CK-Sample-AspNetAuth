@@ -1,7 +1,9 @@
 // Generated from ../../ckonf.json: do not edit.
 {
   "SqlServer": {
-    "DefaultDatabaseConnectionString": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true",
+    "DefaultDatabaseConnectionString": {
+      "$SECRET": "Auth3:Database"
+    },
     "$LOCK": {
       "DefaultDatabaseConnectionString": "Compile"
     }

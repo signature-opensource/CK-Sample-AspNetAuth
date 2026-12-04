@@ -33,9 +33,10 @@
       // CK.SqlServer.Setup.Model), set up by the build. Its connection string is a run time setting of the host too, at
       // the same path ("SqlServer:DefaultDatabaseConnectionString": a start value of the real object); the "$LOCK"
       // restricts it to the Compile level: it is burnt in the generated code instead of being projected in the host's
-      // appsettings.json (a value configured there is ignored with a warning).
+      // appsettings.json (a value configured there is ignored with a warning). It is a secret: each machine has its SQL
+      // Server, the value of "Auth3:Database" in "#Dev/Secrets.json" (the build reads it to burn it).
       "SqlServer": {
-        "DefaultDatabaseConnectionString": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true",
+        "DefaultDatabaseConnectionString": { "$SECRET": "Auth3:Database" },
         "$LOCK": { "DefaultDatabaseConnectionString": "Compile" },
         // Each deployment has its database.
         "$PER_DEPLOYMENT": [ "DefaultDatabaseConnectionString" ]

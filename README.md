@@ -189,7 +189,9 @@ of Worker2, it is moved and removed.
 
 ## Running it
 
-Requires SQL Server (Auth3's database is `CKSampleAuth3` on `.`), Node and Yarn.
+Requires SQL Server, Node and Yarn. The connection string of Auth3's database is the secret `Auth3:Database` of the
+`#Dev/Secrets.json` file (see below), on Windows
+`{ "Auth3": { "Database": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true" } }`.
 
 Build the solution once (`dotnet build`): the builders generate the code of the hosts, the Angular code (and install
 the packages of the Angular applications) and the database. The build of the hosts also fills the `#Dev` folder (see
