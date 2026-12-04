@@ -45,7 +45,7 @@
     <PackageReference Include="CK.DB.User.PreferredCulture" Version="3.0.0-0.uc.5" />
     <PackageReference Include="CK.DB.Actor.ActorEMail" Version="31.0.0-0.uc.5" />
     <PackageReference Include="CK.DB.User.UserBanned" Version="4.0.0-0.uc.5" />
-    <PackageReference Include="CK.DB.UserInvitation" Version="3.0.1-0.uc" />
+    <PackageReference Include="CK.DB.UserInvitation" Version="4.0.0-0.uc" />
     <PackageReference Include="CK.DB.User.UserPassword.Reset" Version="31.0.0-0.uc.5" />
     <!-- The application's queries (User/UserQueries, WorkspaceUsers/WorkspaceUsersQueries) and the batch's transaction. -->
     <PackageReference Include="CK.SqlServer.Dapper" Version="18.0.0-0.uc.5" />
