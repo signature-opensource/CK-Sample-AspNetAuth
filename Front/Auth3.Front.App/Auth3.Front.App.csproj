@@ -10,19 +10,13 @@
     <!-- The Remote side of the AuthCenter feature (this application is a remote of Auth3): the token reader, the user's proof
          and the encryption of the sensitive fields for Auth3. -->
     <PackageReference Include="CK.AppIdentity.AuthCenter.Remote" Version="4.0.0-0.ucc.0.ci.158" />
-    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.ucc.0.ci.19" />
-    <PackageReference Include="CK.AspNet" Version="25.0.0-0.ucc.0.ci.148" />
     <!-- The "HttpEndpoint" feature: the web server of this party (Local:HttpEndpoint). -->
-    <PackageReference Include="CK.AppIdentity.HttpEndpoint" Version="25.0.0-0.ucc.0.ci.148" />
     <!-- The HTTP side of the authentication and the Angular client (the Basic and Weak login forms and the passkey buttons, with
          their endpoint handlers: this application executes the session commands, Auth3 their operations). -->
-    <PackageReference Include="CK.Cris.AspNet.Authentication" Version="4.0.0-0.ucc.0.ci.9" />
     <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Basic" Version="4.0.0-0.ucc.0.ci.9" />
-    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Passkey" Version="4.0.0-0.ucc.0.ci.9" />
     <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Weak" Version="4.0.0-0.ucc.0.ci.9" />
     <!-- The profile page and its "Sign-in methods" tab: the password, the passkeys and the linked accounts. Their commands are
          handled by Auth3 (dispatched to it, with the user's proof). -->
-    <PackageReference Include="CK.Ng.UserProfile" Version="4.0.0-0.ucc.0.ci.7" />
     <PackageReference Include="CK.Ng.UserProfile.UserPassword" Version="4.0.0-0.ucc.0.ci.7" />
     <PackageReference Include="CK.Ng.UserProfile.UserPasskey" Version="4.0.0-0.ucc.0.ci.7" />
     <PackageReference Include="CK.Ng.UserProfile.UserOidc" Version="4.0.0-0.ucc.0.ci.7" />

@@ -8,7 +8,6 @@
   <ItemGroup>
     <!-- A party of the System, with the Cris channels to its remotes (the IWhoAmIQCommand of Sample.Shared): no database,
          no web server. -->
-    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.ucc.0.ci.19" />
     <PackageReference Include="CK.AppIdentity.Cris.Authentication" Version="4.0.0-0.ucc.0.ci.158" />
   </ItemGroup>
   <ItemGroup>
