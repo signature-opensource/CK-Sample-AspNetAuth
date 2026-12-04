@@ -5,15 +5,15 @@
     <IsPackable>False</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppIdentity.Engine" Version="4.0.0-0.ucc.0.ci.18" />
-    <PackageReference Include="CK.AppBuilder" Version="37.0.1-0.ucc.0.ci.89" />
-    <PackageReference Include="CK.Cris.Engine" Version="3.0.0-0.ucc.0.ci.5" />
-    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.ucc.0.ci.5" />
-    <PackageReference Include="CK.Cris.AspNet.Engine" Version="4.0.0-0.ucc.0.ci.8" />
-    <PackageReference Include="CK.Poco.Exchange.Engine" Version="37.0.0-0.ucc.0.ci.145" />
-    <PackageReference Include="CK.Poco.Exc.Json.Engine" Version="37.0.0-0.ucc.0.ci.145" />
-    <PackageReference Include="CK.TypeScript.Engine" Version="4.0.0-0.ucc.0.ci.127" />
-    <PackageReference Include="CK.TS.Angular.Engine" Version="4.0.0-0.ucc.0.ci.8" />
+    <PackageReference Include="CK.AppIdentity.Engine" Version="4.0.0-0.ucc.0.ci.19" />
+    <PackageReference Include="CK.AppBuilder" Version="37.0.1-0.ucc.0.ci.92" />
+    <PackageReference Include="CK.Cris.Engine" Version="3.0.0-0.ucc.0.ci.6" />
+    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.ucc.0.ci.6" />
+    <PackageReference Include="CK.Cris.AspNet.Engine" Version="4.0.0-0.ucc.0.ci.9" />
+    <PackageReference Include="CK.Poco.Exchange.Engine" Version="37.0.0-0.ucc.0.ci.146" />
+    <PackageReference Include="CK.Poco.Exc.Json.Engine" Version="37.0.0-0.ucc.0.ci.146" />
+    <PackageReference Include="CK.TypeScript.Engine" Version="4.0.0-0.ucc.0.ci.128" />
+    <PackageReference Include="CK.TS.Angular.Engine" Version="4.0.0-0.ucc.0.ci.9" />
     <!-- Declaring dependencies here enables change detection in source projects and automatic code source regeneration into the .Host project. -->
     <ProjectReference Include="..\Auth3.Front.App\Auth3.Front.App.csproj" />
   </ItemGroup>
