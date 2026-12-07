@@ -33,10 +33,14 @@
       // CK.SqlServer.Setup.Model), set up by the build. Its connection string is a run time setting of the host too, at
       // the same path ("SqlServer:DefaultDatabaseConnectionString": a start value of the real object); the "$LOCK"
       // restricts it to the Compile level: it is burnt in the generated code instead of being projected in the host's
-      // appsettings.json (a value configured there is ignored with a warning). It is a secret: each machine has its SQL
-      // Server, the value of "Auth3:Database" in "#Dev/Secrets.json" (the build reads it to burn it).
+      // appsettings.json (a value configured there is ignored with a warning). It is a secret: its handle has a
+      // development default (Integrated Security, no password: a risk-free value), used when "#Dev/Secrets.json" doesn't
+      // have "Auth3:Database". A deployment never uses it (it gives its own secret).
       "SqlServer": {
-        "DefaultDatabaseConnectionString": { "$SECRET": "Auth3:Database" },
+        "DefaultDatabaseConnectionString": {
+          "$SECRET": "Auth3:Database",
+          "$DEV_DEFAULT": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true"
+        },
         "$LOCK": { "DefaultDatabaseConnectionString": "Compile" },
         // Each deployment has its database.
         "$PER_DEPLOYMENT": [ "DefaultDatabaseConnectionString" ]
@@ -67,13 +71,13 @@
               "UserInvitation": true,
               "Oidc": {
                 "Schemes": {
-                  // The public demo server of Duende IdentityServer, with its public test client (a known, risk-free secret):
-                  // log in as bob / bob. Its first login creates the user "Bob-Smith" (SampleAccountCreation, named from the
+                  // The public demo server of Duende IdentityServer, with its public test client (a known, risk-free secret,
+                  // the development default of its handle): log in as bob / bob. Its first login creates the user "Bob-Smith" (SampleAccountCreation, named from the
                   // "name" claim that the demo server returns from its UserInfo endpoint only).
                   "Duende": {
                     "Authority": "https://demo.duendesoftware.com",
                     "ClientId": "interactive.confidential",
-                    "ClientSecret": "secret",
+                    "ClientSecret": { "$SECRET": "Duende:ClientSecret", "$DEV_DEFAULT": "secret" },
                     "Scopes": "openid profile email",
                     "GetClaimsFromUserInfoEndpoint": true,
                     "AllowAccountCreation": true
@@ -81,7 +85,7 @@
                     // public URL that this party announces. Register "http://localhost:5300/.auth/oidc/callback" at the provider.
                   }
                   // Another scheme (a real provider) holds its secret as a handle, { "$SECRET": "Google:ClientSecret" }, whose value
-                  // is in "#Dev/Secrets.json" (see the README).
+                  // is in "#Dev/Secrets.json" (see the README): a real secret never has a development default.
                 }
               },
               "Passkey": {

@@ -2,7 +2,8 @@
 {
   "SqlServer": {
     "DefaultDatabaseConnectionString": {
-      "$SECRET": "Auth3:Database"
+      "$SECRET": "Auth3:Database",
+      "$DEV_DEFAULT": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true"
     },
     "$LOCK": {
       "DefaultDatabaseConnectionString": "Compile"
@@ -33,7 +34,10 @@
               "Duende": {
                 "Authority": "https://demo.duendesoftware.com",
                 "ClientId": "interactive.confidential",
-                "ClientSecret": "secret",
+                "ClientSecret": {
+                  "$SECRET": "Duende:ClientSecret",
+                  "$DEV_DEFAULT": "secret"
+                },
                 "Scopes": "openid profile email",
                 "GetClaimsFromUserInfoEndpoint": true,
                 "AllowAccountCreation": true

@@ -189,9 +189,7 @@ of Worker2, it is moved and removed.
 
 ## Running it
 
-Requires SQL Server, Node and Yarn. The connection string of Auth3's database is the secret `Auth3:Database` of the
-`#Dev/Secrets.json` file (see below), on Windows
-`{ "Auth3": { "Database": "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true" } }`.
+Requires SQL Server (Auth3's database is `CKSampleAuth3` on `.`), Node and Yarn.
 
 Build the solution once (`dotnet build`): the builders generate the code of the hosts, the Angular code (and install
 the packages of the Angular applications) and the database. The build of the hosts also fills the `#Dev` folder (see
@@ -248,7 +246,10 @@ OpenID Connect is a package of its own: Auth3 references CK.AppIdentity.AuthCent
 "Local:AuthCenter:Oidc" section is a configuration error). The default configuration (the `ckonf.json` of the solution) has the scheme `Oidc.Duende`: the public demo
 server of Duende IdentityServer (`https://demo.duendesoftware.com`) with its public test client
 (`interactive.confidential` / `secret`, authorization code with PKCE). This secret is published by Duende for testing: it
-protects nothing. The scheme allows account creation (`AllowAccountCreation`) and reads the UserInfo endpoint
+protects nothing, so it is the development default of its handle
+(`"ClientSecret": { "$SECRET": "Duende:ClientSecret", "$DEV_DEFAULT": "secret" }`): the development uses it when
+`#Dev/Secrets.json` doesn't have the secret, a deployment never (the database connection string of Auth3 is the same:
+`Auth3:Database`, whose development default is an Integrated Security connection string). The scheme allows account creation (`AllowAccountCreation`) and reads the UserInfo endpoint
 (`GetClaimsFromUserInfoEndpoint`: the demo server puts the profile claims there only, not in the identity token), with the
 scopes `openid profile email`. "Continue with Duende" then `bob` / `bob` creates the user `Bob-Smith` at the first login
 (`SampleAccountCreation`: the longest of the `preferred_username` and `name` claims, normalized, suffixed on a clash) and
@@ -272,7 +273,7 @@ resolves it when it starts: see CK.AppHost). For Google:
 ```
 
 In development, the values of the secrets are in the `#Dev/Secrets.json` file of the solution (ignored by git, shared by
-the parties; a missing secret fails the start of Auth3):
+the parties; a missing secret without development default fails the start of Auth3; a fresh clone needs none):
 
 ```json
 { "Google": { "ClientSecret": "..." } }

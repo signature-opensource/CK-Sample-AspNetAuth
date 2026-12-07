@@ -10,7 +10,7 @@ Its run time configuration is `appsettings.json`; this document describes it fro
 
 ## The type set
 
-The types of the packages of the App project (discovered from its folder).
+The types of the Model packages that the App project references (its heads and what they bring).
 
 ## The configurable types by package
 
@@ -44,7 +44,7 @@ Package: `CK.SqlServer.Setup.Model`, type: `CK.Setup.SqlServerConfiguration`
 
 | Key | Value |
 |---|---|
-| DefaultDatabaseConnectionString | `$SECRET:Auth3:Database` |
+| DefaultDatabaseConnectionString | `$SECRET:Auth3:Database` (with a development default) |
 | Databases | *(contains secrets)* *(default)* |
 | GlobalResolution | `false` *(default)* |
 | IgnoreMissingDependencyIsError | `false` *(default)* |
