@@ -96,6 +96,10 @@ public class SampleTests
         fronts.Select( r => r.Description.GetClientApplicationUrl() ).ShouldBe( [FrontUrl, AdminUrl], ignoreOrder: true );
     }
 
+    // A test host runs in the Production environment: the development defaults of the handles ("$DEV_DEFAULT") are not
+    // used, the host is given its secrets (the one of the Duende demo server is public).
+    const string DuendeClientSecret = "Secrets:Duende:ClientSecret";
+
     IHost BuildAuth3()
     {
         return CKomposableAppHost.Build( [], (monitor, b, map) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
@@ -112,7 +116,8 @@ public class SampleTests
             // The passkey origins and the OIDC callbacks are the ones of the Front and the Admin: the public URL they announce
             // (the one of their endpoint). The RP ID "localhost" is the configured one.
             // A short Critical level for the Basic logins: the UI smoke test sees its end (--critical-wait).
-            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15"
+            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15",
+            [DuendeClientSecret] = "secret"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
     }
 
@@ -204,15 +209,16 @@ public class SampleTests
     {
         // The central ckonf.json locks it to the Compile level (the "$LOCK" of the "SqlServer" real object): it is not in the
         // host's appsettings.json, it is in the generated code (the running Auth3 uses its database: the other tests). It is a
-        // secret: the build burnt the value of "Auth3:Database" in "#Dev/Secrets.json".
+        // secret: the build burnt the value of "Auth3:Database" in "#Dev/Secrets.json", or else its development default.
         ConfigurationSecret.TryReadFile( TestHelper.SolutionFolder.Combine( "#Dev/Secrets.json" ), out var secrets, out var error ).ShouldBeTrue( error );
-        secrets.TryGetValue( "Auth3:Database", out var burnt ).ShouldBeTrue( "\"#Dev/Secrets.json\" has no \"Auth3:Database\"." );
+        if( !secrets.TryGetValue( "Auth3:Database", out var burnt ) ) burnt = "Server=.;Database=CKSampleAuth3;Integrated Security=True;TrustServerCertificate=true";
         var connectionString = "SqlServer:DefaultDatabaseConnectionString";
         File.ReadAllText( TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host/appsettings.json" ) ).ShouldNotContain( "DefaultDatabaseConnectionString" );
         // A configured value is ignored (with a warning): the build wins.
         using var host = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
-            [connectionString] = "Server=nowhere;Database=Other"
+            [connectionString] = "Server=nowhere;Database=Other",
+            [DuendeClientSecret] = "secret"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
         // Compared without ShouldBe: a failure must not print the secret.
         (host.Services.GetRequiredService<IConfiguration>()[connectionString] == burnt).ShouldBeTrue( "The configuration has not the burnt value." );
