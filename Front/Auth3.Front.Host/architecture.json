@@ -5,7 +5,7 @@
         "Name": "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "IList\u003Cstring\u003E?",
+        "Result": "IList<string>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -553,7 +553,7 @@
         "Name": "CK.IO.Authentication.IGetLoginSchemesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "IList\u003CCK.IO.Authentication.ILoginSchemeInfo\u003E?",
+        "Result": "IList<CK.IO.Authentication.ILoginSchemeInfo>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -921,7 +921,7 @@
         "Name": "CK.IO.Globalization.Commands.IGetAllCulturesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Result": "List<CK.IO.Globalization.ICulture>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -936,7 +936,7 @@
         "Name": "CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Result": "List<CK.IO.Globalization.ICulture>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": null,
@@ -1029,7 +1029,7 @@
         "Name": "CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.User.UserOidc.IUserOidcIdentity\u003E?",
+        "Result": "List<CK.IO.User.UserOidc.IUserOidcIdentity>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
@@ -1118,7 +1118,7 @@
         "Name": "CK.IO.User.UserPasskey.IGetPasskeysQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.User.UserPasskey.IUserPasskey\u003E?",
+        "Result": "List<CK.IO.User.UserPasskey.IUserPasskey>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId"
@@ -1402,7 +1402,7 @@
         "Name": "CK.IO.UserManagement.IGetPlatformPendingInvitationsQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.UserManagement.IPendingInvitation\u003E?",
+        "Result": "List<CK.IO.UserManagement.IPendingInvitation>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -1423,7 +1423,7 @@
         "Name": "CK.IO.UserManagement.IGetPlatformUsersQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.UserManagement.IPlatformUser\u003E?",
+        "Result": "List<CK.IO.UserManagement.IPlatformUser>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -1487,7 +1487,7 @@
         "Name": "CK.IO.UserManagement.IGetWorkspacePendingInvitationsQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.UserManagement.IPendingInvitation\u003E?",
+        "Result": "List<CK.IO.UserManagement.IPendingInvitation>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
@@ -1531,7 +1531,7 @@
         "Name": "CK.IO.UserManagement.IGetWorkspaceUsersQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.UserManagement.IWorkspaceUser\u003E?",
+        "Result": "List<CK.IO.UserManagement.IWorkspaceUser>?",
         "Sensitive": false,
         "AmbientValues": [
           "ActorId",
