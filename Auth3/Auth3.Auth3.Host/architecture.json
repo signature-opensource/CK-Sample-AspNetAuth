@@ -1,0 +1,2837 @@
+{
+  "Cris": {
+    "Commands": [
+      {
+        "Name": "CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterApprovalCountersignature",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.AuthCenter.Enlistment.IGetEnlistmentUrlQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "byte[]?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterPeeringAuthority",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.AuthCenter.Enlistment.IRegisterEnlistmentTicketCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "IList\u003Cstring\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.Cris.AcceptingRemotesHandler",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.Cris.IGetKeyEventsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.AppIdentity.Cris.IPartyKeyEvents?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.Cris.KeyEventsHandler",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.Cris.IPartyRoutedCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "object?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.AppIdentity.Enlistment.IGetHeldEnlistmentQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.AppIdentity.Enlistment.IHeldEnlistment?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.EnlistmentItems",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.AmbientValues.IAmbientValues?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Cris.AmbientValues.AmbientValuesService",
+          "Method": "GetValues"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": [
+          "CK.Auth.CrisAuthenticationService.GetAuthenticationValues",
+          "CK.Cris.CrisCultureService.GetCultureAmbientValue",
+          "CK.Cris.Workspace.CrisWorkspaceService.GetWorkspaceAmbientValue"
+        ]
+      },
+      {
+        "Name": "CK.IO.Actor.IAddMemberToGroupCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Zone.GroupTable",
+          "Method": "AddMemberAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateAddMemberToGroupCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ICheckUserNameAvailabilityCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "bool",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserTable",
+          "Method": "CheckUserNameAvailabilityAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.IO.Actor.IncomingValidators.ValidateCheckUserNameAvailabilityCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IClearMemberGroupsCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserTable",
+          "Method": "RemoveFromAllGroupsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateClearUserGroupsCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ICreateGroupCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Actor.ICreateGroupCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Zone.GroupTable",
+          "Method": "CreateGroupAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateCreateGroupCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ICreateUserCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Actor.ICreateUserCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserTable",
+          "Method": "CreateUserAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateCreateUserCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IDestroyGroupCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Zone.GroupTable",
+          "Method": "DestroyGroupAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateDestroyGroupCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IDestroyUserCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserTable",
+          "Method": "DestroyUserAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateDestroyUserCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IGetUserProfileQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Actor.IUserProfile?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.Sample.Auth3.User.GetUserProfileCommandHandler",
+          "Method": "GetUserProfileAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IRemoveAllMembersFromGroupCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Zone.GroupTable",
+          "Method": "RemoveAllMembersAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateRemoveAllMembersFromGroupCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IRemoveMemberFromGroupCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Zone.GroupTable",
+          "Method": "RemoveMemberAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateRemoveMemberFromGroupCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ISetUserNameCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Actor.ISetUserNameCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserTable",
+          "Method": "UserNameSetAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Actor.IncomingValidators.ValidateSetUserNameCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ITestBatchCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ISimpleBatchCommandResultPart?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.ITestCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ISimpleBatchCommandResultPart?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Actor.IUpdateUserCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Actor.IUpdateUserCommandResult?",
+        "Sensitive": true,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserProfile.UpdateUserCommandHandler",
+          "Method": "UpdateUserAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IApprovePartyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.AppIdentity.Enlistment.IPartyApprovalOutcome\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.AppIdentity.Enlistment.PartyApprovalHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IApprovePendingPartyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.AppIdentity.Enlistment.PartyApprovalStatus",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.AppIdentity.Enlistment.IEnlistmentTicketInfo\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.AppIdentity.Enlistment.IPartyInstance\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.AppIdentity.Enlistment.IPendingApproval\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.AppIdentity.Enlistment.IEnlistmentTicket?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "bool",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.AppIdentity.Enlistment.PartyInstanceHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "int",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.AppIdentity.Enlistment.PartyInstanceHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "bool",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IGetRemoteEncryptionKeyQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.AuthCenter.IPartyEncryptionKeyStatement?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.PartyEncryptionKeyDirectoryHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IGetSystemListQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "byte[]?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IReadmitPartyNameCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "int?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IRevokePartyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "int?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.ISystemListCommand",
+        "Kind": "Command",
+        "Exposure": "Internal",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.SystemListHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IVerifyCallerProofCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.IAuthenticationInfoPoco?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.VerifyCallerProofHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.AuthCenter.IVerifyRoutedProofQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.AuthCenter.IAuthCenterProofStatement?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.VerifyRoutedProofHandler",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Basic.IBasicLoginCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData",
+          "CK.IO.Authentication.Basic.IncomingValidators.ValidateBasicLoginCommand"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IClearImpersonationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IClearImpersonationOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.ICompleteRemoteLoginOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IGetLoginSchemesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.Authentication.ILoginSchemeInfo\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterCommandHandlers",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IImpersonateCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IImpersonateOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.ILogoutSessionCommand",
+        "Kind": "Command",
+        "Exposure": "Public",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.ILogoutSessionOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IOpenSessionOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IRefreshSessionCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IRefreshSessionOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IRemoteLoginCallbackCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": true,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IStartLoginCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.RedirectedUrl",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Auth.AuthenticationSessionHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.IStartRemoteLoginOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.Cris.RedirectedUrl",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [
+          "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.Validate"
+        ],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IFinishPasskeyLoginOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.ISessionOperationResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [
+          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate"
+        ],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IFinishPasskeyRegistrationOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.Authentication.Passkey.IPasskeyRegistrationResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IPasskeyLoginCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData",
+          "CK.IO.Authentication.Passkey.IncomingValidators.ValidatePasskeyLoginCommand"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.Passkey.IPasskeyRegistrationResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.IO.Authentication.Passkey.IncomingValidators.ValidatePasskeyRegistrationCommand"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IStartPasskeyLoginOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [
+          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate"
+        ],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.IO.Authentication.Passkey.IncomingValidators.ValidateStartPasskeyRegistrationCommand"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Passkey.IStartPasskeyRegistrationOperationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+          "Method": "HandleAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Authentication.Weak.IWeakLoginCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Authentication.ISessionResult?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.DynamicConfiguration.IConfigurePropertyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+        ],
+        "HandlingValidators": [
+          "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers.Validate",
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.DynamicConfiguration.IGetRunPropertiesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "IList\u003CCK.IO.DynamicConfiguration.IRunPropertyInfo\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Globalization.Commands.IGetAllCulturesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.DB.Globalization.CultureTable",
+          "Method": "GetAllCulturesAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.DB.Globalization.CultureTable",
+          "Method": "GetCultureHierarchyAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Globalization.Commands.IGetCultureQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Globalization.ICulture?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.DB.Globalization.CultureTable",
+          "Method": "GetCultureAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.NamedUser.ISetUserNamesCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.NamedUser.NamedUserTable",
+          "Method": "SetNamesAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.PreferredCulture.ISetUserExtendedCultureCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.PreferredCulture.Package",
+          "Method": "SetExtendedCultureAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserBanned.IDestroyUserBannedCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserBanned.UserBannedCommandHandler",
+          "Method": "DestroyUserBannedAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserBanned.ISetUserBannedCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserBanned.UserBannedCommandHandler",
+          "Method": "SetUserBannedAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.User.UserOidc.IUserOidcIdentity\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserOidc.Package",
+          "Method": "HandleGetOidcIdentitiesAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActualActorId",
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserOidc.Package",
+          "Method": "HandleUnlinkOidcIdentityAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserOidc.IncomingValidators.ValidateUnlinkOidcIdentityCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPasskey.IDeletePasskeyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActualActorId",
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPasskey.Package",
+          "Method": "HandleDeletePasskeyAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPasskey.IncomingValidators.ValidateDeletePasskeyCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPasskey.Package",
+          "Method": "HandleDeleteUserPasskeyAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPasskey.IncomingValidators.ValidateDeleteUserPasskeyCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPasskey.IGetPasskeysQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.User.UserPasskey.IUserPasskey\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPasskey.Package",
+          "Method": "HandleGetPasskeysAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPasskey.IRenamePasskeyCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPasskey.Package",
+          "Method": "HandleRenamePasskeyAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPasskey.IncomingValidators.ValidateRenamePasskeyCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPassword.IAddPasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": true,
+        "AmbientValues": [
+          "ActualActorId",
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPassword.Package",
+          "Method": "HandleAddPasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPassword.IncomingValidators.ValidateAddPasswordCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPassword.Package",
+          "Method": "HandleCreateOrUpdatePasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPassword.IncomingValidators.ValidateCreateOrUpdateCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPassword.IRemovePasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActualActorId",
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPassword.Package",
+          "Method": "HandleRemovePasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPassword.IncomingValidators.ValidateRemovePasswordCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.User.UserPassword.ISetPasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.User.UserPassword.Reset.SetPasswordCommandHandler",
+          "Method": "SetPasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.User.UserPassword.IncomingValidators.ValidateSetPasswordCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.ICreateUserInvitationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.UserInvitation.IUserInvitation?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "CreateUserInvitationAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.IO.UserInvitation.IncomingValidators.ValidateCreationCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.IDestroyUserInvitationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.UserInvitation.IDestroyUserInvitationCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "DestroyUserInvitationAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.IGetUserInvitationBySecretQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserInvitation.IGetUserInvitationBySecretResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "GetUserInvitationBySecretAsync"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.IGetUserInvitationQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.UserInvitation.IUserInvitation?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "GetUserInvitationAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.IGetUserInvitationsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "IList\u003CCK.IO.UserInvitation.IUserInvitation\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "GetUserInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.ISetUserInvitationExpirationDateCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.UserInvitation.ISetUserInvitationExpirationDateCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "SetUserInvitationExpirationDateAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserInvitation.ISetUserInvitationIsActiveCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Internal",
+        "Result": "CK.IO.UserInvitation.ISetUserInvitationIsActiveCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.UserInvitation.Package",
+          "Method": "SetUserInvitationIsActiveAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.ICompleteRegistrationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "CompleteRegistrationAsync"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.ICreateInvitationCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "CreateInvitationAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.ICreateWorkspaceUserCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserManagementCommandHandler",
+          "Method": "CreateWorkspaceUserAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IDeactivateInvitationsCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "DeactivateInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IDestroyInvitationsCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "DestroyInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IEditWorkspaceUserCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "EditWorkspaceUserAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.UserInvitation.UserEMailValidator.ValidateEMailChangeAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IForceResetUserPasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserManagementCommandHandler",
+          "Method": "ForceResetUserPasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetPlatformPendingInvitationsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.UserManagement.IPendingInvitation\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "GetPlatformPendingInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidatePlateformAdminCommandAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetPlatformUsersQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.UserManagement.IPlatformUser\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetUserCreationDataQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserManagement.IUserCreationDataResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": null,
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetWorkspaceInvitationDataQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserManagement.IWorkspaceInvitationData?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "GetWorkspaceInvitationDataAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetWorkspacePendingInvitationsQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.UserManagement.IPendingInvitation\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "GetWorkspacePendingInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetWorkspaceUserEditDataQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserManagement.IEditWorkspaceUserData?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserManagementCommandHandler",
+          "Method": "GetWorkspaceUserEditDataAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IGetWorkspaceUsersQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "List\u003CCK.IO.UserManagement.IWorkspaceUser\u003E?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.Sample.Auth3.WorkspaceUsers.GetWorkspaceUsersCommandHandler",
+          "Method": "GetWorkspaceUsersAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IResendInvitationsCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "SimpleUserMessage",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "ResendInvitationsAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
+          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
+          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserManagement.IValidateInvitationTokenCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserManagement.IValidateInvitationTokenResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
+          "Method": "ValidateInvitationTokenAsync"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserProfile.UserPassword.Lost.IRecoverPasswordCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler",
+          "Method": "RecoverPasswordAsync"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserProfile.UserPassword.Lost.ISendForgotPasswordEmailCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler",
+          "Method": "SendForgotPasswordEmailAsync"
+        },
+        "IncomingValidators": [
+          "CK.Cris.CrisCultureService.CheckCultureName"
+        ],
+        "HandlingValidators": [],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.Package",
+          "Method": "SetPreferredWorkspaceIdAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.UserProfile.Workspace.IncomingValidators.ValidateSetPreferredWorkspaceIdCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Workspace.ICreateWorkspaceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Workspace.ICreateWorkspaceCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.WorkspaceTable",
+          "Method": "CreateWorkspaceAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Workspace.IncomingValidators.ValidateCreateWorkspaceCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Workspace.IDestroyWorkspaceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.WorkspaceTable",
+          "Method": "DestroyWorkspaceAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Workspace.IncomingValidators.ValidateDestroyWorkspaceCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Workspace.IPlugWorkspaceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.WorkspaceTable",
+          "Method": "PlugWorkspaceAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Workspace.IncomingValidators.ValidatePlugWorkspaceCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Workspace.IRenameWorkspaceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.IO.Workspace.IRenameWorkspaceCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.WorkspaceTable",
+          "Method": "RenameWorkspaceAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Workspace.IncomingValidators.ValidateRenameWorkspaceCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.IO.Workspace.IUnplugWorkspaceCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.ICrisBasicCommandResult?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId",
+          "CurrentCultureName",
+          "CurrentWorkspaceId"
+        ],
+        "Handler": {
+          "Type": "CK.DB.Workspace.WorkspaceTable",
+          "Method": "UnplugWorkspaceAsync"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CrisCultureService.CheckCultureName",
+          "CK.IO.Workspace.IncomingValidators.ValidateUnplugWorkspaceCommand"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+        ],
+        "Restorers": [
+          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
+          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      },
+      {
+        "Name": "CK.Sample.IWhoAmIQCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Sample.IExecutionIdentity?",
+        "Sensitive": false,
+        "AmbientValues": [
+          "ActorId"
+        ],
+        "Handler": {
+          "Type": "CK.Sample.WhoAmIHandler",
+          "Method": "Handle"
+        },
+        "IncomingValidators": [
+          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
+          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+        ],
+        "HandlingValidators": [
+          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+        ],
+        "Configurators": [],
+        "Restorers": [
+          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+        ],
+        "PostHandlers": []
+      }
+    ],
+    "Events": []
+  }
+}

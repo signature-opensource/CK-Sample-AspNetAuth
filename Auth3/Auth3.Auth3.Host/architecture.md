@@ -111,6 +111,130 @@ Package: `CK.Mailer`
 
 Options: `MailKit`
 
+## The Cris commands
+
+### The commands
+
+| Command | Exposure | Handler |
+|---|---|---|
+| `CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalCommand` | Internal | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterApprovalCountersignature.HandleAsync` |
+| `CK.AppIdentity.AuthCenter.Enlistment.IGetEnlistmentUrlQCommand` | Internal | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterPeeringAuthority.Handle` |
+| `CK.AppIdentity.AuthCenter.Enlistment.IRegisterEnlistmentTicketCommand` | Internal | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers.Handle` |
+| `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand` | Internal | `CK.AppIdentity.Cris.AcceptingRemotesHandler.Handle` |
+| `CK.AppIdentity.Cris.IGetKeyEventsQCommand` | Internal | `CK.AppIdentity.Cris.KeyEventsHandler.Handle` |
+| `CK.AppIdentity.Cris.IPartyRoutedCommand` | Internal | *not handled* |
+| `CK.AppIdentity.Enlistment.IGetHeldEnlistmentQCommand` | Internal | `CK.AppIdentity.Enlistment.EnlistmentItems.HandleAsync` |
+| `CK.Cris.AmbientValues.IAmbientValuesCollectCommand` | Public | `CK.Cris.AmbientValues.AmbientValuesService.GetValues` |
+| `CK.IO.Actor.IAddMemberToGroupCommand` | Public | `CK.DB.Zone.GroupTable.AddMemberAsync` |
+| `CK.IO.Actor.ICheckUserNameAvailabilityCommand` | Public | `CK.UserManagement.UserTable.CheckUserNameAvailabilityAsync` |
+| `CK.IO.Actor.IClearMemberGroupsCommand` | Public | `CK.UserManagement.UserTable.RemoveFromAllGroupsAsync` |
+| `CK.IO.Actor.ICreateGroupCommand` | Public | `CK.DB.Zone.GroupTable.CreateGroupAsync` |
+| `CK.IO.Actor.ICreateUserCommand` | Public | `CK.UserManagement.UserTable.CreateUserAsync` |
+| `CK.IO.Actor.IDestroyGroupCommand` | Public | `CK.DB.Zone.GroupTable.DestroyGroupAsync` |
+| `CK.IO.Actor.IDestroyUserCommand` | Public | `CK.UserManagement.UserTable.DestroyUserAsync` |
+| `CK.IO.Actor.IGetUserProfileQCommand` | Public | `CK.Sample.Auth3.User.GetUserProfileCommandHandler.GetUserProfileAsync` |
+| `CK.IO.Actor.IRemoveAllMembersFromGroupCommand` | Public | `CK.DB.Zone.GroupTable.RemoveAllMembersAsync` |
+| `CK.IO.Actor.IRemoveMemberFromGroupCommand` | Public | `CK.DB.Zone.GroupTable.RemoveMemberAsync` |
+| `CK.IO.Actor.ISetUserNameCommand` | Public | `CK.UserManagement.UserTable.UserNameSetAsync` |
+| `CK.IO.Actor.ITestBatchCommand` | Public | *not handled* |
+| `CK.IO.Actor.ITestCommand` | Public | *not handled* |
+| `CK.IO.Actor.IUpdateUserCommand` | Public | `CK.UserProfile.UpdateUserCommandHandler.UpdateUserAsync` |
+| `CK.IO.AppIdentity.Enlistment.IApprovePartyCommand` | Public | `CK.AppIdentity.Enlistment.PartyApprovalHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IApprovePendingPartyCommand` | Internal | `CK.AppIdentity.Enlistment.PartyApprovalHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand` | Public | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand` | Public | `CK.AppIdentity.Enlistment.PartyInstanceHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand` | Public | `CK.AppIdentity.Enlistment.PartyApprovalHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand` | Public | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand` | Internal | `CK.AppIdentity.Enlistment.PartyInstanceHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand` | Public | `CK.AppIdentity.Enlistment.PartyInstanceHandlers.HandleAsync` |
+| `CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand` | Public | `CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers.HandleAsync` |
+| `CK.IO.AuthCenter.IGetRemoteEncryptionKeyQCommand` | Internal | `CK.AppIdentity.AuthCenter.PartyEncryptionKeyDirectoryHandler.HandleAsync` |
+| `CK.IO.AuthCenter.IGetSystemListQCommand` | Internal | `CK.AppIdentity.AuthCenter.RevokePartyHandler.Handle` |
+| `CK.IO.AuthCenter.IReadmitPartyNameCommand` | Public | `CK.AppIdentity.AuthCenter.RevokePartyHandler.HandleAsync` |
+| `CK.IO.AuthCenter.IRevokePartyCommand` | Public | `CK.AppIdentity.AuthCenter.RevokePartyHandler.HandleAsync` |
+| `CK.IO.AuthCenter.ISystemListCommand` | Internal | `CK.AppIdentity.AuthCenter.SystemListHandler.HandleAsync` |
+| `CK.IO.AuthCenter.IVerifyCallerProofCommand` | Internal | `CK.AppIdentity.AuthCenter.VerifyCallerProofHandler.HandleAsync` |
+| `CK.IO.AuthCenter.IVerifyRoutedProofQCommand` | Internal | `CK.AppIdentity.AuthCenter.VerifyRoutedProofHandler.HandleAsync` |
+| `CK.IO.Authentication.Basic.IBasicLoginCommand` | Public | *not handled* |
+| `CK.IO.Authentication.IClearImpersonationCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IClearImpersonationOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.ICompleteRemoteLoginOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.IGetLoginSchemesQCommand` | Public | `CK.AppIdentity.AuthCenter.AuthCenterCommandHandlers.Handle` |
+| `CK.IO.Authentication.IImpersonateCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IImpersonateOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.ILogoutSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.ILogoutSessionOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.IOpenSessionOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRefreshSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRefreshSessionOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IStartLoginCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IStartRemoteLoginOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.HandleAsync` |
+| `CK.IO.Authentication.Passkey.IFinishPasskeyLoginOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.HandleAsync` |
+| `CK.IO.Authentication.Passkey.IFinishPasskeyRegistrationOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.HandleAsync` |
+| `CK.IO.Authentication.Passkey.IPasskeyLoginCommand` | Public | *not handled* |
+| `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand` | Public | *not handled* |
+| `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand` | Public | *not handled* |
+| `CK.IO.Authentication.Passkey.IStartPasskeyLoginOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Handle` |
+| `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand` | Public | *not handled* |
+| `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationOperationCommand` | Internal | `CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.HandleAsync` |
+| `CK.IO.Authentication.Weak.IWeakLoginCommand` | Public | *not handled* |
+| `CK.IO.DynamicConfiguration.IConfigurePropertyCommand` | Public | `CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers.Handle` |
+| `CK.IO.DynamicConfiguration.IGetRunPropertiesQCommand` | Public | `CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers.Handle` |
+| `CK.IO.Globalization.Commands.IGetAllCulturesQCommand` | Public | `CK.DB.Globalization.CultureTable.GetAllCulturesAsync` |
+| `CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand` | Public | `CK.DB.Globalization.CultureTable.GetCultureHierarchyAsync` |
+| `CK.IO.Globalization.Commands.IGetCultureQCommand` | Public | `CK.DB.Globalization.CultureTable.GetCultureAsync` |
+| `CK.IO.User.NamedUser.ISetUserNamesCommand` | Public | `CK.DB.User.NamedUser.NamedUserTable.SetNamesAsync` |
+| `CK.IO.User.PreferredCulture.ISetUserExtendedCultureCommand` | Public | `CK.DB.User.PreferredCulture.Package.SetExtendedCultureAsync` |
+| `CK.IO.User.UserBanned.IDestroyUserBannedCommand` | Public | `CK.UserManagement.UserBanned.UserBannedCommandHandler.DestroyUserBannedAsync` |
+| `CK.IO.User.UserBanned.ISetUserBannedCommand` | Public | `CK.UserManagement.UserBanned.UserBannedCommandHandler.SetUserBannedAsync` |
+| `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand` | Public | `CK.DB.User.UserOidc.Package.HandleGetOidcIdentitiesAsync` |
+| `CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand` | Public | `CK.DB.User.UserOidc.Package.HandleUnlinkOidcIdentityAsync` |
+| `CK.IO.User.UserPasskey.IDeletePasskeyCommand` | Public | `CK.DB.User.UserPasskey.Package.HandleDeletePasskeyAsync` |
+| `CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand` | Public | `CK.DB.User.UserPasskey.Package.HandleDeleteUserPasskeyAsync` |
+| `CK.IO.User.UserPasskey.IGetPasskeysQCommand` | Public | `CK.DB.User.UserPasskey.Package.HandleGetPasskeysAsync` |
+| `CK.IO.User.UserPasskey.IRenamePasskeyCommand` | Public | `CK.DB.User.UserPasskey.Package.HandleRenamePasskeyAsync` |
+| `CK.IO.User.UserPassword.IAddPasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleAddPasswordAsync` |
+| `CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleCreateOrUpdatePasswordAsync` |
+| `CK.IO.User.UserPassword.IRemovePasswordCommand` | Public | `CK.DB.User.UserPassword.Package.HandleRemovePasswordAsync` |
+| `CK.IO.User.UserPassword.ISetPasswordCommand` | Public | `CK.DB.User.UserPassword.Reset.SetPasswordCommandHandler.SetPasswordAsync` |
+| `CK.IO.UserInvitation.ICreateUserInvitationCommand` | Internal | `CK.DB.UserInvitation.Package.CreateUserInvitationAsync` |
+| `CK.IO.UserInvitation.IDestroyUserInvitationCommand` | Internal | `CK.DB.UserInvitation.Package.DestroyUserInvitationAsync` |
+| `CK.IO.UserInvitation.IGetUserInvitationBySecretQCommand` | Public | `CK.DB.UserInvitation.Package.GetUserInvitationBySecretAsync` |
+| `CK.IO.UserInvitation.IGetUserInvitationQCommand` | Internal | `CK.DB.UserInvitation.Package.GetUserInvitationAsync` |
+| `CK.IO.UserInvitation.IGetUserInvitationsQCommand` | Internal | `CK.DB.UserInvitation.Package.GetUserInvitationsAsync` |
+| `CK.IO.UserInvitation.ISetUserInvitationExpirationDateCommand` | Internal | `CK.DB.UserInvitation.Package.SetUserInvitationExpirationDateAsync` |
+| `CK.IO.UserInvitation.ISetUserInvitationIsActiveCommand` | Internal | `CK.DB.UserInvitation.Package.SetUserInvitationIsActiveAsync` |
+| `CK.IO.UserManagement.ICompleteRegistrationCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.CompleteRegistrationAsync` |
+| `CK.IO.UserManagement.ICreateInvitationCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.CreateInvitationAsync` |
+| `CK.IO.UserManagement.ICreateWorkspaceUserCommand` | Public | `CK.UserManagement.UserManagementCommandHandler.CreateWorkspaceUserAsync` |
+| `CK.IO.UserManagement.IDeactivateInvitationsCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.DeactivateInvitationsAsync` |
+| `CK.IO.UserManagement.IDestroyInvitationsCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.DestroyInvitationsAsync` |
+| `CK.IO.UserManagement.IEditWorkspaceUserCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.EditWorkspaceUserAsync` |
+| `CK.IO.UserManagement.IForceResetUserPasswordCommand` | Public | `CK.UserManagement.UserManagementCommandHandler.ForceResetUserPasswordAsync` |
+| `CK.IO.UserManagement.IGetPlatformPendingInvitationsQCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.GetPlatformPendingInvitationsAsync` |
+| `CK.IO.UserManagement.IGetPlatformUsersQCommand` | Public | *not handled* |
+| `CK.IO.UserManagement.IGetUserCreationDataQCommand` | Public | *not handled* |
+| `CK.IO.UserManagement.IGetWorkspaceInvitationDataQCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.GetWorkspaceInvitationDataAsync` |
+| `CK.IO.UserManagement.IGetWorkspacePendingInvitationsQCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.GetWorkspacePendingInvitationsAsync` |
+| `CK.IO.UserManagement.IGetWorkspaceUserEditDataQCommand` | Public | `CK.UserManagement.UserManagementCommandHandler.GetWorkspaceUserEditDataAsync` |
+| `CK.IO.UserManagement.IGetWorkspaceUsersQCommand` | Public | `CK.Sample.Auth3.WorkspaceUsers.GetWorkspaceUsersCommandHandler.GetWorkspaceUsersAsync` |
+| `CK.IO.UserManagement.IResendInvitationsCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.ResendInvitationsAsync` |
+| `CK.IO.UserManagement.IValidateInvitationTokenCommand` | Public | `CK.UserManagement.UserInvitation.UserInvitationCommandHandler.ValidateInvitationTokenAsync` |
+| `CK.IO.UserProfile.UserPassword.Lost.IRecoverPasswordCommand` | Public | `CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler.RecoverPasswordAsync` |
+| `CK.IO.UserProfile.UserPassword.Lost.ISendForgotPasswordEmailCommand` | Public | `CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler.SendForgotPasswordEmailAsync` |
+| `CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand` | Public | `CK.DB.Workspace.Package.SetPreferredWorkspaceIdAsync` |
+| `CK.IO.Workspace.ICreateWorkspaceCommand` | Public | `CK.DB.Workspace.WorkspaceTable.CreateWorkspaceAsync` |
+| `CK.IO.Workspace.IDestroyWorkspaceCommand` | Public | `CK.DB.Workspace.WorkspaceTable.DestroyWorkspaceAsync` |
+| `CK.IO.Workspace.IPlugWorkspaceCommand` | Public | `CK.DB.Workspace.WorkspaceTable.PlugWorkspaceAsync` |
+| `CK.IO.Workspace.IRenameWorkspaceCommand` | Public | `CK.DB.Workspace.WorkspaceTable.RenameWorkspaceAsync` |
+| `CK.IO.Workspace.IUnplugWorkspaceCommand` | Public | `CK.DB.Workspace.WorkspaceTable.UnplugWorkspaceAsync` |
+| `CK.Sample.IWhoAmIQCommand` | Public | `CK.Sample.WhoAmIHandler.Handle` |
+
+### The events
+
+*(none)*
+
 ## The other root keys
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.

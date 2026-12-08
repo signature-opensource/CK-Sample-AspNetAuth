@@ -151,6 +151,109 @@ Build time:
 
 Package: `CK.TS.AspNet.Clients`
 
+## The Cris commands
+
+### The commands
+
+| Command | Exposure | Handler | Route |
+|---|---|---|---|
+| `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand` | Internal | `CK.AppIdentity.Cris.AcceptingRemotesHandler.Handle` | `/.cris` |
+| `CK.AppIdentity.Cris.IGetKeyEventsQCommand` | Internal | `CK.AppIdentity.Cris.KeyEventsHandler.Handle` | `/.cris` |
+| `CK.AppIdentity.Cris.IPartyRoutedCommand` | Internal | *not handled* | `/.cris` |
+| `CK.Cris.AmbientValues.IAmbientValuesCollectCommand` | Public | `CK.Cris.AmbientValues.AmbientValuesService.GetValues` | `/.cris` |
+| `CK.IO.Actor.IAddMemberToGroupCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ICheckUserNameAvailabilityCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IClearMemberGroupsCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ICreateGroupCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ICreateUserCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IDestroyGroupCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IDestroyUserCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IGetUserProfileQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IRemoveAllMembersFromGroupCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IRemoveMemberFromGroupCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ISetUserNameCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ITestBatchCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.ITestCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Actor.IUpdateUserCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.IGetRemoteEncryptionKeyQCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.IGetSystemListQCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.IReadmitPartyNameCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.IRevokePartyCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.ISystemListCommand` | Internal | `CK.AppIdentity.AuthCenter.SystemListHandler.HandleAsync` | `/.cris` |
+| `CK.IO.AuthCenter.IVerifyCallerProofCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.AuthCenter.IVerifyRoutedProofQCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Basic.IBasicLoginCommand` | Public | `CK.Auth.BasicLoginHandler.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IClearImpersonationCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IClearImpersonationOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.ICompleteRemoteLoginOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.IGetLoginSchemesQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Authentication.IImpersonateCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IImpersonateOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.ILogoutSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.ILogoutSessionOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.IOpenSessionOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.IRefreshSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IRefreshSessionOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IStartLoginCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.IStartRemoteLoginOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Passkey.IFinishPasskeyLoginOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Passkey.IFinishPasskeyRegistrationOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Passkey.IPasskeyLoginCommand` | Public | `CK.Auth.PasskeyHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand` | Public | `CK.Auth.PasskeyHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand` | Public | `CK.Auth.PasskeyHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.Passkey.IStartPasskeyLoginOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand` | Public | `CK.Auth.PasskeyHandlers.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationOperationCommand` | Internal | *not handled* | `/.cris` |
+| `CK.IO.Authentication.Weak.IWeakLoginCommand` | Public | `CK.Auth.WeakLoginHandler.HandleAsync` | `/.cris/auth` |
+| `CK.IO.Globalization.Commands.IGetAllCulturesQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Globalization.Commands.IGetCultureQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.PreferredCulture.ISetUserExtendedCultureCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserBanned.IDestroyUserBannedCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserBanned.ISetUserBannedCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPasskey.IDeletePasskeyCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPasskey.IGetPasskeysQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPasskey.IRenamePasskeyCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPassword.IAddPasswordCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPassword.IRemovePasswordCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.User.UserPassword.ISetPasswordCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.ICompleteRegistrationCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.ICreateInvitationCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.ICreateWorkspaceUserCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IDeactivateInvitationsCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IDestroyInvitationsCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IEditWorkspaceUserCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IForceResetUserPasswordCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetPlatformPendingInvitationsQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetPlatformUsersQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetUserCreationDataQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetWorkspaceInvitationDataQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetWorkspacePendingInvitationsQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetWorkspaceUserEditDataQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IGetWorkspaceUsersQCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IResendInvitationsCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserManagement.IValidateInvitationTokenCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Workspace.ICreateWorkspaceCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Workspace.IDestroyWorkspaceCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Workspace.IPlugWorkspaceCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Workspace.IRenameWorkspaceCommand` | Public | *not handled* | `/.cris` |
+| `CK.IO.Workspace.IUnplugWorkspaceCommand` | Public | *not handled* | `/.cris` |
+| `CK.Sample.Front.IAskLaterQCommand` | Public | `CK.Sample.Front.ArchitectureHandlers.HandleAsync` | `/.cris` |
+| `CK.Sample.Front.IFrontInfoQCommand` | Public | `CK.Sample.Front.FrontInfoService.GetFrontInfo` | `/.cris` |
+| `CK.Sample.Front.IGetTopologyQCommand` | Public | `CK.Sample.Front.ArchitectureHandlers.Handle` | `/.cris` |
+| `CK.Sample.Front.IHelloCommand` | Public | `CK.Sample.Front.HelloService.Hello` | `/.cris` |
+| `CK.Sample.IWhoAmIQCommand` | Public | `CK.Sample.WhoAmIHandler.Handle` | `/.cris` |
+
+### The events
+
+*(none)*
+
 ## The other root keys
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
