@@ -1,5 +1,5 @@
 {
-  // The central configuration of the solution: its five parties and their links. The ckonf.json of each Builder is
+  // The central configuration of the solution: its five parties and their remotes. The ckonf.json of each Builder is
   // generated from its AppContext below when the Builder runs (then the appsettings.json of its host, from its App, without the
   // compile time keys; its party is its "AppIdentity" section): edit this file, not the projections.
 
@@ -7,6 +7,9 @@
   // by default), whatever the run mode of the host. The other deployments are overlays of it, in the Deployment folder
   // (Deployment/#Production): the values marked "$PER_DEPLOYMENT" below, and the addresses and URLs (declared by their
   // packages), must be written by each deployment itself.
+  // Each side of a connection is a remote of its own, in the "Remotes" of its party. A remote named after the party of an
+  // App of the solution is that App ("Auth3" is the App "$Auth3"): its build checks it, a remote of the fleet of workers
+  // receives the size of the fleet.
   "Domain": "Sample/Auth3",
   // The projects of the Apps are named after the domain without this prefix, then the party: the App "$Front" is the
   // Auth3.Front.App and Auth3.Front.Host projects.
@@ -48,7 +51,8 @@
       "App": {
         // What a deployment can't inherit from the development: the demo data, the mail pickup directory and the passkeys'
         // domain.
-        "$PER_DEPLOYMENT": [ "Demo", "AppIdentity:Local:MailSender", "AppIdentity:Local:AuthCenter:Passkey:RpId" ],
+        // The trust on first use of the remotes is never inherited by a deployment either.
+        "$PER_DEPLOYMENT": [ "Demo", "AppIdentity:Local:MailSender", "AppIdentity:Local:AuthCenter:Passkey:RpId", "AppIdentity:Remotes:*:KeyManagement:AutoTrustKey" ],
         // The configurable singletons of the App are its root keys, by their name, at the same root key in the host's
         // appsettings.json ("CrisExecutionHost": CrisExecutionHostConfiguration, CK.Cris.Executor).
         // A run property (CK.Cris.DynamicConfiguration): the initial count of the runners of the Cris commands executed
@@ -114,6 +118,19 @@
                 }
               }
             }
+          },
+          "Remotes": {
+            // The remotes of the AuthCenter: the Front and the Admin (the back-office: the user management, the approval
+            // page). Their keys are pinned at their first connection (a demo: production pins them explicitly).
+            "Front": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Once" } },
+            "Admin": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Once" } },
+            // The enlistment: the keys of the workers are never trusted automatically. An operator approves them on the
+            // approval page of the System (the Admin), with the code shown by the worker (Worker2, that anchors Auth3, receives
+            // an authenticated enlistment URL). Until then, a worker logs the enlistment URL and the approval code at each
+            // attempt. The remote of the fleet is a remote of Auth3 for each of its instances (and its dynamic instances,
+            // once approved).
+            "Worker-{Name}": { "KeyManagement": { "AutoTrustKey": "Never" } },
+            "Worker2": { "KeyManagement": { "AutoTrustKey": "Never" } }
           }
         },
         // The "Demo" configurable singleton of this App (DemoConfiguration, Auth3.Auth3.App): the demo data.
@@ -130,6 +147,8 @@
       // This application is a remote of an AuthCenter (CK.AppIdentity.AuthCenter.Remote), and a web server: its
       // "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
       "App": {
+        // The trust on first use of the development is never inherited by a deployment.
+        "$PER_DEPLOYMENT": [ "AppIdentity:Remotes:*:KeyManagement:AutoTrustKey" ],
         "AppIdentity": {
           "Local": {
             // The "Main" endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
@@ -156,6 +175,12 @@
                 "Hosting": true
               }
             }
+          },
+          // Its AuthCenter is Auth3 (the remote that declares "AuthCenterRemote", as its "Local" doesn't declare
+          // "AuthCenter"): the session operations are dispatched to it, its keys verify the tokens. The AuthCenter's key is
+          // pinned at the first connection (a demo: production pins it explicitly).
+          "Remotes": {
+            "Auth3": { "AuthCenterRemote": true, "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } }
           }
         }
       }
@@ -166,12 +191,19 @@
       // This application is a remote of an AuthCenter (CK.AppIdentity.AuthCenter.Remote), and a web server: its
       // "HttpEndpoint" feature (CK.AppIdentity.HttpEndpoint) starts the web application of its endpoint.
       "App": {
+        // The trust on first use of the development is never inherited by a deployment.
+        "$PER_DEPLOYMENT": [ "AppIdentity:Remotes:*:KeyManagement:AutoTrustKey" ],
         "AppIdentity": {
           "Local": {
             // Its endpoint: the SPA and its "/.cris" endpoints share this origin (no CORS).
             "HttpEndpoint": { "Urls": "http://localhost:5302" },
             // Its client application (Auth3.Admin.Host/Clients/App), served at "/" (the Front's client applications use 4200 and 4201).
             "PartyClient": { "App": { "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true } }
+          },
+          // Its AuthCenter is Auth3, as for the Front: the session operations and the administration commands are
+          // dispatched to it.
+          "Remotes": {
+            "Auth3": { "AuthCenterRemote": true, "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } }
           }
         }
       }
@@ -186,7 +218,15 @@
       "App": {
         "InstanceCount": 2,
         "MaxInstanceCount": 4,
-        "CK-Monitoring": { "GrandOutput": { "Handlers": { "TextFile": { "Path": "Text/{Name}" } } } }
+        "CK-Monitoring": { "GrandOutput": { "Handlers": { "TextFile": { "Path": "Text/{Name}" } } } },
+        // The trust on first use of the development is never inherited by a deployment.
+        "$PER_DEPLOYMENT": [ "AppIdentity:Remotes:*:KeyManagement:AutoTrustKey" ],
+        // Each Worker trusts Auth3, the party it is configured to reach, at its first contact (a trust on first use).
+        "AppIdentity": {
+          "Remotes": {
+            "Auth3": { "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } }
+          }
+        }
       }
     },
 
@@ -197,7 +237,7 @@
         "$PER_DEPLOYMENT": [ "AppIdentity:Local:KeyManagement:TrustAnchors" ],
         "AppIdentity": {
           "Local": {
-            // The AuthCenter of the System is Auth3 (its link declares the anchored AuthCenter, below): it is anchored
+            // The AuthCenter of the System is Auth3 (its remote declares the anchored AuthCenter, below): it is anchored
             // ("#Dev": its checkpoint is read from its running status in the dev store). Worker2 verifies what the AuthCenter
             // states, whatever the path: the approval page of the System (an authenticated enlistment URL).
             "KeyManagement": {
@@ -209,45 +249,21 @@
           // The run-time tenants of Worker2: an Opened tenant template (at most 5 tenants, none configured). A tenant is created
           // by an operator on the tenants page of the Admin ("Acme" is "Sample/Auth3/Customers/Acme/$Acme"), its index is kept in
           // its store. The template owns the domain "Sample/Auth3/Customers": no other party is directly under it.
-          // A tenant has no link to Auth3: one peer can't be a remote of two local parties of the same application (a known
+          // A tenant has no remote Auth3: one peer can't be a remote of two local parties of the same application (a known
           // limit), and Worker2 itself is the remote of Auth3.
           "Tenants": {
             "{Name}": { "DomainName": "Sample/Auth3/Customers/{Name}", "MaxInstanceCount": 5 }
+          },
+          // Worker2 uses Auth3 as its anchored AuthCenter: it reads the proofs itself and verifies the statements of Auth3
+          // with its anchor. Unlike the Worker, no "AutoTrustKey": Auth3 is anchored, its key event log is verified from the
+          // anchor (never a trust on first use).
+          "Remotes": {
+            "Auth3": { "AuthCenterRemote": { "Anchored": true }, "Address": "tcp:127.0.0.1:37300" }
           }
         }
       }
     }
   },
 
-  // The trust on first use of the development is never inherited by a deployment.
-  "$PER_DEPLOYMENT": [ "Links:[*]:Link:KeyManagement:AutoTrustKey" ],
-
-  // The links between the parties: a link is the remote entry that "From" has for "To" (in the "AppIdentity:Remotes" of "From",
-  // keyed by the name of "To"). Each side of a connection is a link of its own.
-  "Links": [
-    // The Front and the Admin are the remotes of their AuthCenter (the remote that declares "AuthCenterRemote", as their
-    // "Local" doesn't declare "AuthCenter"): the session operations (and the administration commands of the Admin) are
-    // dispatched to it, its keys verify the tokens. The AuthCenter's key is pinned at the first connection (a demo:
-    // production pins it explicitly).
-    { "From": "$Front", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } } },
-    { "From": "$Admin", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } } },
-    // Each Worker trusts Auth3, the party it is configured to reach, at its first contact (a trust on first use).
-    { "From": "$Worker-{Name}", "To": "$Auth3", "Link": { "Address": "tcp:127.0.0.1:37300", "KeyManagement": { "AutoTrustKey": "Once" } } },
-    // Worker2 uses Auth3 as its anchored AuthCenter: it reads the proofs itself and verifies the statements of Auth3 with
-    // its anchor. Unlike the Worker, no "AutoTrustKey": Auth3 is anchored, its key event log is verified from the anchor
-    // (never a trust on first use).
-    { "From": "$Worker2", "To": "$Auth3", "Link": { "AuthCenterRemote": { "Anchored": true }, "Address": "tcp:127.0.0.1:37300" } },
-
-    // The remotes of the AuthCenter: the Front and the Admin (the back-office: the user management, the approval page).
-    // Their keys are pinned at their first connection (a demo: production pins them explicitly).
-    { "From": "$Auth3", "To": "$Front", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Once" } } },
-    { "From": "$Auth3", "To": "$Admin", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Once" } } },
-    // The enlistment: the keys of the workers are never trusted automatically. An operator approves them on the approval
-    // page of the System (the Admin), with the code shown by the worker (Worker2, that anchors Auth3, receives an
-    // authenticated enlistment URL). Until then, a worker logs the enlistment URL and the approval code at each attempt.
-    // A link to the fleet is a remote of Auth3 for each of its instances (and its dynamic instances, once approved).
-    { "From": "$Auth3", "To": "$Worker-{Name}", "Link": { "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Auth3", "To": "$Worker2", "Link": { "KeyManagement": { "AutoTrustKey": "Never" } } }
-  ],
   "$configurator": { "World":"https://github.com/signature-opensource/CK-Stack", "Version":"2026.12.4-0.uc" }
 }

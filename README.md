@@ -21,7 +21,7 @@ application of the Front and of the Admin) and `Auth3.*.Host` (the program). The
 [CK.AppHost](https://github.com/signature-opensource/CK-AspNet/blob/stable/CK.AppHost/README.md) (the bootstrap and the
 conventions of a host project), their `*.App` and their `*.Builder`. What a host does is in its packages, its `*.App` and
 its configuration: its AppContext in the [`ckonf.json`](ckonf.json) of the solution, the central configuration of the
-five parties and of their links (see
+five parties and of their remotes (see
 [the App builder model](https://github.com/signature-opensource/CK-ResourceSpace/blob/stable/CK.Engine.Configuration/AppBuilder/README.md#the-central-configuration)).
 When a Builder runs, it generates its own `ckonf.json` from its AppContext, then the `appsettings.json` of its host (a
 projection, without the compile time keys; see
@@ -125,8 +125,8 @@ with the code that the waiting party shows (see
 [CK.AppIdentity.Enlistment](https://github.com/signature-opensource/CK-AppIdentity-Transport/blob/stable/CK.AppIdentity.Enlistment/README.md)).
 
 - **The Workers wait.** The Worker is a fleet (`"InstanceCount": 2` in the `ckonf.json` of the solution): `$Worker-1`
-  and `$Worker-2` run the same host, each one started with its instance (`--Instance=1`, `--Instance=2`). The link
-  from Auth3 to `$Worker-{Name}` declares both on Auth3 with `"AutoTrustKey": "Never"`: it refuses a Worker's key until an
+  and `$Worker-2` run the same host, each one started with its instance (`--Instance=1`, `--Instance=2`). The remote
+  `"Worker-{Name}"` of Auth3 (the fleet: one remote per instance) declares both on Auth3 with `"AutoTrustKey": "Never"`: it refuses a Worker's key until an
   operator approves it. Each Worker trusts Auth3 at its first contact (`"Once"`): Auth3 is where it is
   configured to go.
 - **More Workers may come.** The fleet is Opened (`"MaxInstanceCount": 4`): `$Worker-3` and `$Worker-4` are not
@@ -134,7 +134,7 @@ with the code that the waiting party shows (see
   caller as a candidate, an operator approves it on the same page ("A new instance of $Worker-{Name}"). Its approved
   identity is kept by Auth3 (pinned in the store): it is still a remote of Auth3 after a restart. The approval page lists
   the approved instances, "Remove" forgets one (it can be approved again).
-- **Worker2 anchors the AuthCenter.** Its link to Auth3 declares the anchored AuthCenter
+- **Worker2 anchors the AuthCenter.** Its remote Auth3 declares the anchored AuthCenter
   (`"AuthCenterRemote": { "Anchored": true }`) and Worker2 anchors it (`"Local:KeyManagement:TrustAnchors"`: `"#Dev"`, the checkpoint of Auth3's key event log read from its
   running status in `#Dev/Store`): no trust on first use, Auth3 is verified from its anchor.
   Auth3 refuses Worker2 until an operator approves it, like the Worker. The difference is the enlistment URL: the
@@ -158,7 +158,7 @@ with the code that the waiting party shows (see
   with a validator of `IApprovePartyCommand`.
 - **To replay it,** delete `#Dev/Store`: Auth3 forgets the Workers' keys (and every identity is reset).
 - **In a deployment** (`Deployment/#Production`), no key is trusted on first use and no party shows a code to an
-  operator: every party linked to Auth3 starts with a pre-authorized enlistment ticket, an optional secret given at its
+  operator: every party that has Auth3 as a remote starts with a pre-authorized enlistment ticket, an optional secret given at its
   first start only (`"KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Front" } }`, the value
   `Secrets__Enlist__Front`). The ticket carries the anchor of Auth3, and Auth3 trusts the key that proves it. The
   Admin's ticket comes first: it is opened on Auth3's machine with `ckey ticket open Sample/Auth3/$Admin/#Production`
@@ -178,10 +178,10 @@ owns the domain `Sample/Auth3/Customers`: no other party of the System is direct
 - **The tenants page** of the Admin (`http://localhost:5302/app-identity/tenants`, CK.Ng.AppIdentity.Tenants): once
   signed in at the Critical level, it lists Worker2, its template and its tenants. The operator creates a tenant (a
   name), moves it to another index, or removes it (its keys are deleted: a new tenant of the same name is a new identity).
-- **Through the hub:** the Authentication Center is the hub of the System's administration. The Admin is not linked to
-  Worker2: it finds it among the remotes of Auth3 that accept the tenant commands, and the tenant commands go Admin >
+- **Through the hub:** the Authentication Center is the hub of the System's administration. Worker2 is not a remote of
+  the Admin: it finds it among the remotes of Auth3 that accept the tenant commands, and the tenant commands go Admin >
   Auth3 > Worker2 (CK.AppIdentity.Tenants, referenced by Worker2 for its handlers and by the Admin for the discovery).
-- **A known limit:** a tenant of Worker2 has no link to Auth3. One peer can't be a remote of two local parties of the
+- **A known limit:** a tenant of Worker2 has no remote Auth3. One peer can't be a remote of two local parties of the
   same application (a remote is found by the full name of the caller), and Worker2 itself is the remote of Auth3.
 
 `SampleTests` runs it end to end: `Acme` is created from the Admin, it is still there with the same key after a restart

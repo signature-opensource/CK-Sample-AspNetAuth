@@ -80,6 +80,30 @@
                 }
               }
             }
+          },
+          "Remotes": {
+            "Front": {
+              "AuthCenterRemote": true,
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            },
+            "Admin": {
+              "AuthCenterRemote": true,
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            },
+            "Worker-{Name}": {
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            },
+            "Worker2": {
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            }
           }
         }
       }
@@ -121,6 +145,15 @@
                 "$SECRET?": "Enlist:Front"
               }
             }
+          },
+          "Remotes": {
+            "Auth3": {
+              "AuthCenterRemote": true,
+              "Address": "tcp:auth3.sample.example.com:37300",
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            }
           }
         }
       }
@@ -148,6 +181,15 @@
                 "$SECRET?": "Enlist:Admin"
               }
             }
+          },
+          "Remotes": {
+            "Auth3": {
+              "AuthCenterRemote": true,
+              "Address": "tcp:auth3.sample.example.com:37300",
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            }
           }
         }
       }
@@ -167,6 +209,14 @@
           }
         },
         "AppIdentity": {
+          "Remotes": {
+            "Auth3": {
+              "Address": "tcp:auth3.sample.example.com:37300",
+              "KeyManagement": {
+                "AutoTrustKey": "Never"
+              }
+            }
+          },
           "Local": {
             "KeyManagement": {
               "EnlistTicket": {
@@ -193,93 +243,19 @@
               "DomainName": "Sample/Auth3/Customers/{Name}",
               "MaxInstanceCount": 5
             }
+          },
+          "Remotes": {
+            "Auth3": {
+              "AuthCenterRemote": {
+                "Anchored": true
+              },
+              "Address": "tcp:auth3.sample.example.com:37300"
+            }
           }
         }
       }
     }
   },
-  "Links": [
-    {
-      "From": "$Front",
-      "To": "$Auth3",
-      "Link": {
-        "AuthCenterRemote": true,
-        "Address": "tcp:auth3.sample.example.com:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Admin",
-      "To": "$Auth3",
-      "Link": {
-        "AuthCenterRemote": true,
-        "Address": "tcp:auth3.sample.example.com:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Worker-{Name}",
-      "To": "$Auth3",
-      "Link": {
-        "Address": "tcp:auth3.sample.example.com:37300",
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Worker2",
-      "To": "$Auth3",
-      "Link": {
-        "AuthCenterRemote": {
-          "Anchored": true
-        },
-        "Address": "tcp:auth3.sample.example.com:37300"
-      }
-    },
-    {
-      "From": "$Auth3",
-      "To": "$Front",
-      "Link": {
-        "AuthCenterRemote": true,
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Auth3",
-      "To": "$Admin",
-      "Link": {
-        "AuthCenterRemote": true,
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Auth3",
-      "To": "$Worker-{Name}",
-      "Link": {
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    },
-    {
-      "From": "$Auth3",
-      "To": "$Worker2",
-      "Link": {
-        "KeyManagement": {
-          "AutoTrustKey": "Never"
-        }
-      }
-    }
-  ],
   "$configurator": {
     "World": "https://github.com/signature-opensource/CK-Stack",
     "Version": "2026.12.4-0.uc"

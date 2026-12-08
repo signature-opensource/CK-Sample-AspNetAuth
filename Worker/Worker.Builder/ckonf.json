@@ -14,8 +14,6 @@
       },
       "GlobalDefaultFilter": "Debug"
     },
-    "AppProject": "../Auth3.Worker.App",
-    "HostProject": "../Auth3.Worker.Host",
     "AppIdentity": {
       "FullName": "Sample/Auth3/$Worker-{Name}/#Dev",
       "Remotes": {
@@ -27,6 +25,8 @@
         }
       }
     },
+    "AppProject": "../Auth3.Worker.App",
+    "HostProject": "../Auth3.Worker.Host",
     "Logging": {
       "LogLevel": {
         "Default": "Warning"

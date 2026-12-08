@@ -926,7 +926,7 @@ public class SampleTests
     }
 
     // Worker2 anchors Auth3 (its AuthCenter): "#Dev" in its appsettings.json, its checkpoint here (the dev store is disabled by
-    // the tests). Its link to Auth3 is its remote "Auth3" (projected from the central "Links").
+    // the tests). Its remote "Auth3" is the App $Auth3 (written in the central configuration).
     IHost BuildWorker2( ApplicationIdentityService auth3 )
     {
         return CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>

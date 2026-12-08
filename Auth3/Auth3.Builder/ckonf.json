@@ -76,11 +76,11 @@
           }
         },
         "Worker-{Name}": {
-          "InstanceCount": 2,
-          "MaxInstanceCount": 4,
           "KeyManagement": {
             "AutoTrustKey": "Never"
-          }
+          },
+          "InstanceCount": 2,
+          "MaxInstanceCount": 4
         },
         "Worker2": {
           "KeyManagement": {
