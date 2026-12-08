@@ -13,6 +13,11 @@
     "Apps": { "$Worker2": { "Publish": { "SelfContained": true, "PublishSingleFile": true } } }
   },
   "AppContexts": {
+    // No key is trusted on first use in production: every party that has Auth3 as a remote starts with its pre-authorized
+    // enlistment ticket (an optional secret, given at its first start only). The ticket carries the anchor of Auth3, and
+    // Auth3 trusts the key that proves it. The Admin's ticket comes first, opened on Auth3 with
+    // "ckey ticket open Sample/Auth3/$Admin/#Production" (the approval page is the Admin's: it isn't running yet); the
+    // others are opened on the approval page ("Expect a party") or with ckey. Auth3 is reached at its host name.
     "Auth3": {
       // The database of the deployment: a secret (its value is the configuration key "Secrets:Auth3:Database" of the host).
       // The central "$LOCK" is removed: a secret of the Compile level would be burnt in the binary (its build would need
@@ -38,24 +43,26 @@
                 }
               }
             }
+          },
+          "Remotes": {
+            "Front": { "KeyManagement": { "AutoTrustKey": "Never" } },
+            "Admin": { "KeyManagement": { "AutoTrustKey": "Never" } },
+            "Worker-{Name}": { "KeyManagement": { "AutoTrustKey": "Never" } },
+            "Worker2": { "KeyManagement": { "AutoTrustKey": "Never" } }
           }
         },
         // No demo data in production.
         "Demo": null
       }
     },
-    // No key is trusted on first use in production (the links below): every party linked to Auth3 starts with its
-    // pre-authorized enlistment ticket (an optional secret, given at its first start only). The ticket carries the anchor
-    // of Auth3, and Auth3 trusts the key that proves it. The Admin's ticket comes first, opened on Auth3 with
-    // "ckey ticket open Sample/Auth3/$Admin/#Production" (the approval page is the Admin's: it isn't running yet); the
-    // others are opened on the approval page ("Expect a party") or with ckey.
     "Front": {
       "App": {
         "AppIdentity": {
           "Local": {
             "HttpEndpoint": { "Urls": "http://*:5300" },
             "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Front" } }
-          }
+          },
+          "Remotes": { "Auth3": { "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } }
         }
       }
     },
@@ -65,7 +72,8 @@
           "Local": {
             "HttpEndpoint": { "Urls": "http://*:5302" },
             "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Admin" } }
-          }
+          },
+          "Remotes": { "Auth3": { "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } }
         }
       }
     },
@@ -77,7 +85,8 @@
         "InstanceCount": 3,
         "MaxInstanceCount": 6,
         "AppIdentity": {
-          "Local": { "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Worker-{Name}" } } }
+          "Local": { "KeyManagement": { "EnlistTicket": { "$SECRET?": "Enlist:Worker-{Name}" } } },
+          "Remotes": { "Auth3": { "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } }
         }
       }
     },
@@ -90,20 +99,10 @@
             // the key of Worker2 at once (no approval code). An operator opens it on the approval page ("Expect a party")
             // or with "ckey ticket open Sample/Auth3/$Worker2/#Production" on Auth3.
             "KeyManagement": { "TrustAnchors": null, "EnlistTicket": { "$SECRET?": "Enlist:Worker2" } }
-          }
+          },
+          "Remotes": { "Auth3": { "Address": "tcp:auth3.sample.example.com:37300" } }
         }
       }
     }
-  },
-  // The links of production: Auth3 is reached at its host name, no key is trusted on first use.
-  "Links": [
-    { "From": "$Front", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Admin", "To": "$Auth3", "Link": { "AuthCenterRemote": true, "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Worker-{Name}", "To": "$Auth3", "Link": { "Address": "tcp:auth3.sample.example.com:37300", "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Worker2", "To": "$Auth3", "Link": { "AuthCenterRemote": { "Anchored": true }, "Address": "tcp:auth3.sample.example.com:37300" } },
-    { "From": "$Auth3", "To": "$Front", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Auth3", "To": "$Admin", "Link": { "AuthCenterRemote": true, "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Auth3", "To": "$Worker-{Name}", "Link": { "KeyManagement": { "AutoTrustKey": "Never" } } },
-    { "From": "$Auth3", "To": "$Worker2", "Link": { "KeyManagement": { "AutoTrustKey": "Never" } } }
-  ]
+  }
 }
