@@ -135,7 +135,7 @@
         },
         // The "Demo" configurable singleton of this App (DemoConfiguration, Auth3.Auth3.App): the demo data.
         "Demo": {
-          "AlbertPassword": "pass"
+          "AlbertPassword": { "$SECRET": "Demo:AlbertPassword", "$DEV_DEFAULT": "pass" }
           // To bind Albert to your own account at a provider, set "OidcScheme" and "OidcSub" in the user-secrets
           // ("OidcScheme": "Google", "OidcSub": "<your sub at the provider>").
         }
@@ -265,5 +265,5 @@
     }
   },
 
-  "$configurator": { "World":"https://github.com/signature-opensource/CK-Stack", "Version":"2026.12.4-0.uc" }
+  "$configurator": { "World":"https://github.com/signature-opensource/CK-Stack", "Version":"2026.12.8.2-0.uc" }
 }

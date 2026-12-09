@@ -82,7 +82,7 @@ Package: `Auth3.Auth3.App`, type: `CK.Sample.Auth3.DemoConfiguration`
 
 | Key | Value |
 |---|---|
-| AlbertPassword | *(secret)* |
+| AlbertPassword | `$SECRET:Demo:AlbertPassword` (with a development default) |
 | OidcScheme | *(none)* *(default)* |
 | OidcSub | *(none)* *(default)* |
 

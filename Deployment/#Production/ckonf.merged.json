@@ -258,7 +258,7 @@
   },
   "$configurator": {
     "World": "https://github.com/signature-opensource/CK-Stack",
-    "Version": "2026.12.4-0.uc"
+    "Version": "2026.12.8.2-0.uc"
   },
   "Deployment": {
     "AppContexts": [
