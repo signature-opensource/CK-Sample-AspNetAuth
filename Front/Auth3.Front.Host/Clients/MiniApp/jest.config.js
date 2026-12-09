@@ -35,6 +35,10 @@ module.exports = {
         url: 'http://localhost' 
         // Stop-CKTypeScriptSrv
     },
+    // Jest runs CommonJS: the preset converts the ".mjs" files of the packages (and the Angular locales), it
+    // loads their ".js" files as they are. The libraries made of ES modules in ".js" files ([TypeScriptImportLibrary]
+    // with EsmInJsFiles) are added to its exceptions: Jest converts them too. This replaces the preset's patterns.
+    transformIgnorePatterns: ['node_modules/(?!(.*\\.mjs$|@angular/common/locales/.*\\.js$))'],
     // The tests run against a real server (TestHelper.CreateTypeScriptTestRunner): the 5 seconds default of Jest
     // is too short for a first test (a cold compilation and server calls) on a loaded machine.
     testTimeout: 30000,
