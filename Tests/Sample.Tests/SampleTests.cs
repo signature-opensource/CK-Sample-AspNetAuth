@@ -97,8 +97,10 @@ public class SampleTests
     }
 
     // A test host runs in the Production environment: the development defaults of the handles ("$DEV_DEFAULT") are not
-    // used, the host is given its secrets (the one of the Duende demo server is public).
+    // used, the host is given its secrets (the one of the Duende demo server is public, the password of the demo user
+    // Albert is its development default).
     const string DuendeClientSecret = "Secrets:Duende:ClientSecret";
+    const string AlbertPassword = "Secrets:Demo:AlbertPassword";
 
     IHost BuildAuth3()
     {
@@ -117,7 +119,8 @@ public class SampleTests
             // (the one of their endpoint). The RP ID "localhost" is the configured one.
             // A short Critical level for the Basic logins: the UI smoke test sees its end (--critical-wait).
             ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15",
-            [DuendeClientSecret] = "secret"
+            [DuendeClientSecret] = "secret",
+            [AlbertPassword] = "pass"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
     }
 
@@ -218,7 +221,8 @@ public class SampleTests
         using var host = CKomposableAppHost.Build( [], ( monitor, b, map ) => b.Configuration.AddInMemoryCollection( new Dictionary<string, string?>
         {
             [connectionString] = "Server=nowhere;Database=Other",
-            [DuendeClientSecret] = "secret"
+            [DuendeClientSecret] = "secret",
+            [AlbertPassword] = "pass"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );
         // Compared without ShouldBe: a failure must not print the secret.
         (host.Services.GetRequiredService<IConfiguration>()[connectionString] == burnt).ShouldBeTrue( "The configuration has not the burnt value." );
