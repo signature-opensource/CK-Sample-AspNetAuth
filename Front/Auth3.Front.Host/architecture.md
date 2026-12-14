@@ -1,4 +1,4 @@
-<!-- Generated from Front.Builder/ckonf.json: do not edit. -->
+<!-- Generated from Front.Builder/ckonf.jsonc: do not edit. -->
 # The App '$Front'
 
 Its run time configuration is `appsettings.json`; this document describes it from its content and its compile time choices.

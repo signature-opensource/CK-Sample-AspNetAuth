@@ -1,4 +1,4 @@
-<!-- Generated from Worker.Builder/ckonf.json: do not edit. -->
+<!-- Generated from Worker.Builder/ckonf.jsonc: do not edit. -->
 # The App '$Worker'
 
 Its run time configuration is `appsettings.json`; this document describes it from its content and its compile time choices.

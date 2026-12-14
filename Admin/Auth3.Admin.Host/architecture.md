@@ -1,4 +1,4 @@
-<!-- Generated from Admin.Builder/ckonf.json: do not edit. -->
+<!-- Generated from Admin.Builder/ckonf.jsonc: do not edit. -->
 # The App '$Admin'
 
 Its run time configuration is `appsettings.json`; this document describes it from its content and its compile time choices.
