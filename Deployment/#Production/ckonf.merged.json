@@ -142,7 +142,7 @@
             },
             "KeyManagement": {
               "EnlistTicket": {
-                "$SECRET?": "Enlist:Front"
+                "$SECRET": "Enlist:Front"
               }
             }
           },
@@ -178,7 +178,7 @@
             },
             "KeyManagement": {
               "EnlistTicket": {
-                "$SECRET?": "Enlist:Admin"
+                "$SECRET": "Enlist:Admin"
               }
             }
           },
@@ -220,7 +220,7 @@
           "Local": {
             "KeyManagement": {
               "EnlistTicket": {
-                "$SECRET?": "Enlist:Worker-{Name}"
+                "$SECRET": "Enlist:Worker-{Name}"
               }
             }
           }
@@ -234,7 +234,7 @@
           "Local": {
             "KeyManagement": {
               "EnlistTicket": {
-                "$SECRET?": "Enlist:Worker2"
+                "$SECRET": "Enlist:Worker2"
               }
             }
           },
