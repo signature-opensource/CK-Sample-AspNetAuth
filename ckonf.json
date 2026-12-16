@@ -22,7 +22,10 @@
       "CK-Monitoring": {
         "GlobalDefaultFilter": "Debug",
         "GrandOutput": { "Handlers": { "Console": true, "TextFile": { "Path": "Text" } } }
-      }
+      },
+      // The frontier of every remote's Cris channel: what it can make the party execute. "AllExchangeable" lets in every
+      // command that the party accepts from it (CK.AppIdentity.Cris).
+      "AppIdentity": { "Defaults": { "CrisChannel": { "Frontier": "AllExchangeable" } } }
     }
   },
 

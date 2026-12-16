@@ -40,6 +40,11 @@
             "AutoTrustKey": "Once"
           }
         }
+      },
+      "Defaults": {
+        "CrisChannel": {
+          "Frontier": "AllExchangeable"
+        }
       }
     },
     "AppProject": "../Auth3.Front.App",

@@ -19,6 +19,13 @@
             }
           }
         }
+      },
+      "AppIdentity": {
+        "Defaults": {
+          "CrisChannel": {
+            "Frontier": "AllExchangeable"
+          }
+        }
       }
     }
   },

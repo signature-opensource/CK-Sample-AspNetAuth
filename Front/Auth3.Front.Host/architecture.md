@@ -24,6 +24,7 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.AppIdentity.TransportLayer | Transport |
+| CK.Cris | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
@@ -47,6 +48,14 @@ Package: `CK.AppIdentity.Abstractions`, type: `CK.AppIdentity.AppIdentityConfigu
 | StoreRootPath | *(none)* *(default)* |
 | TrashBinRetention | `7.00:00:00` *(default)* |
 | StrictConfigurationMode | *(none)* *(default)* |
+
+### Singleton `Cris`
+
+Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
+
+| Key | Value |
+|---|---|
+| Frontiers | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
@@ -253,6 +262,20 @@ Package: `CK.TS.AspNet.Clients`
 ### The events
 
 *(none)*
+
+## The Cris channels
+
+### The frontiers
+
+| Frontier | Accepted from inside the System | Accepted from outside |
+|---|---|---|
+| `AllExchangeable` | `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand`, `CK.AppIdentity.Cris.IGetKeyEventsQCommand`, `CK.AppIdentity.Cris.IPartyRoutedCommand`, `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.AuthCenter.ISystemListCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand`, `CK.IO.Authentication.Weak.IWeakLoginCommand`, `CK.Sample.Front.IAskLaterQCommand`, `CK.Sample.Front.IFrontInfoQCommand`, `CK.Sample.Front.IGetTopologyQCommand`, `CK.Sample.Front.IHelloCommand`, `CK.Sample.IWhoAmIQCommand` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand`, `CK.IO.Authentication.Weak.IWeakLoginCommand`, `CK.Sample.Front.IAskLaterQCommand`, `CK.Sample.Front.IFrontInfoQCommand`, `CK.Sample.Front.IGetTopologyQCommand`, `CK.Sample.Front.IHelloCommand`, `CK.Sample.IWhoAmIQCommand` |
+
+### The remotes
+
+| Remote | Frontier | Inside the System | Named but refused |
+|---|---|---|---|
+| `AppIdentity:Remotes:Auth3` | `AllExchangeable` | yes |  |
 
 ## The other root keys
 

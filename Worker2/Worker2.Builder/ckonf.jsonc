@@ -23,6 +23,11 @@
           },
           "Address": "tcp:127.0.0.1:37300"
         }
+      },
+      "Defaults": {
+        "CrisChannel": {
+          "Frontier": "AllExchangeable"
+        }
       }
     },
     "AppProject": "../Auth3.Worker2.App",

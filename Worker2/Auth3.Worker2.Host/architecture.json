@@ -68,6 +68,7 @@
         "Name": "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
+        "Target": "Party",
         "Result": "IList<string>?",
         "Sensitive": false,
         "AmbientValues": [],
@@ -104,6 +105,7 @@
         "Name": "CK.AppIdentity.Cris.IPartyRoutedCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
+        "Target": "Party",
         "Result": "object?",
         "Sensitive": false,
         "AmbientValues": [],
@@ -638,6 +640,7 @@
         "Name": "CK.IO.AppIdentity.Tenants.ICreateTenantInstanceCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "Party",
         "Result": "string?",
         "Sensitive": false,
         "AmbientValues": [
@@ -687,6 +690,7 @@
         "Name": "CK.IO.AppIdentity.Tenants.IGetTenantInstancesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "Party",
         "Result": "IList<CK.IO.AppIdentity.Tenants.ITenantTemplateInfo>?",
         "Sensitive": false,
         "AmbientValues": [
@@ -711,6 +715,7 @@
         "Name": "CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "Party",
         "Result": "bool",
         "Sensitive": false,
         "AmbientValues": [
@@ -737,6 +742,7 @@
         "Name": "CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "Party",
         "Result": "bool",
         "Sensitive": false,
         "AmbientValues": [
@@ -827,6 +833,7 @@
         "Name": "CK.IO.AuthCenter.ISystemListCommand",
         "Kind": "Command",
         "Exposure": "Internal",
+        "Target": "EndpointOnly",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -843,6 +850,7 @@
         "Name": "CK.IO.AuthCenter.IVerifyCallerProofCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
+        "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.IAuthenticationInfoPoco?",
         "Sensitive": false,
         "AmbientValues": [],
@@ -871,6 +879,7 @@
         "Name": "CK.IO.Authentication.IClearImpersonationCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.ISessionResult?",
         "Sensitive": false,
         "AmbientValues": [],
@@ -930,6 +939,7 @@
         "Name": "CK.IO.Authentication.IImpersonateCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.ISessionResult?",
         "Sensitive": false,
         "AmbientValues": [
@@ -971,6 +981,7 @@
         "Name": "CK.IO.Authentication.ILogoutSessionCommand",
         "Kind": "Command",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -1015,6 +1026,7 @@
         "Name": "CK.IO.Authentication.IRefreshSessionCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.ISessionResult?",
         "Sensitive": false,
         "AmbientValues": [],
@@ -1046,6 +1058,7 @@
         "Name": "CK.IO.Authentication.IRemoteLoginCallbackCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.ISessionResult?",
         "Sensitive": true,
         "AmbientValues": [],
@@ -1063,6 +1076,7 @@
         "Name": "CK.IO.Authentication.IStartLoginCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "EndpointOnly",
         "Result": "CK.Cris.RedirectedUrl",
         "Sensitive": false,
         "AmbientValues": [],
@@ -1742,6 +1756,7 @@
         "Name": "CK.Sample.IWhoAmIQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
+        "Target": "Party",
         "Result": "CK.Sample.IExecutionIdentity?",
         "Sensitive": false,
         "AmbientValues": [
@@ -1764,5 +1779,73 @@
       }
     ],
     "Events": []
+  },
+  "CrisChannel": {
+    "Frontiers": [
+      {
+        "Name": "AllExchangeable",
+        "AcceptedFromInside": [
+          "CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalCommand",
+          "CK.AppIdentity.AuthCenter.Enlistment.IGetEnlistmentUrlQCommand",
+          "CK.AppIdentity.AuthCenter.Enlistment.IRegisterEnlistmentTicketCommand",
+          "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand",
+          "CK.AppIdentity.Cris.IGetKeyEventsQCommand",
+          "CK.AppIdentity.Cris.IPartyRoutedCommand",
+          "CK.AppIdentity.Enlistment.IGetHeldEnlistmentQCommand",
+          "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
+          "CK.IO.AppIdentity.Enlistment.IApprovePartyCommand",
+          "CK.IO.AppIdentity.Enlistment.IApprovePendingPartyCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand",
+          "CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand",
+          "CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand",
+          "CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand",
+          "CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand",
+          "CK.IO.AppIdentity.Tenants.ICreateTenantInstanceCommand",
+          "CK.IO.AppIdentity.Tenants.IGetTenantHostsQCommand",
+          "CK.IO.AppIdentity.Tenants.IGetTenantInstancesQCommand",
+          "CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand",
+          "CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand",
+          "CK.IO.AuthCenter.ISystemListCommand",
+          "CK.IO.Authentication.IClearImpersonationCommand",
+          "CK.IO.Authentication.IImpersonateCommand",
+          "CK.IO.Authentication.ILogoutSessionCommand",
+          "CK.IO.Authentication.IRefreshSessionCommand",
+          "CK.IO.Authentication.IRemoteLoginCallbackCommand",
+          "CK.IO.Authentication.IStartLoginCommand",
+          "CK.Sample.IWhoAmIQCommand"
+        ],
+        "AcceptedFromOutside": [
+          "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
+          "CK.IO.AppIdentity.Enlistment.IApprovePartyCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand",
+          "CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand",
+          "CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand",
+          "CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand",
+          "CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand",
+          "CK.IO.AppIdentity.Tenants.ICreateTenantInstanceCommand",
+          "CK.IO.AppIdentity.Tenants.IGetTenantHostsQCommand",
+          "CK.IO.AppIdentity.Tenants.IGetTenantInstancesQCommand",
+          "CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand",
+          "CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand",
+          "CK.IO.Authentication.IClearImpersonationCommand",
+          "CK.IO.Authentication.IImpersonateCommand",
+          "CK.IO.Authentication.ILogoutSessionCommand",
+          "CK.IO.Authentication.IRefreshSessionCommand",
+          "CK.IO.Authentication.IRemoteLoginCallbackCommand",
+          "CK.IO.Authentication.IStartLoginCommand",
+          "CK.Sample.IWhoAmIQCommand"
+        ]
+      }
+    ],
+    "Remotes": [
+      {
+        "Remote": "AppIdentity:Remotes:Auth3",
+        "Frontier": "AllExchangeable",
+        "InsideSystem": true
+      }
+    ]
   }
 }

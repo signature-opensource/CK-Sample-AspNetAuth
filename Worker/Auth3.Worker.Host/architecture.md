@@ -21,6 +21,7 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.Cris | CrisChannel |
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.TransportLayer | Transport |
+| CK.Cris | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
 
 ## The singletons
@@ -33,6 +34,16 @@ The App is a fleet: its Compile values only (the other ones are the ones of each
 
 | Key | Value |
 |---|---|
+
+### Singleton `Cris`
+
+Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
+
+The App is a fleet: its Compile values only (the other ones are the ones of each instance).
+
+| Key | Value |
+|---|---|
+| Frontiers | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
@@ -123,6 +134,20 @@ The App is a fleet: its Compile values only (the other ones are the ones of each
 ### The events
 
 *(none)*
+
+## The Cris channels
+
+### The frontiers
+
+| Frontier | Accepted from inside the System | Accepted from outside |
+|---|---|---|
+| `AllExchangeable` | `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand`, `CK.AppIdentity.Cris.IGetKeyEventsQCommand`, `CK.AppIdentity.Cris.IPartyRoutedCommand`, `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` |
+
+### The remotes
+
+| Remote | Frontier | Inside the System | Named but refused |
+|---|---|---|---|
+| `AppIdentity:Remotes:Auth3` | `AllExchangeable` | yes |  |
 
 ## The other root keys
 

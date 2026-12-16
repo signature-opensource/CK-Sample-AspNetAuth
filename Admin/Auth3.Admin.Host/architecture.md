@@ -24,6 +24,7 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.KeyManagement | KeyManagement |
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.AppIdentity.TransportLayer | Transport |
+| CK.Cris | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
@@ -47,6 +48,14 @@ Package: `CK.AppIdentity.Abstractions`, type: `CK.AppIdentity.AppIdentityConfigu
 | StoreRootPath | *(none)* *(default)* |
 | TrashBinRetention | `7.00:00:00` *(default)* |
 | StrictConfigurationMode | *(none)* *(default)* |
+
+### Singleton `Cris`
+
+Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
+
+| Key | Value |
+|---|---|
+| Frontiers | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
@@ -214,6 +223,20 @@ Package: `CK.TS.AspNet.Clients`
 ### The events
 
 *(none)*
+
+## The Cris channels
+
+### The frontiers
+
+| Frontier | Accepted from inside the System | Accepted from outside |
+|---|---|---|
+| `AllExchangeable` | `CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalCommand`, `CK.AppIdentity.AuthCenter.Enlistment.IGetEnlistmentUrlQCommand`, `CK.AppIdentity.AuthCenter.Enlistment.IRegisterEnlistmentTicketCommand`, `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand`, `CK.AppIdentity.Cris.IGetKeyEventsQCommand`, `CK.AppIdentity.Cris.IPartyRoutedCommand`, `CK.AppIdentity.Enlistment.IGetHeldEnlistmentQCommand`, `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.AppIdentity.Enlistment.IApprovePartyCommand`, `CK.IO.AppIdentity.Enlistment.IApprovePendingPartyCommand`, `CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand`, `CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand`, `CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand`, `CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand`, `CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand`, `CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand`, `CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand`, `CK.IO.AppIdentity.Tenants.ICreateTenantInstanceCommand`, `CK.IO.AppIdentity.Tenants.IGetTenantHostsQCommand`, `CK.IO.AppIdentity.Tenants.IGetTenantInstancesQCommand`, `CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand`, `CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand`, `CK.IO.AuthCenter.ISystemListCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.AppIdentity.Enlistment.IApprovePartyCommand`, `CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand`, `CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand`, `CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand`, `CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand`, `CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand`, `CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand`, `CK.IO.AppIdentity.Tenants.ICreateTenantInstanceCommand`, `CK.IO.AppIdentity.Tenants.IGetTenantHostsQCommand`, `CK.IO.AppIdentity.Tenants.IGetTenantInstancesQCommand`, `CK.IO.AppIdentity.Tenants.IRemoveTenantInstanceCommand`, `CK.IO.AppIdentity.Tenants.ISetTenantIndexCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` |
+
+### The remotes
+
+| Remote | Frontier | Inside the System | Named but refused |
+|---|---|---|---|
+| `AppIdentity:Remotes:Auth3` | `AllExchangeable` | yes |  |
 
 ## The other root keys
 
