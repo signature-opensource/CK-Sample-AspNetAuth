@@ -268,5 +268,5 @@
     }
   },
 
-  "$configurator": { "World":"https://github.com/signature-opensource/CK-Stack", "Version":"2026.12.8.2-0.uc" }
+  "$configurator": { "World":"https://github.com/signature-opensource/CK-Stack", "Version":"2026.12.15-0.configurator.0.ci.0" }
 }
