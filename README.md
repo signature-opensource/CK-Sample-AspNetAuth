@@ -226,6 +226,12 @@ by CK.TS.AspNet.Clients (its
 | Front | `Clients/MiniApp` (no authentication, sends the `IFrontInfoQCommand`) | `/mini-app/` | 4201 |
 | Admin | `Clients/App` | `/` | 4300 |
 
+Each one has a Cris frontier (`"Cris": { "Frontier": ... }`, CK.Cris.AspNet): the commands that it can send to the
+"/.cris" endpoints of its host, and only them (its requests name its filter, `"Client:{Name}"`). The App of the Front
+sends the commands of the Front and of the authentication packages that it uses, the App of the Admin the ones of the
+administration packages, the MiniApp its `IFrontInfoQCommand`; none sends the remote login callback, that its endpoint
+builds.
+
 Out of Development, a host serves the built files (`dist`): build them first (`yarn build`). In Development
 (`#Dev/Start.ps1`, the launch profiles of the hosts), a host starts the dev server of its client applications (`ng serve` on
 their port, stopped with the host; one already running is reused) and forwards to it: the application reloads on a

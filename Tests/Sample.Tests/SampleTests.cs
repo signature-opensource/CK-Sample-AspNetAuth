@@ -162,10 +162,11 @@ public class SampleTests
 
         public int ActorId { get; set; }
 
-        // Posts a command (["Type",{...}] in the type set of the "App" client applications) and returns the "result" of the answer.
+        // Posts a command (["Type",{...}] in the frontier of the "App" client applications: their filter is "Client:App") and
+        // returns the "result" of the answer.
         public async Task<JsonElement> SendAsync( string path, string command )
         {
-            using var m = new HttpRequestMessage( HttpMethod.Post, path + "?TypeFilterName=TypeScriptApp" ) { Content = new StringContent( command, Encoding.UTF8, "application/json" ) };
+            using var m = new HttpRequestMessage( HttpMethod.Post, path + "?TypeFilterName=Client:App" ) { Content = new StringContent( command, Encoding.UTF8, "application/json" ) };
             if( Token != null ) m.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue( "Bearer", Token );
             using var r = await _http.SendAsync( m );
             r.StatusCode.ShouldBe( HttpStatusCode.OK );
