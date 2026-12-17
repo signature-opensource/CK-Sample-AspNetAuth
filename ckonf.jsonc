@@ -217,7 +217,7 @@
             "HttpEndpoint": { "Urls": "http://localhost:5302" },
             // Its client application (Auth3.Admin.Host/Clients/App), served at "/" (the Front's client applications use 4200 and 4201).
             // It sends the commands of the administration packages that it uses (the host relays them to Auth3), not the
-            // remote login callback (the endpoint builds it).
+            // remote login callback (the endpoint builds it); the GrantLevel that the TypeScript of CK.Ng.Admin uses.
             "PartyClient": {
               "App": {
                 "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true,
@@ -227,7 +227,8 @@
                                "*, CK.IO.Authentication", "*, CK.IO.Authentication.Basic", "*, CK.IO.DynamicConfiguration",
                                "*, CK.IO.User.PreferredCulture", "*, CK.IO.User.UserBanned", "*, CK.IO.User.UserPassword",
                                "*, CK.IO.UserManagement", "*, CK.IO.UserManagement.UserInvitation",
-                               "*, CK.IO.UserProfile.UserPassword.Lost", "*, CK.IO.UserProfile.Workspace" ],
+                               "*, CK.IO.UserProfile.UserPassword.Lost", "*, CK.IO.UserProfile.Workspace",
+                               "CK.Core.GrantLevel, CK.Core" ],
                     "ExcludedTypes": [ "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication" ]
                   }
                 }
