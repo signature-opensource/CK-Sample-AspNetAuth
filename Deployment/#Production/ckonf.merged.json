@@ -130,21 +130,45 @@
                   "RequestPath": "/",
                   "DevServerPort": 4200
                 },
-                "Hosting": true
+                "Hosting": true,
+                "Cris": {
+                  "Frontier": {
+                    "Types": [
+                      "*, Auth3.Front.App",
+                      "*, Sample.Shared",
+                      "*, CK.IO.Actor",
+                      "*, CK.IO.UserProfile",
+                      "*, CK.IO.Authentication",
+                      "*, CK.IO.Authentication.Basic",
+                      "*, CK.IO.Authentication.Passkey",
+                      "*, CK.IO.Authentication.Weak",
+                      "*, CK.IO.User.UserOidc",
+                      "*, CK.IO.User.UserPasskey",
+                      "*, CK.IO.User.UserPassword"
+                    ],
+                    "ExcludedTypes": [
+                      "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
+                      "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"
+                    ]
+                  }
+                }
               },
               "MiniApp": {
                 "Types": [
                   "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
-                  "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
                   "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
                   "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
-                  "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients"
+                  "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients",
+                  "CK.Cris.AspNet.CrisClientFeature, CK.Cris.AspNet"
                 ],
                 "TypeScript": true,
                 "NgApp": {
                   "DevServerPort": 4201
                 },
-                "Hosting": true
+                "Hosting": true,
+                "Cris": {
+                  "Frontier": "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"
+                }
               }
             },
             "KeyManagement": {
@@ -180,7 +204,31 @@
                   "RequestPath": "/",
                   "DevServerPort": 4300
                 },
-                "Hosting": true
+                "Hosting": true,
+                "Cris": {
+                  "Frontier": {
+                    "Types": [
+                      "*, CK.IO.Actor",
+                      "*, CK.IO.UserProfile",
+                      "*, CK.IO.AppIdentity.Enlistment",
+                      "*, CK.IO.AppIdentity.Tenants",
+                      "*, CK.IO.Authentication",
+                      "*, CK.IO.Authentication.Basic",
+                      "*, CK.IO.DynamicConfiguration",
+                      "*, CK.IO.User.PreferredCulture",
+                      "*, CK.IO.User.UserBanned",
+                      "*, CK.IO.User.UserPassword",
+                      "*, CK.IO.UserManagement",
+                      "*, CK.IO.UserManagement.UserInvitation",
+                      "*, CK.IO.UserProfile.UserPassword.Lost",
+                      "*, CK.IO.UserProfile.Workspace",
+                      "CK.Core.GrantLevel, CK.Core"
+                    ],
+                    "ExcludedTypes": [
+                      "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"
+                    ]
+                  }
+                }
               }
             },
             "KeyManagement": {
