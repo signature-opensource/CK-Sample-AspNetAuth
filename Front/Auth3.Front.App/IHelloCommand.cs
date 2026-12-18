@@ -8,7 +8,7 @@ namespace CK.Sample.Front;
 /// A command of the application that requires an authenticated actor (at least the <see cref="AuthLevel.Normal"/> level):
 /// a weak actor (Unsafe level) is refused.
 /// </summary>
-public interface IHelloCommand : ICommand<string>, ICommandAuthNormal
+public partial interface IHelloCommand : ICommand<string>, ICommandAuthNormal
 {
 }
 

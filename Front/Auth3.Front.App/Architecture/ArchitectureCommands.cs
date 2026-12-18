@@ -17,7 +17,7 @@ namespace CK.Sample.Front;
 /// like a deferred work: there is no user's proof, the front only vouches for the user. The AuthCenter then grants at
 /// most the Normal level, even when the session of the user is Critical.
 /// </summary>
-public interface IAskLaterQCommand : ICommand<IExecutionIdentity>, ICommandAuthNormal
+public partial interface IAskLaterQCommand : ICommand<IExecutionIdentity>, ICommandAuthNormal
 {
     /// <summary>
     /// Gets or sets the full name of the party to ask.
@@ -29,14 +29,14 @@ public interface IAskLaterQCommand : ICommand<IExecutionIdentity>, ICommandAuthN
 /// The topology of the front: its local party and its remotes, with their connection and what they
 /// accept from the front (their advertisement over the Cris channel).
 /// </summary>
-public interface IGetTopologyQCommand : ICommand<ITopology>, ICommandAuthNormal
+public partial interface IGetTopologyQCommand : ICommand<ITopology>, ICommandAuthNormal
 {
 }
 
 /// <summary>
 /// The answer of the <see cref="IGetTopologyQCommand"/>.
 /// </summary>
-public interface ITopology : IPoco
+public partial interface ITopology : IPoco
 {
     /// <summary>
     /// Gets or sets the full name of the local party (the front).
@@ -52,7 +52,7 @@ public interface ITopology : IPoco
 /// <summary>
 /// A remote party of the front.
 /// </summary>
-public interface IRemotePartyInfo : IPoco
+public partial interface IRemotePartyInfo : IPoco
 {
     /// <summary>
     /// Gets or sets the full name of the remote.
