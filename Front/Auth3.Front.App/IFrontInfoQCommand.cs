@@ -9,7 +9,7 @@ namespace CK.Sample.Front;
 /// A query of the "MiniApp" front: it requires no authentication and returns basic information on the process of this
 /// Front host.
 /// </summary>
-public interface IFrontInfoQCommand : ICommand<string>
+public partial interface IFrontInfoQCommand : ICommand<string>
 {
 }
 

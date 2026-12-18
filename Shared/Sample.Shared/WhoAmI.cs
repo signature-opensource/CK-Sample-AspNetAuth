@@ -8,7 +8,7 @@ namespace CK.Sample;
 /// <summary>
 /// Who executes a command, and for whom: the answer of the <see cref="IWhoAmIQCommand"/>.
 /// </summary>
-public interface IExecutionIdentity : IPoco
+public partial interface IExecutionIdentity : IPoco
 {
     /// <summary>
     /// Gets or sets the full name of the party that executed the command.
@@ -43,7 +43,7 @@ public interface IExecutionIdentity : IPoco
 /// executes where its <see cref="ICommandTargetParty.TargetPartyFullName"/> is: the front itself, or Auth3 (the
 /// front dispatches it to its remote). The code that sends it doesn't change.
 /// </summary>
-public interface IWhoAmIQCommand : ICommand<IExecutionIdentity>, ICommandAuthNormal, ICommandTargetParty
+public partial interface IWhoAmIQCommand : ICommand<IExecutionIdentity>, ICommandAuthNormal, ICommandTargetParty
 {
 }
 
