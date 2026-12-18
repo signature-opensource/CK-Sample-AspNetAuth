@@ -10,13 +10,13 @@
     <PackageReference Include="CK.AppIdentity.Abstractions" Version="4.0.1-0.configurator.2.ci.18" />
     <!-- The application's Poco leaves (IUserProfile, ICombinedWorkspaceUser): Auth3 materializes them, the
          fronts read them. Every party knows the same Poco, with the same properties. -->
-    <PackageReference Include="CK.IO.UserProfile" Version="4.0.1-0.configurator.2.ci.18" />
+    <PackageReference Include="CK.IO.UserProfile" Version="4.0.1-0.configurator.2.ci.19" />
     <PackageReference Include="CK.IO.UserProfile.Workspace" Version="18.0.1-0.configurator.2.ci.12" />
     <PackageReference Include="CK.IO.User.PreferredCulture" Version="3.0.1-0.configurator.2.ci.14" />
     <PackageReference Include="CK.IO.User.UserPassword.Reset" Version="31.0.1-0.configurator.2.ci.14" />
     <PackageReference Include="CK.IO.User.UserBanned" Version="4.0.1-0.configurator.2.ci.12" />
-    <PackageReference Include="CK.IO.UserManagement.UserBanned" Version="4.0.1-0.configurator.2.ci.15" />
-    <PackageReference Include="CK.IO.Admin" Version="4.0.1-0.configurator.2.ci.15" />
-    <PackageReference Include="CK.IO.UserManagement.UserInvitation" Version="4.0.1-0.configurator.2.ci.15" />
+    <PackageReference Include="CK.IO.UserManagement.UserBanned" Version="4.0.1-0.configurator.2.ci.16" />
+    <PackageReference Include="CK.IO.Admin" Version="4.0.1-0.configurator.2.ci.16" />
+    <PackageReference Include="CK.IO.UserManagement.UserInvitation" Version="4.0.1-0.configurator.2.ci.16" />
   </ItemGroup>
 </Project>
