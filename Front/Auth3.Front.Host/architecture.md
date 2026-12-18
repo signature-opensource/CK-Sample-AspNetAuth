@@ -129,7 +129,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `{"Key":"Frontier","Path":"ckonf:App:AppIdentity:Local:PartyClient:App:Cris:Frontier","Value":null,"HasChildren":true}` |
+| Frontier | `{"Types":["*, Auth3.Front.App","*, Sample.Shared","*, CK.IO.Actor","*, CK.IO.UserProfile","*, CK.IO.Authentication","*, CK.IO.Authentication.Basic","*, CK.IO.Authentication.Passkey","*, CK.IO.Authentication.Weak","*, CK.IO.User.UserOidc","*, CK.IO.User.UserPasskey","*, CK.IO.User.UserPassword"],"ExcludedTypes":["CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App","CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"]}` |
 
 ## The client 'MiniApp' of '$Front'
 
@@ -183,7 +183,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `{"Key":"Frontier","Path":"ckonf:App:AppIdentity:Local:PartyClient:MiniApp:Cris:Frontier","Value":"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App","HasChildren":false}` |
+| Frontier | `"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"` |
 
 ## The Cris commands
 

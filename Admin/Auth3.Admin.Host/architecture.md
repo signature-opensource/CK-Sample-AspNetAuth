@@ -129,7 +129,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `{"Key":"Frontier","Path":"ckonf:App:AppIdentity:Local:PartyClient:App:Cris:Frontier","Value":null,"HasChildren":true}` |
+| Frontier | `{"Types":["*, CK.IO.Actor","*, CK.IO.UserProfile","*, CK.IO.AppIdentity.Enlistment","*, CK.IO.AppIdentity.Tenants","*, CK.IO.Authentication","*, CK.IO.Authentication.Basic","*, CK.IO.DynamicConfiguration","*, CK.IO.User.PreferredCulture","*, CK.IO.User.UserBanned","*, CK.IO.User.UserPassword","*, CK.IO.UserManagement","*, CK.IO.UserManagement.UserInvitation","*, CK.IO.UserProfile.UserPassword.Lost","*, CK.IO.UserProfile.Workspace","CK.Core.GrantLevel, CK.Core"],"ExcludedTypes":["CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"]}` |
 
 ## The Cris commands
 
