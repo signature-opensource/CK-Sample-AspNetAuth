@@ -22,7 +22,11 @@
           }
         },
         "CrisChannel": {
-          "Frontier": "AllExchangeable"
+          "Frontier": {
+            "Types": [
+              "AllExchangeable"
+            ]
+          }
         }
       },
       "Local": {

@@ -50,7 +50,7 @@ Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
 
 | Key | Value |
 |---|---|
-| Frontiers | *(none)* *(default)* |
+| Frontiers | `{}` *(default)* |
 
 ### Singleton `CrisExecutionHost`
 

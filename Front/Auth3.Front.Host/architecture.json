@@ -1922,7 +1922,7 @@
     "Clients": [
       {
         "Name": "App",
-        "Frontier": "{ \"Types\": [\"*, Auth3.Front.App\", \"*, Sample.Shared\", \"*, CK.IO.Actor\", \"*, CK.IO.UserProfile\", \"*, CK.IO.Authentication\", \"*, CK.IO.Authentication.Basic\", \"*, CK.IO.Authentication.Passkey\", \"*, CK.IO.Authentication.Weak\", \"*, CK.IO.User.UserOidc\", \"*, CK.IO.User.UserPasskey\", \"*, CK.IO.User.UserPassword\"], \"ExcludedTypes\": [\"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App\", \"CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication\"] }",
+        "Frontier": "{ \"Types\": [ \"*, Auth3.Front.App\", \"*, Sample.Shared\", \"*, CK.IO.Actor\", \"*, CK.IO.UserProfile\", \"*, CK.IO.Authentication\", \"*, CK.IO.Authentication.Basic\", \"*, CK.IO.Authentication.Passkey\", \"*, CK.IO.Authentication.Weak\", \"*, CK.IO.User.UserOidc\", \"*, CK.IO.User.UserPasskey\", \"*, CK.IO.User.UserPassword\" ], \"ExcludedTypes\": [ \"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App\", \"CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication\" ] }",
         "Filter": "Client:App",
         "Commands": [
           "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
@@ -1971,7 +1971,7 @@
       },
       {
         "Name": "MiniApp",
-        "Frontier": "\"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App\"",
+        "Frontier": "{ \"Types\": [ \"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App\" ] }",
         "Filter": "Client:MiniApp",
         "Commands": [
           "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",

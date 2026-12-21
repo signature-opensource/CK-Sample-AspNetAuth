@@ -26,7 +26,11 @@
       },
       "Defaults": {
         "CrisChannel": {
-          "Frontier": "AllExchangeable"
+          "Frontier": {
+            "Types": [
+              "AllExchangeable"
+            ]
+          }
         }
       }
     },

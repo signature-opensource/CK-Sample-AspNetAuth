@@ -56,7 +56,7 @@ Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
 
 | Key | Value |
 |---|---|
-| Frontiers | *(none)* *(default)* |
+| Frontiers | `{}` *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
@@ -183,7 +183,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"` |
+| Frontier | `{"Types":["CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"],"ExcludedTypes":[]}` |
 
 ## The Cris commands
 
@@ -306,8 +306,8 @@ Build time:
 
 | Client | Frontier | Filter | Commands |
 |---|---|---|---|
-| `App` | `{ "Types": ["*, Auth3.Front.App", "*, Sample.Shared", "*, CK.IO.Actor", "*, CK.IO.UserProfile", "*, CK.IO.Authentication", "*, CK.IO.Authentication.Basic", "*, CK.IO.Authentication.Passkey", "*, CK.IO.Authentication.Weak", "*, CK.IO.User.UserOidc", "*, CK.IO.User.UserPasskey", "*, CK.IO.User.UserPassword"], "ExcludedTypes": ["CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App", "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"] }` | `Client:App` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Actor.IAddMemberToGroupCommand`, `CK.IO.Actor.ICheckUserNameAvailabilityCommand`, `CK.IO.Actor.IClearMemberGroupsCommand`, `CK.IO.Actor.ICreateGroupCommand`, `CK.IO.Actor.ICreateUserCommand`, `CK.IO.Actor.IDestroyGroupCommand`, `CK.IO.Actor.IDestroyUserCommand`, `CK.IO.Actor.IGetUserProfileQCommand`, `CK.IO.Actor.IRemoveAllMembersFromGroupCommand`, `CK.IO.Actor.IRemoveMemberFromGroupCommand`, `CK.IO.Actor.ISetUserNameCommand`, `CK.IO.Actor.ITestBatchCommand`, `CK.IO.Actor.ITestCommand`, `CK.IO.Actor.IUpdateUserCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IGetLoginSchemesQCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand`, `CK.IO.Authentication.Weak.IWeakLoginCommand`, `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand`, `CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand`, `CK.IO.User.UserPasskey.IDeletePasskeyCommand`, `CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand`, `CK.IO.User.UserPasskey.IGetPasskeysQCommand`, `CK.IO.User.UserPasskey.IRenamePasskeyCommand`, `CK.IO.User.UserPassword.IAddPasswordCommand`, `CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand`, `CK.IO.User.UserPassword.IRemovePasswordCommand`, `CK.IO.User.UserPassword.ISetPasswordCommand`, `CK.Sample.Front.IAskLaterQCommand`, `CK.Sample.Front.IGetTopologyQCommand`, `CK.Sample.Front.IHelloCommand`, `CK.Sample.IWhoAmIQCommand` |
-| `MiniApp` | `"CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"` | `Client:MiniApp` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.Sample.Front.IFrontInfoQCommand` |
+| `App` | `{ "Types": [ "*, Auth3.Front.App", "*, Sample.Shared", "*, CK.IO.Actor", "*, CK.IO.UserProfile", "*, CK.IO.Authentication", "*, CK.IO.Authentication.Basic", "*, CK.IO.Authentication.Passkey", "*, CK.IO.Authentication.Weak", "*, CK.IO.User.UserOidc", "*, CK.IO.User.UserPasskey", "*, CK.IO.User.UserPassword" ], "ExcludedTypes": [ "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App", "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication" ] }` | `Client:App` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Actor.IAddMemberToGroupCommand`, `CK.IO.Actor.ICheckUserNameAvailabilityCommand`, `CK.IO.Actor.IClearMemberGroupsCommand`, `CK.IO.Actor.ICreateGroupCommand`, `CK.IO.Actor.ICreateUserCommand`, `CK.IO.Actor.IDestroyGroupCommand`, `CK.IO.Actor.IDestroyUserCommand`, `CK.IO.Actor.IGetUserProfileQCommand`, `CK.IO.Actor.IRemoveAllMembersFromGroupCommand`, `CK.IO.Actor.IRemoveMemberFromGroupCommand`, `CK.IO.Actor.ISetUserNameCommand`, `CK.IO.Actor.ITestBatchCommand`, `CK.IO.Actor.ITestCommand`, `CK.IO.Actor.IUpdateUserCommand`, `CK.IO.Authentication.Basic.IBasicLoginCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IGetLoginSchemesQCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyLoginCommand`, `CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand`, `CK.IO.Authentication.Weak.IWeakLoginCommand`, `CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand`, `CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand`, `CK.IO.User.UserPasskey.IDeletePasskeyCommand`, `CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand`, `CK.IO.User.UserPasskey.IGetPasskeysQCommand`, `CK.IO.User.UserPasskey.IRenamePasskeyCommand`, `CK.IO.User.UserPassword.IAddPasswordCommand`, `CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand`, `CK.IO.User.UserPassword.IRemovePasswordCommand`, `CK.IO.User.UserPassword.ISetPasswordCommand`, `CK.Sample.Front.IAskLaterQCommand`, `CK.Sample.Front.IGetTopologyQCommand`, `CK.Sample.Front.IHelloCommand`, `CK.Sample.IWhoAmIQCommand` |
+| `MiniApp` | `{ "Types": [ "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App" ] }` | `Client:MiniApp` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.Sample.Front.IFrontInfoQCommand` |
 
 ## The other root keys
 

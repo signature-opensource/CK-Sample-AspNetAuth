@@ -43,7 +43,7 @@ The App is a fleet: its Compile values only (the other ones are the ones of each
 
 | Key | Value |
 |---|---|
-| Frontiers | *(none)* *(default)* |
+| Frontiers | `{}` *(default)* |
 
 ### Singleton `CrisExecutionHost`
 

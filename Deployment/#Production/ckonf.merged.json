@@ -23,7 +23,11 @@
       "AppIdentity": {
         "Defaults": {
           "CrisChannel": {
-            "Frontier": "AllExchangeable"
+            "Frontier": {
+              "Types": [
+                "AllExchangeable"
+              ]
+            }
           }
         }
       }
@@ -167,7 +171,11 @@
                 },
                 "Hosting": true,
                 "Cris": {
-                  "Frontier": "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"
+                  "Frontier": {
+                    "Types": [
+                      "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"
+                    ]
+                  }
                 }
               }
             },
