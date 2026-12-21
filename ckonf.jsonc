@@ -25,7 +25,7 @@
       },
       // The frontier of every remote's Cris channel: what it can make the party execute. "AllExchangeable" lets in every
       // command that the party accepts from it (CK.AppIdentity.Cris).
-      "AppIdentity": { "Defaults": { "CrisChannel": { "Frontier": "AllExchangeable" } } }
+      "AppIdentity": { "Defaults": { "CrisChannel": { "Frontier": { "Types": [ "AllExchangeable" ] } } } }
     }
   },
 
@@ -191,7 +191,7 @@
                 ],
                 "TypeScript": true, "NgApp": { "DevServerPort": 4201 },
                 "Hosting": true,
-                "Cris": { "Frontier": "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App" }
+                "Cris": { "Frontier": { "Types": [ "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App" ] } }
               }
             }
           },
