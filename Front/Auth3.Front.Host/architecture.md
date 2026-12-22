@@ -133,7 +133,7 @@ Build time:
 
 ## The client 'MiniApp' of '$Front'
 
-- Types: `CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet`, `CK.TypeScript.TypeScriptClientFeature, CK.TypeScript`, `CK.TS.Angular.NgAppClientFeature, CK.TS.Angular`, `CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients`, `CK.Cris.AspNet.CrisClientFeature, CK.Cris.AspNet`
+- Types: `CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet`
 
 ### Client feature `TypeScript`
 

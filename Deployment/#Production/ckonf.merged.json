@@ -159,11 +159,7 @@
               },
               "MiniApp": {
                 "Types": [
-                  "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet",
-                  "CK.TypeScript.TypeScriptClientFeature, CK.TypeScript",
-                  "CK.TS.Angular.NgAppClientFeature, CK.TS.Angular",
-                  "CK.TypeScript.HostingClientFeature, CK.TS.AspNet.Clients",
-                  "CK.Cris.AspNet.CrisClientFeature, CK.Cris.AspNet"
+                  "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet"
                 ],
                 "TypeScript": true,
                 "NgApp": {
