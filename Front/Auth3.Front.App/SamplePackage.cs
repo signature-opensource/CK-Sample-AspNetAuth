@@ -30,11 +30,11 @@ namespace CK.Sample.Front;
 // The profile page (the user info box's "Profile" item) and its "Sign-in methods" tab: the password, the passkeys and the
 // linked accounts. Their commands are handled by Auth3 (posted to "/.cris" and dispatched).
 [Requires<UserProfilePasswordPackage, UserProfilePasskeyPackage, UserProfileOidcPackage>]
-[RegisterTypeScriptType( typeof( IHelloCommand ) )]
+[RegisterTypeScriptType<IHelloCommand>]
 // The architecture page: a party command (handled by every party), the deferred question, the topology.
-[RegisterTypeScriptType( typeof( IWhoAmIQCommand ) )]
-[RegisterTypeScriptType( typeof( IAskLaterQCommand ) )]
-[RegisterTypeScriptType( typeof( IGetTopologyQCommand ) )]
+[RegisterTypeScriptType<IWhoAmIQCommand>]
+[RegisterTypeScriptType<IAskLaterQCommand>]
+[RegisterTypeScriptType<IGetTopologyQCommand>]
 public class SamplePackage : TypeScriptPackage
 {
 }

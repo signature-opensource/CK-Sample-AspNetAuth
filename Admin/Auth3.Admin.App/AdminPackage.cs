@@ -28,8 +28,8 @@ namespace CK.Sample.Admin;
 [Requires<UserManagementTSPackage, UserManagementUserBannedPackage, UserManagementUserInvitationPackage>]
 [Requires<UserProfilePreferredCulturePackage, UserProfileUserBannedPackage>]
 [Requires<NgAppIdentityEnlistmentPackage>]
-[RegisterTypeScriptType( typeof( IGetRunPropertiesQCommand ) )]
-[RegisterTypeScriptType( typeof( IConfigurePropertyCommand ) )]
+[RegisterTypeScriptType<IGetRunPropertiesQCommand>]
+[RegisterTypeScriptType<IConfigurePropertyCommand>]
 public class AdminPackage : TypeScriptPackage
 {
 }
