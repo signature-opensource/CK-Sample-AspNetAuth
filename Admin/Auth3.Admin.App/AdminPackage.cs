@@ -9,6 +9,7 @@ using CK.Ng.Cris.AspNet.Authentication.Basic;
 using CK.Ng.UserProfile.PreferredCulture;
 using CK.Ng.UserProfile.UserBanned;
 using CK.TypeScript;
+using CK.TS.Angular;
 
 namespace CK.Sample.Admin;
 
@@ -23,7 +24,7 @@ namespace CK.Sample.Admin;
 /// available to the client application, until a page of the dynamic configuration exists.
 /// </para>
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<NgCrisAuthenticationBasicPackage, NgCrisAuthenticationPackage>]
 [Requires<UserManagementTSPackage, UserManagementUserBannedPackage, UserManagementUserInvitationPackage>]
 [Requires<UserProfilePreferredCulturePackage, UserProfileUserBannedPackage>]

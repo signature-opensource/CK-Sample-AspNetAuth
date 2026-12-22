@@ -7,6 +7,7 @@ using CK.Ng.UserProfile.UserPasskey;
 using CK.Ng.UserProfile.UserPassword;
 using CK.Ng.Zorro;
 using CK.TypeScript;
+using CK.TS.Angular;
 
 namespace CK.Sample.Front;
 
@@ -24,7 +25,7 @@ namespace CK.Sample.Front;
 /// <see cref="PublicHomeComponent"/> (the public home) and the <see cref="ArchitectureComponent"/> (where the commands
 /// execute, with which identity, the topology and a console of refused calls).
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<NgCrisAuthenticationBasicPackage, NgCrisAuthenticationWeakPackage>]
 [Requires<LayoutComponent, PublicPageComponent>]
 // The profile page (the user info box's "Profile" item) and its "Sign-in methods" tab: the password, the passkeys and the
