@@ -102,7 +102,6 @@ Build time:
 | LibraryVersions | *(none)* *(default)* |
 | IgnoreVersionsBound | *(none)* *(default)* |
 | GenerateDocumentation | *(none)* *(default)* |
-| Types | *(none)* *(default)* |
 | ProjectPath | *(none)* *(default)* |
 | Facts | `{}` *(default)* |
 
@@ -156,7 +155,6 @@ Build time:
 | LibraryVersions | *(none)* *(default)* |
 | IgnoreVersionsBound | *(none)* *(default)* |
 | GenerateDocumentation | *(none)* *(default)* |
-| Types | *(none)* *(default)* |
 | ProjectPath | *(none)* *(default)* |
 | Facts | `{}` *(default)* |
 
