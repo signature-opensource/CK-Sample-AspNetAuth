@@ -5,10 +5,10 @@
     <IsPackable>False</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppBuilder" Version="37.0.3-0.configurator.0.ci.11" />
-    <PackageReference Include="CK.AppIdentity.Cris.Engine" Version="4.0.2-0.configurator.0.ci.14" />
-    <PackageReference Include="CK.TypeScript.Cris.AspNet.Engine" Version="5.0.0-0.configurator.3.ci.49" />
-    <PackageReference Include="CK.TS.Angular.Engine" Version="4.0.2-0.configurator.0.ci.18" />
+    <PackageReference Include="CK.AppBuilder" Version="37.0.3-0.configurator" />
+    <PackageReference Include="CK.AppIdentity.Cris.Engine" Version="4.0.2-0.configurator" />
+    <PackageReference Include="CK.TypeScript.Cris.AspNet.Engine" Version="5.0.0-0.configurator.4" />
+    <PackageReference Include="CK.TS.Angular.Engine" Version="4.0.2-0.configurator" />
     <!-- Declaring dependencies here enables change detection in source projects and automatic code source regeneration into the .Host project. -->
     <ProjectReference Include="..\Auth3.Admin.App\Auth3.Admin.App.csproj" />
   </ItemGroup>
