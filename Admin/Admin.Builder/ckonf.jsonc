@@ -33,9 +33,6 @@
                   "*, CK.IO.UserProfile.UserPassword.Lost",
                   "*, CK.IO.UserProfile.Workspace",
                   "CK.Core.GrantLevel, CK.Core"
-                ],
-                "ExcludedTypes": [
-                  "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"
                 ]
               }
             }

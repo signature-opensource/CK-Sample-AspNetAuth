@@ -94,7 +94,7 @@ The App is a fleet: its Compile values only (the other ones are the ones of each
 | `CK.IO.Authentication.IOpenSessionOperationCommand` | Internal | *not handled* |
 | `CK.IO.Authentication.IRefreshSessionCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IRefreshSessionOperationCommand` | Internal | *not handled* |
-| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
+| `CK.IO.Authentication.IRemoteLoginCallbackCommand` | Internal | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IStartLoginCommand` | Public | `CK.Auth.AuthenticationSessionHandlers.HandleAsync` |
 | `CK.IO.Authentication.IStartRemoteLoginOperationCommand` | Internal | *not handled* |
 | `CK.IO.Globalization.Commands.IGetAllCulturesQCommand` | Public | *not handled* |
@@ -141,7 +141,7 @@ The App is a fleet: its Compile values only (the other ones are the ones of each
 
 | Frontier | Accepted from inside the System | Accepted from outside |
 |---|---|---|
-| `AllExchangeable` | `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand`, `CK.AppIdentity.Cris.IGetKeyEventsQCommand`, `CK.AppIdentity.Cris.IPartyRoutedCommand`, `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` |
+| `AllExchangeable` | `CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand`, `CK.AppIdentity.Cris.IGetKeyEventsQCommand`, `CK.AppIdentity.Cris.IPartyRoutedCommand`, `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IRemoteLoginCallbackCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.IO.Authentication.IClearImpersonationCommand`, `CK.IO.Authentication.IImpersonateCommand`, `CK.IO.Authentication.ILogoutSessionCommand`, `CK.IO.Authentication.IRefreshSessionCommand`, `CK.IO.Authentication.IStartLoginCommand`, `CK.Sample.IWhoAmIQCommand` |
 
 ### The remotes
 

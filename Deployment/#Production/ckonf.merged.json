@@ -151,8 +151,7 @@
                       "*, CK.IO.User.UserPassword"
                     ],
                     "ExcludedTypes": [
-                      "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App",
-                      "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"
+                      "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"
                     ]
                   }
                 }
@@ -227,9 +226,6 @@
                       "*, CK.IO.UserProfile.UserPassword.Lost",
                       "*, CK.IO.UserProfile.Workspace",
                       "CK.Core.GrantLevel, CK.Core"
-                    ],
-                    "ExcludedTypes": [
-                      "CK.IO.Authentication.IRemoteLoginCallbackCommand, CK.IO.Authentication"
                     ]
                   }
                 }

@@ -12,17 +12,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterApprovalCountersignature",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.AppIdentity.AuthCenter.Enlistment.ICountersignApprovalCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -35,7 +52,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterPeeringAuthority",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.AppIdentity.AuthCenter.Enlistment.IGetEnlistmentUrlQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -54,17 +73,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.AppIdentity.AuthCenter.Enlistment.IRegisterEnlistmentTicketCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -78,10 +114,17 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.Cris.AcceptingRemotesHandler",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.Cris",
+          "Parameter": "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+          {
+            "Type": "CK.Cris.CommandTargetPartyValidator",
+            "Method": "CheckTarget",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICommandTargetParty"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -97,7 +140,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.Cris.KeyEventsHandler",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.Cris",
+          "Parameter": "CK.AppIdentity.Cris.IGetKeyEventsQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -115,7 +160,12 @@
         "AmbientValues": [],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+          {
+            "Type": "CK.Cris.CommandTargetPartyValidator",
+            "Method": "CheckTarget",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICommandTargetParty"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -131,7 +181,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.EnlistmentItems",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.AppIdentity.Enlistment.IGetHeldEnlistmentQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -148,16 +200,33 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Cris.AmbientValues.AmbientValuesService",
-          "Method": "GetValues"
+          "Method": "GetValues",
+          "Assembly": "CK.Cris",
+          "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
         "Configurators": [],
         "Restorers": [],
         "PostHandlers": [
-          "CK.Auth.CrisAuthenticationService.GetAuthenticationValues",
-          "CK.Cris.CrisCultureService.GetCultureAmbientValue",
-          "CK.Cris.Workspace.CrisWorkspaceService.GetWorkspaceAmbientValue"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "GetAuthenticationValues",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "GetCultureAmbientValue",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "GetWorkspaceAmbientValue",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
+          }
         ]
       },
       {
@@ -172,22 +241,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Zone.GroupTable",
-          "Method": "AddMemberAsync"
+          "Method": "AddMemberAsync",
+          "Assembly": "CK.DB.Zone",
+          "Parameter": "CK.IO.Actor.IAddMemberToGroupCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateAddMemberToGroupCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateAddMemberToGroupCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IAddMemberToGroupCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -202,18 +308,40 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserTable",
-          "Method": "CheckUserNameAvailabilityAsync"
+          "Method": "CheckUserNameAvailabilityAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.Actor.ICheckUserNameAvailabilityCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.IO.Actor.IncomingValidators.ValidateCheckUserNameAvailabilityCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateCheckUserNameAvailabilityCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.ICheckUserNameAvailabilityCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -229,22 +357,59 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserTable",
-          "Method": "RemoveFromAllGroupsAsync"
+          "Method": "RemoveFromAllGroupsAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.Actor.IClearMemberGroupsCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateClearUserGroupsCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateClearUserGroupsCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IClearMemberGroupsCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -260,22 +425,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Zone.GroupTable",
-          "Method": "CreateGroupAsync"
+          "Method": "CreateGroupAsync",
+          "Assembly": "CK.DB.Zone",
+          "Parameter": "CK.IO.Actor.ICreateGroupCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateCreateGroupCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateCreateGroupCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.ICreateGroupCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -291,22 +493,59 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserTable",
-          "Method": "CreateUserAsync"
+          "Method": "CreateUserAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.Actor.ICreateUserCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateCreateUserCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateCreateUserCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.ICreateUserCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -322,22 +561,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Zone.GroupTable",
-          "Method": "DestroyGroupAsync"
+          "Method": "DestroyGroupAsync",
+          "Assembly": "CK.DB.Zone",
+          "Parameter": "CK.IO.Actor.IDestroyGroupCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateDestroyGroupCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateDestroyGroupCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IDestroyGroupCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -353,22 +629,59 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserTable",
-          "Method": "DestroyUserAsync"
+          "Method": "DestroyUserAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.Actor.IDestroyUserCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateDestroyUserCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateDestroyUserCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IDestroyUserCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -383,17 +696,34 @@
         ],
         "Handler": {
           "Type": "CK.Sample.Auth3.User.GetUserProfileCommandHandler",
-          "Method": "GetUserProfileAsync"
+          "Method": "GetUserProfileAsync",
+          "Assembly": "Auth3.Auth3.App",
+          "Parameter": "CK.IO.Actor.IGetUserProfileQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -409,22 +739,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Zone.GroupTable",
-          "Method": "RemoveAllMembersAsync"
+          "Method": "RemoveAllMembersAsync",
+          "Assembly": "CK.DB.Zone",
+          "Parameter": "CK.IO.Actor.IRemoveAllMembersFromGroupCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateRemoveAllMembersFromGroupCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateRemoveAllMembersFromGroupCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IRemoveAllMembersFromGroupCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -440,22 +807,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Zone.GroupTable",
-          "Method": "RemoveMemberAsync"
+          "Method": "RemoveMemberAsync",
+          "Assembly": "CK.DB.Zone",
+          "Parameter": "CK.IO.Actor.IRemoveMemberFromGroupCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateRemoveMemberFromGroupCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateRemoveMemberFromGroupCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.IRemoveMemberFromGroupCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -471,22 +875,59 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserTable",
-          "Method": "UserNameSetAsync"
+          "Method": "UserNameSetAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.Actor.ISetUserNameCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Actor.IncomingValidators.ValidateSetUserNameCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Actor.IncomingValidators",
+            "Method": "ValidateSetUserNameCommand",
+            "Assembly": "CK.IO.Actor",
+            "Parameter": "CK.IO.Actor.ISetUserNameCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -530,21 +971,53 @@
         ],
         "Handler": {
           "Type": "CK.UserProfile.UpdateUserCommandHandler",
-          "Method": "UpdateUserAsync"
+          "Method": "UpdateUserAsync",
+          "Assembly": "CK.UserProfile",
+          "Parameter": "CK.IO.Actor.IUpdateUserCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -559,18 +1032,40 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IApprovePartyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.AppIdentity.Enlistment.PartyApprovalHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.Enlistment",
+            "Parameter": "CK.IO.AppIdentity.Enlistment.IApprovePartyCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -583,7 +1078,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IApprovePendingPartyCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -602,17 +1099,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IGetEnlistmentTicketsQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -627,17 +1141,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IGetPartyInstancesQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -652,17 +1183,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyApprovalHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IGetPendingApprovalsQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -677,17 +1225,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IOpenEnlistmentTicketCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -702,18 +1267,40 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.AppIdentity.Enlistment.PartyInstanceHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.Enlistment",
+            "Parameter": "CK.IO.AppIdentity.Enlistment.IRemoveHeldPartyInstanceCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -728,18 +1315,40 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.AppIdentity.Enlistment.PartyInstanceHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.AppIdentity.Enlistment.PartyInstanceHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.Enlistment",
+            "Parameter": "CK.IO.AppIdentity.Enlistment.IRemovePartyInstanceCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -754,17 +1363,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Enlistment.AuthCenterEnlistmentTicketHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Enlistment",
+          "Parameter": "CK.IO.AppIdentity.Enlistment.IRevokeEnlistmentTicketCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -777,7 +1403,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.PartyEncryptionKeyDirectoryHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IGetRemoteEncryptionKeyQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -794,7 +1422,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IGetSystemListQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -813,17 +1443,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IReadmitPartyNameCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -838,17 +1485,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.RevokePartyHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IRevokePartyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -861,7 +1525,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.SystemListHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter",
+          "Parameter": "CK.IO.AuthCenter.ISystemListCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -879,7 +1545,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.VerifyCallerProofHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IVerifyCallerProofCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -896,7 +1564,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.VerifyRoutedProofHandler",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.AuthCenter.IVerifyRoutedProofQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -914,8 +1584,18 @@
         "AmbientValues": [],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData",
-          "CK.IO.Authentication.Basic.IncomingValidators.ValidateBasicLoginCommand"
+          {
+            "Type": "CK.Auth.LoginUserDataValidator",
+            "Method": "ValidateLoginUserData",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.IO.Authentication.ICommandLoginUserData"
+          },
+          {
+            "Type": "CK.IO.Authentication.Basic.IncomingValidators",
+            "Method": "ValidateBasicLoginCommand",
+            "Assembly": "CK.IO.Authentication.Basic",
+            "Parameter": "CK.IO.Authentication.Basic.IBasicLoginCommand"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -932,7 +1612,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.IClearImpersonationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -949,7 +1631,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IClearImpersonationOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -966,7 +1650,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.ICompleteRemoteLoginOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -983,7 +1669,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterCommandHandlers",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IGetLoginSchemesQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1003,17 +1691,34 @@
         ],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.IImpersonateCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1028,17 +1733,34 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IImpersonateOperationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1051,7 +1773,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.ILogoutSessionCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1068,7 +1792,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.ILogoutSessionOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1085,7 +1811,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IOpenSessionOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1103,7 +1831,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.IRefreshSessionCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1120,7 +1850,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IRefreshSessionOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1131,14 +1863,16 @@
       {
         "Name": "CK.IO.Authentication.IRemoteLoginCallbackCommand",
         "Kind": "CommandWithResult",
-        "Exposure": "Public",
+        "Exposure": "Internal",
         "Target": "EndpointOnly",
         "Result": "CK.IO.Authentication.ISessionResult",
         "Sensitive": true,
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.IRemoteLoginCallbackCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1156,10 +1890,17 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Auth.AuthenticationSessionHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.Cris.Authentication",
+          "Parameter": "CK.IO.Authentication.IStartLoginCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData"
+          {
+            "Type": "CK.Auth.LoginUserDataValidator",
+            "Method": "ValidateLoginUserData",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.IO.Authentication.ICommandLoginUserData"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -1175,11 +1916,18 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Local",
+          "Parameter": "CK.IO.Authentication.IStartRemoteLoginOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [
-          "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers.Validate"
+          {
+            "Type": "CK.AppIdentity.AuthCenter.AuthCenterOperationHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.AuthCenter.Local",
+            "Parameter": "CK.IO.Authentication.IStartRemoteLoginOperationCommand"
+          }
         ],
         "Configurators": [],
         "Restorers": [],
@@ -1194,11 +1942,18 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+          "Parameter": "CK.IO.Authentication.Passkey.IFinishPasskeyLoginOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [
-          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate"
+          {
+            "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IFinishPasskeyLoginOperationCommand"
+          }
         ],
         "Configurators": [],
         "Restorers": [],
@@ -1215,18 +1970,40 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+          "Parameter": "CK.IO.Authentication.Passkey.IFinishPasskeyRegistrationOperationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IFinishPasskeyRegistrationOperationCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1240,8 +2017,18 @@
         "AmbientValues": [],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData",
-          "CK.IO.Authentication.Passkey.IncomingValidators.ValidatePasskeyLoginCommand"
+          {
+            "Type": "CK.Auth.LoginUserDataValidator",
+            "Method": "ValidateLoginUserData",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.IO.Authentication.ICommandLoginUserData"
+          },
+          {
+            "Type": "CK.IO.Authentication.Passkey.IncomingValidators",
+            "Method": "ValidatePasskeyLoginCommand",
+            "Assembly": "CK.IO.Authentication.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IPasskeyLoginCommand"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -1260,8 +2047,18 @@
         ],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.IO.Authentication.Passkey.IncomingValidators.ValidatePasskeyRegistrationCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.IO.Authentication.Passkey.IncomingValidators",
+            "Method": "ValidatePasskeyRegistrationCommand",
+            "Assembly": "CK.IO.Authentication.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IPasskeyRegistrationCommand"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -1292,11 +2089,18 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+          "Parameter": "CK.IO.Authentication.Passkey.IStartPasskeyLoginOperationCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [
-          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate"
+          {
+            "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IStartPasskeyLoginOperationCommand"
+          }
         ],
         "Configurators": [],
         "Restorers": [],
@@ -1314,8 +2118,18 @@
         ],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.IO.Authentication.Passkey.IncomingValidators.ValidateStartPasskeyRegistrationCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.IO.Authentication.Passkey.IncomingValidators",
+            "Method": "ValidateStartPasskeyRegistrationCommand",
+            "Assembly": "CK.IO.Authentication.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IStartPasskeyRegistrationCommand"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -1333,18 +2147,40 @@
         ],
         "Handler": {
           "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
-          "Method": "HandleAsync"
+          "Method": "HandleAsync",
+          "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+          "Parameter": "CK.IO.Authentication.Passkey.IStartPasskeyRegistrationOperationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.AppIdentity.AuthCenter.Passkey.AuthCenterPasskeyHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.AppIdentity.AuthCenter.Passkey",
+            "Parameter": "CK.IO.Authentication.Passkey.IStartPasskeyRegistrationOperationCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1358,7 +2194,12 @@
         "AmbientValues": [],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.LoginUserDataValidator.ValidateLoginUserData"
+          {
+            "Type": "CK.Auth.LoginUserDataValidator",
+            "Method": "ValidateLoginUserData",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.IO.Authentication.ICommandLoginUserData"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -1377,19 +2218,46 @@
         ],
         "Handler": {
           "Type": "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.Cris.DynamicConfiguration",
+          "Parameter": "CK.IO.DynamicConfiguration.IConfigurePropertyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CommandTargetPartyValidator",
+            "Method": "CheckTarget",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICommandTargetParty"
+          }
         ],
         "HandlingValidators": [
-          "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers.Validate",
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers",
+            "Method": "Validate",
+            "Assembly": "CK.Cris.DynamicConfiguration",
+            "Parameter": "CK.IO.DynamicConfiguration.IConfigurePropertyCommand"
+          },
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1405,18 +2273,40 @@
         ],
         "Handler": {
           "Type": "CK.Cris.DynamicConfiguration.DynamicConfigurationHandlers",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "CK.Cris.DynamicConfiguration",
+          "Parameter": "CK.IO.DynamicConfiguration.IGetRunPropertiesQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CommandTargetPartyValidator",
+            "Method": "CheckTarget",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICommandTargetParty"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1429,7 +2319,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.DB.Globalization.CultureTable",
-          "Method": "GetAllCulturesAsync"
+          "Method": "GetAllCulturesAsync",
+          "Assembly": "CK.DB.Globalization",
+          "Parameter": "CK.IO.Globalization.Commands.IGetAllCulturesQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1446,7 +2338,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.DB.Globalization.CultureTable",
-          "Method": "GetCultureHierarchyAsync"
+          "Method": "GetCultureHierarchyAsync",
+          "Assembly": "CK.DB.Globalization",
+          "Parameter": "CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1463,7 +2357,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.DB.Globalization.CultureTable",
-          "Method": "GetCultureAsync"
+          "Method": "GetCultureAsync",
+          "Assembly": "CK.DB.Globalization",
+          "Parameter": "CK.IO.Globalization.Commands.IGetCultureQCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -1482,17 +2378,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.NamedUser.NamedUserTable",
-          "Method": "SetNamesAsync"
+          "Method": "SetNamesAsync",
+          "Assembly": "CK.DB.User.NamedUser",
+          "Parameter": "CK.IO.User.NamedUser.ISetUserNamesCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1507,17 +2420,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.PreferredCulture.Package",
-          "Method": "SetExtendedCultureAsync"
+          "Method": "SetExtendedCultureAsync",
+          "Assembly": "CK.DB.User.PreferredCulture",
+          "Parameter": "CK.IO.User.PreferredCulture.ISetUserExtendedCultureCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1534,25 +2464,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserBanned.UserBannedCommandHandler",
-          "Method": "DestroyUserBannedAsync"
+          "Method": "DestroyUserBannedAsync",
+          "Assembly": "CK.UserManagement.UserBanned",
+          "Parameter": "CK.IO.UserManagement.IDestroyUserBannedAdminCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateUserTargetAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceUserTarget"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1569,25 +2551,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserBanned.UserBannedCommandHandler",
-          "Method": "SetUserBannedAsync"
+          "Method": "SetUserBannedAsync",
+          "Assembly": "CK.UserManagement.UserBanned",
+          "Parameter": "CK.IO.UserManagement.ISetUserBannedAdminCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateUserTargetAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceUserTarget"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1602,17 +2636,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserOidc.Package",
-          "Method": "HandleGetOidcIdentitiesAsync"
+          "Method": "HandleGetOidcIdentitiesAsync",
+          "Assembly": "CK.DB.User.UserOidc",
+          "Parameter": "CK.IO.User.UserOidc.IGetOidcIdentitiesQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1629,23 +2680,65 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserOidc.Package",
-          "Method": "HandleUnlinkOidcIdentityAsync"
+          "Method": "HandleUnlinkOidcIdentityAsync",
+          "Assembly": "CK.DB.User.UserOidc",
+          "Parameter": "CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserOidc.IncomingValidators.ValidateUnlinkOidcIdentityCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateImpersonationPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthImpersonationPart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserOidc.IncomingValidators",
+            "Method": "ValidateUnlinkOidcIdentityCommand",
+            "Assembly": "CK.IO.User.UserOidc",
+            "Parameter": "CK.IO.User.UserOidc.IUnlinkOidcIdentityCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1662,23 +2755,65 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPasskey.Package",
-          "Method": "HandleDeletePasskeyAsync"
+          "Method": "HandleDeletePasskeyAsync",
+          "Assembly": "CK.DB.User.UserPasskey",
+          "Parameter": "CK.IO.User.UserPasskey.IDeletePasskeyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPasskey.IncomingValidators.ValidateDeletePasskeyCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateImpersonationPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthImpersonationPart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPasskey.IncomingValidators",
+            "Method": "ValidateDeletePasskeyCommand",
+            "Assembly": "CK.IO.User.UserPasskey",
+            "Parameter": "CK.IO.User.UserPasskey.IDeletePasskeyCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1694,22 +2829,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPasskey.Package",
-          "Method": "HandleDeleteUserPasskeyAsync"
+          "Method": "HandleDeleteUserPasskeyAsync",
+          "Assembly": "CK.DB.User.UserPasskey",
+          "Parameter": "CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPasskey.IncomingValidators.ValidateDeleteUserPasskeyCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPasskey.IncomingValidators",
+            "Method": "ValidateDeleteUserPasskeyCommand",
+            "Assembly": "CK.IO.User.UserPasskey",
+            "Parameter": "CK.IO.User.UserPasskey.IDeleteUserPasskeyCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1724,17 +2896,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPasskey.Package",
-          "Method": "HandleGetPasskeysAsync"
+          "Method": "HandleGetPasskeysAsync",
+          "Assembly": "CK.DB.User.UserPasskey",
+          "Parameter": "CK.IO.User.UserPasskey.IGetPasskeysQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1750,22 +2939,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPasskey.Package",
-          "Method": "HandleRenamePasskeyAsync"
+          "Method": "HandleRenamePasskeyAsync",
+          "Assembly": "CK.DB.User.UserPasskey",
+          "Parameter": "CK.IO.User.UserPasskey.IRenamePasskeyCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPasskey.IncomingValidators.ValidateRenamePasskeyCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPasskey.IncomingValidators",
+            "Method": "ValidateRenamePasskeyCommand",
+            "Assembly": "CK.IO.User.UserPasskey",
+            "Parameter": "CK.IO.User.UserPasskey.IRenamePasskeyCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1782,23 +3008,65 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPassword.Package",
-          "Method": "HandleAddPasswordAsync"
+          "Method": "HandleAddPasswordAsync",
+          "Assembly": "CK.DB.User.UserPassword",
+          "Parameter": "CK.IO.User.UserPassword.IAddPasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPassword.IncomingValidators.ValidateAddPasswordCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateImpersonationPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthImpersonationPart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPassword.IncomingValidators",
+            "Method": "ValidateAddPasswordCommand",
+            "Assembly": "CK.IO.User.UserPassword",
+            "Parameter": "CK.IO.User.UserPassword.IAddPasswordCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1814,22 +3082,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPassword.Package",
-          "Method": "HandleCreateOrUpdatePasswordAsync"
+          "Method": "HandleCreateOrUpdatePasswordAsync",
+          "Assembly": "CK.DB.User.UserPassword",
+          "Parameter": "CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPassword.IncomingValidators.ValidateCreateOrUpdateCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPassword.IncomingValidators",
+            "Method": "ValidateCreateOrUpdateCommand",
+            "Assembly": "CK.IO.User.UserPassword",
+            "Parameter": "CK.IO.User.UserPassword.ICreateOrUpdatePasswordCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1846,23 +3151,65 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPassword.Package",
-          "Method": "HandleRemovePasswordAsync"
+          "Method": "HandleRemovePasswordAsync",
+          "Assembly": "CK.DB.User.UserPassword",
+          "Parameter": "CK.IO.User.UserPassword.IRemovePasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Auth.CrisAuthenticationService.ValidateImpersonationPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPassword.IncomingValidators.ValidateRemovePasswordCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateImpersonationPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthImpersonationPart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPassword.IncomingValidators",
+            "Method": "ValidateRemovePasswordCommand",
+            "Assembly": "CK.IO.User.UserPassword",
+            "Parameter": "CK.IO.User.UserPassword.IRemovePasswordCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1878,22 +3225,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.User.UserPassword.Reset.SetPasswordCommandHandler",
-          "Method": "SetPasswordAsync"
+          "Method": "SetPasswordAsync",
+          "Assembly": "CK.DB.User.UserPassword.Reset",
+          "Parameter": "CK.IO.User.UserPassword.Reset.ISetPasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.User.UserPassword.IncomingValidators.ValidateSetPasswordCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.User.UserPassword.IncomingValidators",
+            "Method": "ValidateSetPasswordCommand",
+            "Assembly": "CK.IO.User.UserPassword",
+            "Parameter": "CK.IO.User.UserPassword.ISetPasswordCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1908,18 +3292,40 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "CreateUserInvitationAsync"
+          "Method": "CreateUserInvitationAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.ICreateUserInvitationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.IO.UserInvitation.IncomingValidators.ValidateCreationCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.IO.UserInvitation.IncomingValidators",
+            "Method": "ValidateCreationCommand",
+            "Assembly": "CK.IO.UserInvitation",
+            "Parameter": "CK.IO.UserInvitation.ICreateUserInvitationCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1934,17 +3340,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "DestroyUserInvitationAsync"
+          "Method": "DestroyUserInvitationAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.IDestroyUserInvitationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1959,17 +3382,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "GetUserInvitationBySecretAsync"
+          "Method": "GetUserInvitationBySecretAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.IGetUserInvitationBySecretQCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -1984,17 +3424,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "GetUserInvitationAsync"
+          "Method": "GetUserInvitationAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.IGetUserInvitationQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2009,17 +3466,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "GetUserInvitationsAsync"
+          "Method": "GetUserInvitationsAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.IGetUserInvitationsQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2034,17 +3508,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "SetUserInvitationExpirationDateAsync"
+          "Method": "SetUserInvitationExpirationDateAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.ISetUserInvitationExpirationDateCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2059,17 +3550,34 @@
         ],
         "Handler": {
           "Type": "CK.DB.UserInvitation.Package",
-          "Method": "SetUserInvitationIsActiveAsync"
+          "Method": "SetUserInvitationIsActiveAsync",
+          "Assembly": "CK.DB.UserInvitation",
+          "Parameter": "CK.IO.UserInvitation.ISetUserInvitationIsActiveCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2084,17 +3592,34 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "CompleteRegistrationAsync"
+          "Method": "CompleteRegistrationAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.ICompleteRegistrationCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2111,25 +3636,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "CreateInvitationAsync"
+          "Method": "CreateInvitationAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.ICreateInvitationCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateWorkspaceGroupsAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceGroups"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2146,25 +3723,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserManagementCommandHandler",
-          "Method": "CreateWorkspaceUserAsync"
+          "Method": "CreateWorkspaceUserAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.UserManagement.ICreateWorkspaceUserCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateWorkspaceGroupsAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceGroups"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2181,25 +3810,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "DeactivateInvitationsAsync"
+          "Method": "DeactivateInvitationsAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IDeactivateInvitationsCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.UserInvitation.InvitationScopeValidator",
+            "Method": "ValidateInvitationsAsync",
+            "Assembly": "CK.UserManagement.UserInvitation",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceInvitations"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2216,25 +3897,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "DestroyInvitationsAsync"
+          "Method": "DestroyInvitationsAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IDestroyInvitationsCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.UserInvitation.InvitationScopeValidator",
+            "Method": "ValidateInvitationsAsync",
+            "Assembly": "CK.UserManagement.UserInvitation",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceInvitations"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2251,27 +3984,89 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "EditWorkspaceUserAsync"
+          "Method": "EditWorkspaceUserAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.UserInvitation.IEditWorkspaceUserCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.UserInvitation.UserEMailValidator.ValidateEMailChangeAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateWorkspaceGroupsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.UserInvitation.UserEMailValidator",
+            "Method": "ValidateEMailChangeAsync",
+            "Assembly": "CK.UserManagement.UserInvitation",
+            "Parameter": "CK.IO.UserManagement.UserInvitation.IEditWorkspaceUserCommand"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateUserTargetAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceUserTarget"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateWorkspaceGroupsAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceGroups"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2288,25 +4083,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserManagementCommandHandler",
-          "Method": "ForceResetUserPasswordAsync"
+          "Method": "ForceResetUserPasswordAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.UserManagement.IForceResetUserPasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateUserTargetAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceUserTarget"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2322,22 +4169,59 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "GetPlatformPendingInvitationsAsync"
+          "Method": "GetPlatformPendingInvitationsAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IGetPlatformPendingInvitationsQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidatePlateformAdminCommandAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidatePlateformAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandPlatformAdmin"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2353,8 +4237,18 @@
         ],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -2373,8 +4267,18 @@
         ],
         "Handler": null,
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [],
@@ -2394,24 +4298,71 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "GetWorkspaceInvitationDataAsync"
+          "Method": "GetWorkspaceInvitationDataAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IGetWorkspaceInvitationDataQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2428,24 +4379,71 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "GetWorkspacePendingInvitationsAsync"
+          "Method": "GetWorkspacePendingInvitationsAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IGetWorkspacePendingInvitationsQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2462,25 +4460,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserManagementCommandHandler",
-          "Method": "GetWorkspaceUserEditDataAsync"
+          "Method": "GetWorkspaceUserEditDataAsync",
+          "Assembly": "CK.UserManagement",
+          "Parameter": "CK.IO.UserManagement.IGetWorkspaceUserEditDataQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.WorkspaceScopeValidator.ValidateUserTargetAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.WorkspaceScopeValidator",
+            "Method": "ValidateUserTargetAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceUserTarget"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2497,24 +4547,71 @@
         ],
         "Handler": {
           "Type": "CK.Sample.Auth3.WorkspaceUsers.GetWorkspaceUsersCommandHandler",
-          "Method": "GetWorkspaceUsersAsync"
+          "Method": "GetWorkspaceUsersAsync",
+          "Assembly": "Auth3.Auth3.App",
+          "Parameter": "CK.IO.UserManagement.IGetWorkspaceUsersQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2531,25 +4628,77 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "ResendInvitationsAsync"
+          "Method": "ResendInvitationsAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IResendInvitationsCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync",
-          "CK.UserManagement.AdminCommandValidator.ValidateAdminCommandAsync",
-          "CK.UserManagement.UserInvitation.InvitationScopeValidator.ValidateInvitationsAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          },
+          {
+            "Type": "CK.UserManagement.AdminCommandValidator",
+            "Method": "ValidateAdminCommandAsync",
+            "Assembly": "CK.UserManagement",
+            "Parameter": "CK.IO.Admin.ICommandWorkspaceAdmin"
+          },
+          {
+            "Type": "CK.UserManagement.UserInvitation.InvitationScopeValidator",
+            "Method": "ValidateInvitationsAsync",
+            "Assembly": "CK.UserManagement.UserInvitation",
+            "Parameter": "CK.IO.UserManagement.ICommandWorkspaceInvitations"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2564,17 +4713,34 @@
         ],
         "Handler": {
           "Type": "CK.UserManagement.UserInvitation.UserInvitationCommandHandler",
-          "Method": "ValidateInvitationTokenAsync"
+          "Method": "ValidateInvitationTokenAsync",
+          "Assembly": "CK.UserManagement.UserInvitation",
+          "Parameter": "CK.IO.UserManagement.IValidateInvitationTokenCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2589,17 +4755,34 @@
         ],
         "Handler": {
           "Type": "CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler",
-          "Method": "RecoverPasswordAsync"
+          "Method": "RecoverPasswordAsync",
+          "Assembly": "CK.UserProfile.UserPassword.Lost",
+          "Parameter": "CK.IO.UserProfile.UserPassword.Lost.IRecoverPasswordCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2614,17 +4797,34 @@
         ],
         "Handler": {
           "Type": "CK.UserProfile.UserPassword.Lost.PasswordLostCommandHandler",
-          "Method": "SendForgotPasswordEmailAsync"
+          "Method": "SendForgotPasswordEmailAsync",
+          "Assembly": "CK.UserProfile.UserPassword.Lost",
+          "Parameter": "CK.IO.UserProfile.UserPassword.Lost.ISendForgotPasswordEmailCommand"
         },
         "IncomingValidators": [
-          "CK.Cris.CrisCultureService.CheckCultureName"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "HandlingValidators": [],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2640,22 +4840,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.Package",
-          "Method": "SetPreferredWorkspaceIdAsync"
+          "Method": "SetPreferredWorkspaceIdAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.UserProfile.Workspace.IncomingValidators.ValidateSetPreferredWorkspaceIdCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.UserProfile.Workspace.IncomingValidators",
+            "Method": "ValidateSetPreferredWorkspaceIdCommand",
+            "Assembly": "CK.IO.UserProfile.Workspace",
+            "Parameter": "CK.IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2671,22 +4908,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.WorkspaceTable",
-          "Method": "CreateWorkspaceAsync"
+          "Method": "CreateWorkspaceAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.Workspace.ICreateWorkspaceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Workspace.IncomingValidators.ValidateCreateWorkspaceCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Workspace.IncomingValidators",
+            "Method": "ValidateCreateWorkspaceCommand",
+            "Assembly": "CK.IO.Workspace",
+            "Parameter": "CK.IO.Workspace.ICreateWorkspaceCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2703,24 +4977,71 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.WorkspaceTable",
-          "Method": "DestroyWorkspaceAsync"
+          "Method": "DestroyWorkspaceAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.Workspace.IDestroyWorkspaceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Workspace.IncomingValidators.ValidateDestroyWorkspaceCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Workspace.IncomingValidators",
+            "Method": "ValidateDestroyWorkspaceCommand",
+            "Assembly": "CK.IO.Workspace",
+            "Parameter": "CK.IO.Workspace.IDestroyWorkspaceCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2736,22 +5057,59 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.WorkspaceTable",
-          "Method": "PlugWorkspaceAsync"
+          "Method": "PlugWorkspaceAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.Workspace.IPlugWorkspaceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Workspace.IncomingValidators.ValidatePlugWorkspaceCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Workspace.IncomingValidators",
+            "Method": "ValidatePlugWorkspaceCommand",
+            "Assembly": "CK.IO.Workspace",
+            "Parameter": "CK.IO.Workspace.IPlugWorkspaceCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2768,24 +5126,71 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.WorkspaceTable",
-          "Method": "RenameWorkspaceAsync"
+          "Method": "RenameWorkspaceAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.Workspace.IRenameWorkspaceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Workspace.IncomingValidators.ValidateRenameWorkspaceCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Workspace.IncomingValidators",
+            "Method": "ValidateRenameWorkspaceCommand",
+            "Assembly": "CK.IO.Workspace",
+            "Parameter": "CK.IO.Workspace.IRenameWorkspaceCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2802,24 +5207,71 @@
         ],
         "Handler": {
           "Type": "CK.DB.Workspace.WorkspaceTable",
-          "Method": "UnplugWorkspaceAsync"
+          "Method": "UnplugWorkspaceAsync",
+          "Assembly": "CK.DB.Workspace",
+          "Parameter": "CK.IO.Workspace.IUnplugWorkspaceCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CrisCultureService.CheckCultureName",
-          "CK.IO.Workspace.IncomingValidators.ValidateUnplugWorkspaceCommand"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "CheckCultureName",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.IO.Workspace.IncomingValidators",
+            "Method": "ValidateUnplugWorkspaceCommand",
+            "Assembly": "CK.IO.Workspace",
+            "Parameter": "CK.IO.Workspace.IUnplugWorkspaceCommand"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          }
         ],
         "Restorers": [
-          "CK.Cris.CrisCultureService.ConfigureCurrentCulture",
-          "CK.Cris.Workspace.CrisWorkspaceService.ConfigureWorkspaceContext",
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "ConfigureCurrentCulture",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICurrentCulturePart"
+          },
+          {
+            "Type": "CK.Cris.Workspace.CrisWorkspaceService",
+            "Method": "ConfigureWorkspaceContext",
+            "Assembly": "CK.Cris.Workspace",
+            "Parameter": "CK.IO.Workspace.IWorkspacePart"
+          },
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       },
@@ -2835,18 +5287,40 @@
         ],
         "Handler": {
           "Type": "CK.Sample.WhoAmIHandler",
-          "Method": "Handle"
+          "Method": "Handle",
+          "Assembly": "Sample.Shared",
+          "Parameter": "CK.Sample.IWhoAmIQCommand"
         },
         "IncomingValidators": [
-          "CK.Auth.CrisAuthenticationService.ValidateAuthenticatedPart",
-          "CK.Cris.CommandTargetPartyValidator.CheckTarget"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "ValidateAuthenticatedPart",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          },
+          {
+            "Type": "CK.Cris.CommandTargetPartyValidator",
+            "Method": "CheckTarget",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.ICommandTargetParty"
+          }
         ],
         "HandlingValidators": [
-          "CK.DB.User.UserBanned.BannedActorValidator.ValidateNotBannedAsync"
+          {
+            "Type": "CK.DB.User.UserBanned.BannedActorValidator",
+            "Method": "ValidateNotBannedAsync",
+            "Assembly": "CK.DB.User.UserBanned",
+            "Parameter": "CK.Auth.ICommandAuthNormal"
+          }
         ],
         "Configurators": [],
         "Restorers": [
-          "CK.Auth.CrisAuthenticationService.RestoreAsync"
+          {
+            "Type": "CK.Auth.CrisAuthenticationService",
+            "Method": "RestoreAsync",
+            "Assembly": "CK.Cris.Authentication",
+            "Parameter": "CK.Auth.IAuthUnsafePart"
+          }
         ],
         "PostHandlers": []
       }
@@ -2990,7 +5464,6 @@
           "CK.IO.Authentication.IImpersonateCommand",
           "CK.IO.Authentication.ILogoutSessionCommand",
           "CK.IO.Authentication.IRefreshSessionCommand",
-          "CK.IO.Authentication.IRemoteLoginCallbackCommand",
           "CK.IO.Authentication.IStartLoginCommand",
           "CK.IO.DynamicConfiguration.IConfigurePropertyCommand",
           "CK.IO.DynamicConfiguration.IGetRunPropertiesQCommand",
