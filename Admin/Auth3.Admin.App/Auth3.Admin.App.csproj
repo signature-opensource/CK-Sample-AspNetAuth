@@ -27,7 +27,7 @@
     <PackageReference Include="CK.IO.DynamicConfiguration" Version="3.0.2-0.configurator.1" />
     <!-- The application shell (side bar, top bar with the UserInfoBox). -->
     <!-- Serves the client application (app.MapClients()): its dev server in Development, its "dist" otherwise. -->
-    <PackageReference Include="CK.TS.AspNet.Clients" Version="4.0.2-0.configurator" />
+    <PackageReference Include="CK.TS.AspNet.Clients" Version="4.0.2-0.configurator.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Sample.Shared\Sample.Shared.csproj" />

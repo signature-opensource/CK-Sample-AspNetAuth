@@ -22,9 +22,9 @@
     <PackageReference Include="CK.Ng.UserProfile.UserOidc" Version="4.0.2-0.configurator.1" />
     <!-- The application shell (side bar, top bar with the UserInfoBox) and the public page (where a weak actor lands). -->
     <PackageReference Include="CK.Ng.Zorro.BackOffice" Version="4.0.2-0.configurator.1" />
-    <PackageReference Include="CK.Ng.PublicPage" Version="4.0.2-0.configurator" />
+    <PackageReference Include="CK.Ng.PublicPage" Version="4.0.2-0.configurator.1" />
     <!-- Serves the client applications (app.MapClients()): their dev server in Development, their "dist" otherwise. -->
-    <PackageReference Include="CK.TS.AspNet.Clients" Version="4.0.2-0.configurator" />
+    <PackageReference Include="CK.TS.AspNet.Clients" Version="4.0.2-0.configurator.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Sample.Shared\Sample.Shared.csproj" />
