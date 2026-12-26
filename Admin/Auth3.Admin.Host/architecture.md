@@ -102,8 +102,6 @@ Build time:
 | LibraryVersions | *(none)* *(default)* |
 | IgnoreVersionsBound | *(none)* *(default)* |
 | GenerateDocumentation | *(none)* *(default)* |
-| ProjectPath | *(none)* *(default)* |
-| Facts | `{}` *(default)* |
 
 ### Client feature `NgApp`
 
