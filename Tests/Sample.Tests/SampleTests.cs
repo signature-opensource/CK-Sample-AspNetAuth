@@ -118,7 +118,9 @@ public class SampleTests
             // The passkey origins and the OIDC callbacks are the ones of the Front and the Admin: the public URL they announce
             // (the one of their endpoint). The RP ID "localhost" is the configured one.
             // A short Critical level for the Basic logins: the UI smoke test sees its end (--critical-wait).
-            ["AppIdentity:Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:15",
+            // The "Password": true of the appsettings.json becomes a section: a key can't have both a value and children.
+            ["AppIdentity:Local:AuthCenter:Password"] = null,
+            ["AppIdentity:Local:AuthCenter:Password:CriticalLifetime"] = "00:00:15",
             [DuendeClientSecret] = "secret",
             [AlbertPassword] = "pass"
         } ), TestHelper.SolutionFolder.Combine( "Auth3/Auth3.Auth3.Host" ), Assembly.Load( "Auth3.Auth3.Host" ) );

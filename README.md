@@ -64,8 +64,9 @@ The demo data is created at the start of Auth3 when missing (`DemoData`, a real 
 key of the App in the `ckonf.json`): Albert (with his password), the
 weak actor Operator, and the workspace "Demo" that Albert administers (the Admin's user management).
 
-The Critical level lasts 5 minutes after the authentication (`Local:AuthCenter:CriticalLifetime` of Auth3's
-"AppIdentity" configuration, or per scheme with `Local:AuthCenter:CriticalLifetimes:<scheme>`; `00:00:00` for a scheme that must never elevate). When it ends, the passkey
+The Critical level lasts 5 minutes after the authentication (a setting of each scheme, in Auth3's
+"AppIdentity" configuration: `Local:AuthCenter:Password:CriticalLifetime`, `Local:AuthCenter:Passkey:CriticalLifetime` and
+`Local:AuthCenter:Oidc:Schemes:<name>:CriticalLifetime`; `00:00:00` for a scheme that must never elevate). When it ends, the passkey
 registration button of the profile (and every section of the "Sign-in methods" tab) offers to log in again: the login
 page (`/auth?critical`), in a popup (the profile stays on its tab), proposes only the schemes of the user that can elevate
 it, and a remote provider must authenticate the user again (`prompt=login`).

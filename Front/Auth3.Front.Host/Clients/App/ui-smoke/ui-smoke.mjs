@@ -7,7 +7,7 @@
 //
 // --oidc checks that the login page has the button of this OpenID Connect scheme (the flow itself is covered by the
 // HTTP tests). --critical-wait tests the end of the Critical level of the Basic login: the hosts must have a short
-// "AuthCenter:CriticalLifetimes:Basic", the smoke waits this number of seconds at most, then Albert logs in again from
+// "AuthCenter:Password:CriticalLifetime", the smoke waits this number of seconds at most, then Albert logs in again from
 // the passkey registration button of his profile, in a popup. The browser is --browser, else the CK_BROWSER environment variable, else Edge or Chrome at their usual
 // places. Exit code: 0 on success, 1 on failure, 2 when no browser is found. A screenshot is taken at each step (and on
 // failure) in --out (default: ui-smoke/screenshots).
