@@ -81,28 +81,6 @@ Package: `CK.AppIdentity.PartyClient`
 
 ## The client 'App' of '$Admin'
 
-### Client feature `TypeScript`
-
-Package: `CK.TypeScript`
-
-Build time:
-
-| Key | Value |
-|---|---|
-| TargetProjectPath | *(none)* *(default)* |
-| DefaultTypeScriptVersion | *(none)* *(default)* |
-| IntegrationMode | *(none)* *(default)* |
-| InstallYarn | *(none)* *(default)* |
-| GitIgnoreCKGenFolder | *(none)* *(default)* |
-| AutoInstallJest | *(none)* *(default)* |
-| EnableTSProjectReferences | *(none)* *(default)* |
-| DefaultCulture | *(none)* *(default)* |
-| ActiveCultures | *(none)* *(default)* |
-| Barrels | *(none)* *(default)* |
-| LibraryVersions | *(none)* *(default)* |
-| IgnoreVersionsBound | *(none)* *(default)* |
-| GenerateDocumentation | *(none)* *(default)* |
-
 ### Client feature `NgApp`
 
 Package: `CK.TS.Angular`
@@ -127,6 +105,10 @@ Build time:
 | Key | Value |
 |---|---|
 | Frontier | `{"Types":["*, CK.IO.Actor","*, CK.IO.UserProfile","*, CK.IO.AppIdentity.Enlistment","*, CK.IO.AppIdentity.Tenants","*, CK.IO.Authentication","*, CK.IO.Authentication.Basic","*, CK.IO.DynamicConfiguration","*, CK.IO.User.PreferredCulture","*, CK.IO.User.UserBanned","*, CK.IO.User.UserPassword","*, CK.IO.UserManagement","*, CK.IO.UserManagement.UserInvitation","*, CK.IO.UserProfile.UserPassword.Lost","*, CK.IO.UserProfile.Workspace","CK.Core.GrantLevel, CK.Core"],"ExcludedTypes":[]}` |
+
+### Client feature `TypeScript`
+
+Required by `NgApp`.
 
 ## The Cris commands
 

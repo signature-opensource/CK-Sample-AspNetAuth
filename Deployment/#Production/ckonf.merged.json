@@ -129,7 +129,6 @@
             },
             "PartyClient": {
               "App": {
-                "TypeScript": true,
                 "NgApp": {
                   "RequestPath": "/",
                   "DevServerPort": 4200
@@ -160,7 +159,6 @@
                 "Types": [
                   "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet"
                 ],
-                "TypeScript": true,
                 "NgApp": {
                   "DevServerPort": 4201
                 },
@@ -202,7 +200,6 @@
             },
             "PartyClient": {
               "App": {
-                "TypeScript": true,
                 "NgApp": {
                   "RequestPath": "/",
                   "DevServerPort": 4300

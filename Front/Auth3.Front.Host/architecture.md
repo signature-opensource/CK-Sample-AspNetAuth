@@ -81,28 +81,6 @@ Package: `CK.AppIdentity.PartyClient`
 
 ## The client 'App' of '$Front'
 
-### Client feature `TypeScript`
-
-Package: `CK.TypeScript`
-
-Build time:
-
-| Key | Value |
-|---|---|
-| TargetProjectPath | *(none)* *(default)* |
-| DefaultTypeScriptVersion | *(none)* *(default)* |
-| IntegrationMode | *(none)* *(default)* |
-| InstallYarn | *(none)* *(default)* |
-| GitIgnoreCKGenFolder | *(none)* *(default)* |
-| AutoInstallJest | *(none)* *(default)* |
-| EnableTSProjectReferences | *(none)* *(default)* |
-| DefaultCulture | *(none)* *(default)* |
-| ActiveCultures | *(none)* *(default)* |
-| Barrels | *(none)* *(default)* |
-| LibraryVersions | *(none)* *(default)* |
-| IgnoreVersionsBound | *(none)* *(default)* |
-| GenerateDocumentation | *(none)* *(default)* |
-
 ### Client feature `NgApp`
 
 Package: `CK.TS.Angular`
@@ -128,31 +106,13 @@ Build time:
 |---|---|
 | Frontier | `{"Types":["*, Auth3.Front.App","*, Sample.Shared","*, CK.IO.Actor","*, CK.IO.UserProfile","*, CK.IO.Authentication","*, CK.IO.Authentication.Basic","*, CK.IO.Authentication.Passkey","*, CK.IO.Authentication.Weak","*, CK.IO.User.UserOidc","*, CK.IO.User.UserPasskey","*, CK.IO.User.UserPassword"],"ExcludedTypes":["CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"]}` |
 
+### Client feature `TypeScript`
+
+Required by `NgApp`.
+
 ## The client 'MiniApp' of '$Front'
 
 - Types: `CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet`
-
-### Client feature `TypeScript`
-
-Package: `CK.TypeScript`
-
-Build time:
-
-| Key | Value |
-|---|---|
-| TargetProjectPath | *(none)* *(default)* |
-| DefaultTypeScriptVersion | *(none)* *(default)* |
-| IntegrationMode | *(none)* *(default)* |
-| InstallYarn | *(none)* *(default)* |
-| GitIgnoreCKGenFolder | *(none)* *(default)* |
-| AutoInstallJest | *(none)* *(default)* |
-| EnableTSProjectReferences | *(none)* *(default)* |
-| DefaultCulture | *(none)* *(default)* |
-| ActiveCultures | *(none)* *(default)* |
-| Barrels | *(none)* *(default)* |
-| LibraryVersions | *(none)* *(default)* |
-| IgnoreVersionsBound | *(none)* *(default)* |
-| GenerateDocumentation | *(none)* *(default)* |
 
 ### Client feature `NgApp`
 
@@ -178,6 +138,10 @@ Build time:
 | Key | Value |
 |---|---|
 | Frontier | `{"Types":["CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App"],"ExcludedTypes":[]}` |
+
+### Client feature `TypeScript`
+
+Required by `NgApp`.
 
 ## The Cris commands
 
