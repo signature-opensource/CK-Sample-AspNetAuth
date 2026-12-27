@@ -166,7 +166,7 @@
               // the Front and of the authentication packages that it uses (the host relays the session and profile ones to
               // Auth3), not the MiniApp's command.
               "App": {
-                "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4200 }, "Hosting": true,
+                "NgApp": { "RequestPath": "/", "DevServerPort": 4200 }, "Hosting": true,
                 "Cris": {
                   "Frontier": {
                     "Types": [ "*, Auth3.Front.App", "*, Sample.Shared", "*, CK.IO.Actor", "*, CK.IO.UserProfile",
@@ -182,7 +182,7 @@
               // styles. Its client features (TypeScript, NgApp, Hosting and Cris) are declared by their keys.
               "MiniApp": {
                 "Types": [ "CK.Ng.Cris.AspNet.CrisAspNetPackage, CK.Ng.Cris.AspNet" ],
-                "TypeScript": true, "NgApp": { "DevServerPort": 4201 },
+                "NgApp": { "DevServerPort": 4201 },
                 "Hosting": true,
                 "Cris": { "Frontier": { "Types": [ "CK.Sample.Front.IFrontInfoQCommand, Auth3.Front.App" ] } }
               }
@@ -214,7 +214,7 @@
             // the GrantLevel that the TypeScript of CK.Ng.Admin uses.
             "PartyClient": {
               "App": {
-                "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true,
+                "NgApp": { "RequestPath": "/", "DevServerPort": 4300 }, "Hosting": true,
                 "Cris": {
                   "Frontier": {
                     "Types": [ "*, CK.IO.Actor", "*, CK.IO.UserProfile", "*, CK.IO.AppIdentity.Enlistment", "*, CK.IO.AppIdentity.Tenants",
